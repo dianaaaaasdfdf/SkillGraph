@@ -4,7 +4,7 @@ SkillGraph demonstrates a functioning three-source integration and an explainabl
 
 ## 1. Job-market representativeness
 
-Live ingestion retrieves up to five pages from a single public job feed. The 106-job analytical cohort (and newer 110 candidates) was selected with title keywords, not randomized sampling or a validated graduate-role classification. The population may overrepresent particular sectors, geographies or types of employer. Findings are **sample-specific trends**, not estimates for the full European data labour market.
+Live ingestion retrieves up to five pages from a single public job feed. The final 115-job analytical cohort dated 29 November 2026 was selected by title keywords, not randomized sampling or a validated graduate-role classification. Earlier 106-job and 110-candidate datasets are historical and must not be mixed with the final cohort. The population may overrepresent particular sectors, geographies or types of employer. Findings are **sample-specific trends**, not estimates for the full European data labour market.
 
 ## 2. Required skills versus mentions
 
@@ -28,7 +28,7 @@ Workshop topics and teaching hours were designed for a scenario exercise, not ob
 
 ## 7. Data provenance and changing snapshots
 
-The 37-skill Parquet snapshot is fixed. The live master subsequently grew to 2,876 stored IDs and 110 candidates, while earlier KPIs use 106. Every final chart should identify its input cohort and snapshot date. Reproducibility requires the raw batches, reference versions, SQL and pipeline code from the corresponding analysis.
+The verified 29 November 2026 workflow left 3,026 distinct source job IDs in the cumulative master, of which 115 were preliminary data-role candidates. The final Parquet snapshot contains 37 extraction-rule rows (35 observed skills) using the 115-candidate denominator. Earlier 106- and 110-candidate counts are historical only. Every figure must identify its cohort and snapshot date. Reproducibility requires the raw batches, reference versions, SQL and pipeline code from the corresponding analysis.
 
 ## Prioritized future improvements
 

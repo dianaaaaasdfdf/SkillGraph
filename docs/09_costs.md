@@ -96,7 +96,7 @@ A daily schedule `skillgraph-daily-pipeline` is configured, but it remained **di
 
 One workflow failure alarm was created with **no SNS notification action**, and logs were used to collect Lambda performance evidence. CloudWatch storage/ingestion, alarms and retention may have their own charges; the monthly volume and applicable free-tier allowances have not been established. Alarm creation is not proof of successful email notification or a failure-state test.
 
-## D. What should be included in the final presentation
+## D. How to report the estimate without overstating it
 
 A concise, defensible statement is:
 
