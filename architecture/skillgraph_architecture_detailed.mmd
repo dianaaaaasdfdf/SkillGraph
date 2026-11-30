@@ -1,0 +1,21 @@
+flowchart LR
+    API[Arbeitnow API] --> ING[Lambda: Ingestion]
+    ING --> RAW[(S3 raw/jobs)]
+    ING --> CLEAN[(S3 clean/jobs)]
+    CLEAN --> EXT[Lambda: Skill extraction]
+    E[ESCO reference] --> REF[(S3 clean/esco)] --> EXT
+    C[Corvinus curriculum evidence] --> UNI[(S3 clean/courses)] --> EXT
+    EXT --> CUR[(S3 curated job skills + course skills)]
+    CLEAN --> GLUE[AWS Glue catalog]
+    REF --> GLUE
+    UNI --> GLUE
+    CUR --> GLUE
+    GLUE --> ATHENA[Athena SQL & KPIs]
+    ATHENA --> PARQUET[(S3 Parquet snapshot)]
+    ATHENA --> OPT[Co-occurrence + curriculum optimization]
+    SCHED[EventBridge schedule: disabled] -.-> SF[Step Functions: IngestJobs then ExtractSkills]
+    SF --> ING
+    SF --> EXT
+    SF --> CW[CloudWatch monitoring]
+    ING --> CW
+    EXT --> CW

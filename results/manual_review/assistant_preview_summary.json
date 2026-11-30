@@ -1,0 +1,39 @@
+{
+  "cohort_date": "2026-11-29",
+  "source": "Athena stratified sample, 30 job–skill links; supplied CSV",
+  "source_csv_sha256": "f15edbb891b3d251702a26e6d5f40c8eff0538459da786befcee32894c332d11",
+  "unit_of_review": "one (job_id, skill_name) relationship",
+  "sampled_links": 30,
+  "sample_by_stratum": {
+    "AMBIGUOUS_OR_BROAD": 10,
+    "COMMON_TECHNOLOGIES": 10,
+    "OTHER_SPECIALIZED_TECHNOLOGIES": 10
+  },
+  "assistant_preview_labels": {
+    "TRUE_MENTION": 29,
+    "FALSE_POSITIVE": 1
+  },
+  "assistant_preview_contexts_among_true": {
+    "GENERAL_CONTEXT": 18,
+    "REQUIRED": 8,
+    "PREFERRED": 2,
+    "UNCLEAR": 1
+  },
+  "assistant_preview_by_stratum": {
+    "AMBIGUOUS_OR_BROAD": {
+      "TRUE_MENTION": 9,
+      "FALSE_POSITIVE": 1
+    },
+    "COMMON_TECHNOLOGIES": {
+      "TRUE_MENTION": 10
+    },
+    "OTHER_SPECIALIZED_TECHNOLOGIES": {
+      "TRUE_MENTION": 10
+    }
+  },
+  "confirmed_human_reviews": 0,
+  "precision_or_recall_claim": "NOT ESTIMATED: independent human validation and full-description review not completed",
+  "candidate_jobs": 115,
+  "job_skill_links_population": 680,
+  "note": "The preview evaluates snippets only; not a representative population estimate or an independent assessment of 680 links."
+}

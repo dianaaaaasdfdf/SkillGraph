@@ -1,0 +1,18 @@
+{
+  "run_id": "20261129T144720007190Z",
+  "timestamp_utc": "2026-11-29T14:47:20.007243Z",
+  "mode": "live",
+  "persisted_live_outputs": true,
+  "status": "success",
+  "statusCode": 200,
+  "raw_key": "raw/jobs/batch_20261129T144720007190Z.json",
+  "downloaded": 1464,
+  "unique_in_batch": 1464,
+  "invalid_records": 0,
+  "new_jobs": 150,
+  "updated_jobs": 665,
+  "unchanged_jobs": 649,
+  "total_stored_jobs": 3026,
+  "preliminary_data_job_candidates": 115,
+  "evidence": "Transcribed from Lambda Payload.body in 2026-11-29 Step Functions output; omits AWS SDK HTTP metadata"
+}
