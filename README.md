@@ -1,7 +1,7 @@
 # SkillGraph — University-to-Job-Market Intelligence
 
 **AWS data engineering project | Large-Scale Data Architectures | BSc Data Science in Business**  
-Corvinus University of Budapest · **Evidence cutoff: 29 November 2026** · Python, AWS, SQL
+Corvinus University of Budapest ·  Python, AWS, SQL
 
 SkillGraph is a university-to-job-market intelligence prototype. It collects real job advertisements, extracts technical skill mentions, compares them with documented course topics, and evaluates possible introductory workshops within a limited teaching-hour budget. It is designed to support evidence-based **curriculum review**, not to rank students, certify graduates, or claim that a technology absent from a syllabus is not taught.
 
