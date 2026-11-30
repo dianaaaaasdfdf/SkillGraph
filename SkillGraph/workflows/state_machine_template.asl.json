@@ -1,0 +1,26 @@
+{
+  "Comment": "REFERENCE TEMPLATE ONLY: replace ARNs and verify against AWS deployment",
+  "StartAt": "IngestJobs",
+  "States": {
+    "IngestJobs": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "REPLACE_WITH_INGESTION_LAMBDA_ARN",
+        "Payload.$": "$.ingestion_event"
+      },
+      "ResultPath": "$.ingestion",
+      "Next": "ExtractSkills"
+    },
+    "ExtractSkills": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "REPLACE_WITH_EXTRACTION_LAMBDA_ARN",
+        "Payload": {}
+      },
+      "ResultPath": "$.extraction",
+      "End": true
+    }
+  }
+}

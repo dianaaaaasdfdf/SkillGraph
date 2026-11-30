@@ -1,0 +1,38 @@
+digraph SkillGraph {
+  graph [rankdir=LR, bgcolor="#FFFFFF", pad="0.32", nodesep="0.34", ranksep="0.7", fontname="DejaVu Sans", fontsize=16, label="SkillGraph | Data pipeline and analytical architecture", labelloc=t, fontcolor="#1E3554", splines=polyline, dpi=170];
+  node [shape=box, style="rounded,filled", penwidth=1.1, fontname="DejaVu Sans", fontsize=10, margin="0.15,0.12", color="#CDD9E6", fillcolor="#F4F7FC", fontcolor="#20344F"];
+  edge [color="#677F9C", arrowsize=.7, penwidth=1.3];
+  jobs [label="Arbeitnow API\n5 pages per live run",fillcolor="#E9F3FF"];
+  esco [label="ESCO v1.2.1\nreference skills",fillcolor="#E9F3FF"];
+  corvinus [label="Corvinus documents\n9 courses / 71 topic records",fillcolor="#E9F3FF"];
+  state [label="Step Functions\nsequential orchestration",fillcolor="#FFF0D8"];
+  ingest [label="Lambda\ningestion + dedup + S3 lock",fillcolor="#DAEEFF"];
+  master [label="S3 raw / clean\nmaster + analytical JSONL",fillcolor="#E5EAF2"];
+  extract [label="Lambda\n37 skill-detection rules",fillcolor="#DAEEFF"];
+  curated [label="S3 curated\njob-skill + course-skill links",fillcolor="#E5EAF2"];
+  reference [label="S3 source references\nESCO + course evidence",fillcolor="#E5EAF2"];
+  glue [label="Glue crawlers\nData Catalog",fillcolor="#F1E8FF"];
+  athena [label="Athena SQL\nKPIs + joins + optimization",fillcolor="#F1E8FF"];
+  frozen [label="S3 Parquet snapshots\n37 skills / 10 scenarios",fillcolor="#E4F6EB"];
+  monitor [label="CloudWatch\nlogs + failure alarm",fillcolor="#FFF0D8"];
+  schedule [label="EventBridge Scheduler\nDISABLED",fillcolor="#FFF9EE",style="rounded,filled,dashed"];
+  {rank=same; jobs; esco; corvinus; schedule}
+  jobs -> ingest;
+  ingest -> master;
+  esco -> reference;
+  corvinus -> reference;
+  state -> ingest [label="1",fontsize=9];
+  state -> extract [label="2",fontsize=9];
+  master -> extract;
+  reference -> extract;
+  master -> glue;
+  reference -> glue;
+  extract -> curated;
+  curated -> glue;
+  glue -> athena;
+  athena -> frozen [label="manual dated CTAS",fontsize=9];
+  schedule -> state [style=dashed, color="#B48A46"];
+  ingest -> monitor [style=dotted, color="#B48A46"];
+  extract -> monitor [style=dotted, color="#B48A46"];
+  state -> monitor [style=dotted, color="#B48A46"];
+}

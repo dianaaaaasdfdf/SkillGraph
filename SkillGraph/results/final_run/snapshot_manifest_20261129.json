@@ -1,0 +1,59 @@
+{
+  "project": "SkillGraph",
+  "analysis_cohort_date": "2026-11-29",
+  "region": "us-east-1",
+  "population_definition": "Preliminary title-filtered data-related job advertisements stored in sg_analytics",
+  "candidate_jobs": 115,
+  "jobs_with_detected_skills": 112,
+  "job_skill_links": 680,
+  "invalid_job_skill_links": 0,
+  "duplicate_job_skill_links": 0,
+  "course_skill_evidence_links": 18,
+  "courses_with_evidence": 7,
+  "extraction_rules": 37,
+  "skill_snapshot": {
+    "table": "skillgraph_db.sg_skill_comparison_snapshot_20261129_final_v2",
+    "s3_uri": "s3://skillgraph-lsda-2026/curated/snapshots/skill_comparison_20261129_final_v2/",
+    "rows": 37,
+    "skills_mentioned_in_jobs": 35,
+    "candidate_jobs": 115,
+    "query_execution_id": null,
+    "creation_timestamp_utc": null,
+    "verification_source": "Athena query result shared by project author"
+  },
+  "optimization_snapshot": {
+    "table": "skillgraph_db.sg_optimization_snapshot_20261129_final",
+    "s3_uri": "s3://skillgraph-lsda-2026/curated/snapshots/optimization_20261129_final/",
+    "rows": 10,
+    "budget_levels": 5,
+    "objectives": 2,
+    "query_execution_id": null,
+    "creation_timestamp_utc": null,
+    "verification_source": "Athena query result confirmed by project author"
+  },
+  "scheduler_status": "Disabled (not automatically running)",
+  "limitations": [
+    "Unverified employer requirement context",
+    "Preliminary title keyword filtering",
+    "Manually maintained syllabus evidence",
+    "Sample from limited API pages",
+    "Snapshot metadata not yet exported"
+  ],
+  "workflow_definition": {
+    "export_reviewed": true,
+    "git_public_copy": "workflows/state_machine_deployed_REDACTED.asl.json",
+    "account_id_redacted": true,
+    "task_output_export_pending": false
+  },
+  "workflow_execution": {
+    "status": "SUCCEEDED",
+    "start_time_utc": "2026-11-29T14:47:19.160Z",
+    "end_time_utc": "2026-11-29T14:47:31.894Z",
+    "duration_seconds": 12.734,
+    "ingestion_run_id": "20261129T144720007190Z",
+    "extraction_run_id": "20261129T144729192584Z",
+    "ingestion_payload": "results/final_run/step_functions_ingestion_payload_20261129.json",
+    "extraction_payload": "results/final_run/step_functions_extraction_payload_20261129.json",
+    "raw_jobs_master_count_after_ingestion": 3026
+  }
+}

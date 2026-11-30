@@ -1,0 +1,44 @@
+# 11 — Limitations, interpretation and future improvements
+
+SkillGraph demonstrates a functioning three-source integration and an explainable analytical method. At the same time, several limitations affect how the results should be interpreted.
+
+## 1. Job-market representativeness
+
+Live ingestion retrieves up to five pages from a single public job feed. The 106-job analytical cohort (and newer 110 candidates) was selected with title keywords, not randomized sampling or a validated graduate-role classification. The population may overrepresent particular sectors, geographies or types of employer. Findings are **sample-specific trends**, not estimates for the full European data labour market.
+
+## 2. Required skills versus mentions
+
+The extraction rules search entire descriptions. A mention might appear in a company overview, an optional qualification or a list of technologies used internally. The reported counts should therefore be called *job descriptions mentioning the skill*. A future model could classify required/preferred/contextual mentions using labelled sections and human evaluation.
+
+## 3. ESCO semantic coverage
+
+Vendor tools do not always have a suitable one-to-one ESCO concept. Assigning invented URI mappings would reduce trustworthiness. The current solution maps only reviewed exact preferred labels and keeps unmatched technologies as explicit tags. Its coverage can be improved through a curated concept crosswalk and manual semantic review, with mappings versioned independently from job ingestion.
+
+## 4. Curriculum completeness
+
+One verified catalog course has limited evidence, and the available syllabi vary in detail and academic period. Some classroom activities or practical tools may not be named in a syllabus. A zero match is only a **request for additional curriculum review**, not proof of an educational gap. Interviews with instructors and updated teaching materials would help validate course coverage.
+
+## 5. Current operational maturity
+
+The replay-safety correction and normal single-writer lock cycle were tested in AWS. However, simultaneous lock contention, stale-lock recovery, scheduler delivery and the final post-patch workflow error path remain unverified. The CloudWatch alarm was configured without outgoing notifications. The project is a strong course prototype but should not be described as a fully managed production service.
+
+## 6. Optimization assumptions
+
+Workshop topics and teaching hours were designed for a scenario exercise, not obtained from an official Corvinus plan. The objective counts observed technology mentions targeted by a plan. It does not model skill proficiency, teaching quality, prerequisite knowledge, or whether students could meet a job's whole set of requirements. Alternative job samples and costs could change the ranking.
+
+## 7. Data provenance and changing snapshots
+
+The 37-skill Parquet snapshot is fixed. The live master subsequently grew to 2,876 stored IDs and 110 candidates, while earlier KPIs use 106. Every final chart should identify its input cohort and snapshot date. Reproducibility requires the raw batches, reference versions, SQL and pipeline code from the corresponding analysis.
+
+## Prioritized future improvements
+
+1. Build a labelled evaluation dataset for extraction precision, recall and requirement-context classification.
+2. Expand the reviewed ESCO crosswalk and capture alternative language labels carefully.
+3. Improve job relevance, country, remote, seniority and job-type classification; add a second job source to reduce dependence on Arbeitnow.
+4. Obtain complete syllabus evidence and verify interpretations with course instructors.
+5. Add versioned, run-specific curated outputs and automatic snapshot creation, instead of mutating only `latest/` files.
+6. Replace the simple S3 lock with a more robust distributed lease/fencing design if the system moves beyond a classroom prototype.
+7. Add automated Glue table refresh, end-to-end integration testing, monitoring notifications and a realistic production cost analysis.
+8. Include student learning outcomes, prerequisites and measured workshop effectiveness before making curriculum decisions.
+
+The immediate project priority is not to add every possible feature, but to **validate the existing pipeline, preserve evidence, and explain its limitations clearly**.

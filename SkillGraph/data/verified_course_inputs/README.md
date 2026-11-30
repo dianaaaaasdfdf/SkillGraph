@@ -1,0 +1,13 @@
+# Verified course inputs
+
+These are the small JSONL exports that were actually prepared from documented Corvinus programme/course materials and used in the SkillGraph analysis. The exported files retain course source, syllabus evidence and inclusion flags. They are **not automatically generated on each pipeline run**.
+
+- `SkillGraph_courses_v2_verified.jsonl`: 9 course records.
+- `SkillGraph_course_skill_evidence_v2_verified.jsonl`: 71 topic-evidence records.
+
+The latest extractor reads the course evidence from S3 at:
+`clean/courses/skill_evidence/SkillGraph_course_skill_evidence_v2_verified.jsonl`.
+
+A separate original syllabus manifest is stored under `data/manifests/`. Not all classes are guaranteed to have equally detailed sources; see the `source_quality` and `include_for_coverage` fields before interpreting missing evidence.
+
+The complete ESCO reference (13,939 unique concepts) is **not bundled** in this smaller repository draft; use the official European Commission download with `src/reference_prep/SkillGraph_prepare_esco.py` and document the actual release details.
