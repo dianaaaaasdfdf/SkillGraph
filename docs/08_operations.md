@@ -1,70 +1,54 @@
-# 08 — Automation, monitoring and safe operations
+# 8. Automation, execution evidence and operations
 
-## Execution design
+## Actual scheduler
 
-A Standard Step Functions state machine named `skillgraph-workflow` has two sequential tasks:
+| Configuration | Value |
+|---|---|
+| Region | us-east-1 |
+| Daily schedule | skillgraph-pilot-v4-daily |
+| Status | ENABLED, verified via AWS CLI on 24 December 2026 |
+| Schedule | cron(0 9 * * ? *) |
+| Timezone | Europe/Berlin; 09:00 local time, daylight saving handled by Scheduler |
+| Target | AWS Step Functions StartExecution on skillgraph-pilot-v4 |
+| Execution role | LabRole (learner lab) |
+| Flexible time | OFF |
+| Retry policy | 1 maximum target delivery retry, 120s maximum event age |
+| Test schedules | One-time UTC schedule(s), auto-delete after completion |
+| Original v1 schedule | DISABLED (prevents duplicate old pipeline runs) |
 
-1. `IngestJobs`: invokes `skillgraph-pipeline` with an `ingestion_event` such as `{ "mode": "live" }`.
-2. `ExtractSkills`: invokes `skillgraph-skill-extractor` with an empty JSON payload.
+EventBridge schedules the Step Functions execution. The target payload has trigger name, scheduled timestamp and scheduler execution ID. When the daily schedule fires, no user needs to open CloudShell, upload a job file, run a SQL query or generate the HTML. The daily recurrence was configured; the project schedule tests were one-time triggers. Learner Lab access and expiry constrain longer observation. Do not claim daily production history over multiple calendar days.
 
-Earlier manual executions succeeded, and the **29 November 2026 post-patch Step Functions execution showed both `IngestJobs` and `ExtractSkills` succeeded**. A subsequent Athena query observed 115 candidates and 680 job–skill links. The exported workflow definition has now been reviewed (see [22 — Deployed workflow audit](appendix/workflow_audit.md)); both Task business-result payloads, their run IDs and the 12.734-second execution duration were subsequently supplied and saved in [23 — Final execution evidence](appendix/final_execution.md). The detailed S3 extractor quality report still needs separate export.
+## Recorded executions
 
-An EventBridge Scheduler resource named `skillgraph-daily-pipeline` is configured for daily 09:00 Europe/Berlin (same local clock as Budapest). **The schedule is disabled**. An AWS Academy permission role `LabRole` was used successfully to create the state machine and schedule; creating new IAM roles was not permitted in the lab.
+The following actual run history comes from exported S3 manifests and Step Functions execution timestamps, on 24 December 2026. All times UTC (add one hour for Europe/Berlin in December).
 
-## Single-writer safeguard
+| Run | Scheduled time | Lambda started | Finished | Outcome | Evidence |
+|---|---|---|---|---|---|
+| 1 Manual | - | 16:17:32 | 16:18:08 | SUCCEEDED | 51 candidates, 304 links |
+| 2 Controlled failure | - | 16:21:31 | 16:21:31 | FAILED | Injected ValueError; prior run intact |
+| 3 Scheduler test | 16:24:12 | 16:24:25 | 16:24:56 | SUCCEEDED | 50 candidates, 300 links |
+| 4 Scheduler + analytics upgrade | 16:37:12 | 16:37:51 | 16:38:23 | SUCCEEDED | 50 candidates, 300 links, dashboard |
+| 5 Scheduler + multi-source upgrade | 16:59:44 | 16:59:47 | 17:00:47 | SUCCEEDED | 54 primary ads, 300 secondary ads, final dashboard |
 
-The ingestion Lambda acquires the temporary object `locks/skillgraph_ingestion_live.lock` by attempting a conditional S3 `PutObject` with `IfNoneMatch='*'`. A second concurrent live invocation should fail at lock acquisition rather than proceed into a read–modify–write update. Successful completion releases the lock via S3 deletion, including from the exception-handling `finally` path.
+Run #5 Step Functions start 16:59:46.086 UTC; end 17:00:47.860 UTC; elapsed **61.774s**. Lambda observed handler runtime from start/finish metadata **60.530s**. These are elapsed timestamps, not the AWS billing duration metric. Three actual successful scheduler deliveries; all five workflow executions are present in [run_history.json](../results/run_history.json) and [execution_history.csv](../results/execution_history.csv). This is proof of repeated functioning including failure and two deployed upgrades, not proof of continuous production uptime.
 
-The AWS live log from 28 November 2026 at 23:20 UTC explicitly showed both `LIVE INGESTION LOCK ACQUIRED` and `LIVE INGESTION LOCK RELEASED`. This **confirms the normal lock lifecycle**, but does not replace a deliberate two-writer conflict test. An unexpected timeout can leave a stale lock; the current code does not have automatic lease expiration or fencing tokens. Operators must verify that no live run is active before manually clearing a stale lock.
+### Failure handling
 
-### Lock recovery procedure
+The controlled error was deliberately raised at the start of the handler. `failure.json` recorded the exception type, then the state machine was marked FAILED. The previous success manifests remained accessible. Conditional S3 writes and per-invocation path isolate outputs. For a live source error, the primary fails if validation fails; EuroJobs unavailable/partial is recorded and primary analysis can continue. Primary SQL mismatch fails; secondary mismatch marks analysis_failed. There is no state-machine Task retry or DLQ configured. Scheduler's target-delivery retry is different from retrying a failed Lambda execution. Duplicate target delivery could create a second batch, rather than true exactly-once processing.
 
-1. Check Step Functions and Lambda execution histories for running or timed-out ingestion.
-2. Inspect the lock object's creation time and owner in S3.
-3. If an active ingestion exists, do not delete the lock.
-4. If all live ingestions are confirmed stopped, an authorized operator may delete the stale lock object.
-5. Run one controlled live test and compare the run report with the master.
+## Monitoring
 
-**Do not blindly delete a lock because the pipeline appears slow.** A still-running Lambda could continue writing after the lock was removed.
+Created CloudWatch alarms `skillgraph-pilot-v4-ExecutionsFailed` and `skillgraph-pilot-v4-ExecutionsTimedOut`. Both metrics come from AWS/States, Sum, 300-second period, threshold ≥1, one evaluation period, missing data not breaching. Observed initial state was INSUFFICIENT_DATA. This proves configuration, not a notification delivery or alarm transition test. No SNS action was configured.
 
-## Replay operations
+Operational procedure:
+1. AWS EventBridge Scheduler > Schedules > daily: verify enabled, timezone, target.
+2. Step Functions > state machines > skillgraph-pilot-v4 > Executions: inspect new success/failure, input and timestamps. Do not click Start execution when demonstrating automatic scheduling; distinguish manual from scheduled.
+3. S3 > run folder: inspect success/failure and dashboard. Confirm source status and latest report time.
+4. CloudWatch > Alarms: inspect failed/timed-out states; investigate a failed query/source and fix the cause. Check Lambda logs if enabled by role.
+5. CloudShell > `python src/pilot.py multisource`, `dashboard`, `evidence` from repository root; download saved local files for audit.
 
-Replay test event:
+The dashboard is generated per successful run and stored privately in S3, not automatically published to a public website. `pilot.py dashboard` downloads the most recent success that produced a dashboard; user must open/download again for a refreshed local view. Its selection scans manifests; a production system could maintain an atomically updated latest-success pointer.
 
-```json
-{
-  "mode": "replay",
-  "raw_key": "raw/jobs/batch_20261124_193006_415632.json"
-}
-```
+## Cost/budget and lab preservation
 
-The deployed patch returned `persisted_live_outputs: false` and logs stating that the production master and candidate/analytics outputs were unchanged. In replay mode, `updated_jobs` is a *simulated comparison* against current master state; no production write occurs except for the run report.
-
-A Step Functions replay run still executes the extractor against its normal latest production analytical input; it is not an end-to-end isolated replay of the historical batch. Full historical reprocessing would require versioned run-specific paths for both Lambdas.
-
-## CloudWatch monitoring
-
-- Lambda logs contain per-run counters and errors.
-- Step Functions previously reported two successful executions, zero failed executions and four state transitions during manual tests.
-- CloudWatch alarm `skillgraph-workflow-failed` is configured for `AWS/States:ExecutionsFailed`, statistic **Sum**, five-minute period, threshold ≥1 and `1 out of 1` evaluation; missing data does not breach.
-- Alarm was created **without an SNS/email action**. It can show failure states in CloudWatch but currently does not send proactive notifications. `Insufficient data` can occur when the failure metric has not emitted a datapoint.
-
-## Final validation before enabling scheduling
-
-- [x] Export and review the actual state-machine definition; document its task error propagation and absence of explicit business-status Choice checks.
-- [x] Execute live end-to-end Step Functions with the patched Lambda; both task nodes showed succeeded on 29 November.
-- [x] Export the *task business-result outputs* and verify each application status and run ID.
-- [ ] Download the standalone S3 extractor quality report for manual precision review.
-- [ ] Perform a controlled concurrency-conflict test or explicitly report it as untested.
-- [ ] Confirm Scheduler can invoke the state machine using the selected role; creating the schedule alone does not prove delivery.
-- [ ] Define a recovery policy for stale locks and failed runs.
-- [ ] Consider a notification action or documented manual review schedule.
-- [ ] Only then evaluate enabling the daily schedule within AWS Academy budget and lab constraints.
-
-The project can be submitted as a tested prototype without presenting unattended scheduling as fully operational. Transparent operational status is more credible than claiming automation that has not been verified.
-
-## Error propagation and consistency boundary (verification note)
-
-AWS documentation states that an exception raised within a Lambda function invoked through Step Functions service integration fails that Task. The two deployed functions raise uncaught exceptions on most failure paths. However, a `StatusCode: 200` in the **Lambda invocation metadata** means the service returned a response, not necessarily that business processing succeeded. Verify `$.ingestion.Payload.statusCode` and `$.extraction.Payload.status` in the execution output and consider explicit Choice guards if the functions later start returning business errors without raising exceptions.
-
-The ingestion lock protects the shared **jobs master during live ingestion**, not the entire multi-step workflow or the `latest` extractor files. Two workflows could still overlap in their extraction phase, and latest files could correspond to different ingestion run times. The project therefore records source run IDs and freezes dated analytical snapshots for reporting. The disabled schedule should remain disabled until unattended-operation permission and error-recovery conditions have been checked. [Official Step Functions Lambda integration documentation](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html).
+Check learner lab budget and access before leaving a schedule active. To prevent future scheduled runs when no longer needed, disable from EventBridge in the console, or use `python src/pilot.py stop-daily` which **deletes** the daily schedule. Deletion differs from disabling; choose deliberately. Preserve evidence and code first. The scheduled job cannot be guaranteed to run after lab expiry/suspension.

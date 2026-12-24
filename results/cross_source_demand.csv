@@ -1,0 +1,35 @@
+skill,arbeitnow_ads,arbeitnow_pct,eurojobs_ads,eurojobs_pct
+Python,43,79.63,226,75.33
+SQL,37,68.52,213,71.0
+AWS,10,18.52,71,23.67
+Databricks,11,20.37,67,22.33
+dbt,15,27.78,63,21.0
+Azure,6,11.11,69,23.0
+Apache Spark,9,16.67,64,21.33
+Google Cloud,8,14.81,52,17.33
+Airflow,8,14.81,38,12.67
+Snowflake,8,14.81,36,12.0
+Terraform,1,1.85,35,11.67
+BigQuery,5,9.26,28,9.33
+PyTorch,10,18.52,20,6.67
+Docker,4,7.41,22,7.33
+TensorFlow,6,11.11,20,6.67
+Kafka,3,5.56,22,7.33
+Kubernetes,5,9.26,19,6.33
+Data Engineering,18,33.33,0,0
+Machine Learning,16,29.63,0,0
+Data Pipelines,15,27.78,0,0
+Scala,0,0,12,4.0
+PostgreSQL,4,7.41,7,2.33
+Power BI,11,20.37,0,0
+Time Series Forecasting,11,20.37,0,0
+Data Modeling,10,18.52,0,0
+Git,10,18.52,0,0
+ETL or ELT,8,14.81,0,0
+Looker,7,12.96,0,0
+Tableau,7,12.96,0,0
+Data Visualization,6,11.11,0,0
+Data Warehousing,5,9.26,0,0
+Deep Learning,4,7.41,0,0
+Natural Language Processing,1,1.85,0,0
+R Programming,1,1.85,0,0

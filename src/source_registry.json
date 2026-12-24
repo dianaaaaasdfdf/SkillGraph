@@ -1,0 +1,58 @@
+{
+  "ADIN014NABB": {
+    "filename": "ADIN014NABB.pdf",
+    "course_name": "Data Warehousing and Business Analytics",
+    "source_type": "full_syllabus",
+    "original_file": "ADIN014NABB Data Warehousing and Business Analytics Sylabus 2026 (1).pdf",
+    "original_sha256": "77dad20cc4b7370c2e0898510d35bf8536e2a6a7baefbb9e753ba085794a98d9"
+  },
+  "ADIN012NABB": {
+    "filename": "ADIN012NABB.pdf",
+    "course_name": "Large-Scale Data Architectures",
+    "source_type": "course_introduction",
+    "original_file": "Large-scale_introduction-2 (3).pdf",
+    "original_sha256": "a25c66b9329f4d25bd6484e00f28951505a540c2fd445f4e35ff464d0052cc6a"
+  },
+  "ADIN017NABB": {
+    "filename": "ADIN017NABB.docx",
+    "course_name": "Statistical Methods for Time Series",
+    "source_type": "full_syllabus",
+    "original_file": "Syllabus_TimeSeries_2026 Autumn.docx",
+    "original_sha256": "e5919f6b0a3770914aa06f1deb9abd5d8db6ed54e8920560ca56de7ce632940b"
+  },
+  "ADIN010NABB": {
+    "filename": "ADIN010NABB.md",
+    "course_name": "Statistical Modelling",
+    "source_type": "syllabus_markdown",
+    "original_file": "Pasted markdown(1).md",
+    "original_sha256": "466bc940aac1e89fae7d7594feb6b63045b810d30c103db2ec6aeabda7909989"
+  },
+  "ADIN013NABB": {
+    "filename": "ADIN013NABB.pdf",
+    "course_name": "Self-Service Data Mining",
+    "source_type": "course_requirements_slides",
+    "original_file": "00_SSDM_CourseRequirements_2026.pdf",
+    "original_sha256": "04b82a3ecdfd8f58037cb0304fe754a87ada462c25f1a5d96f936e82b555fb74"
+  },
+  "ADIN015NABB": {
+    "filename": "ADIN015NABB.pdf",
+    "course_name": "Data Wrangling \u2013 Project Course",
+    "source_type": "course_introduction",
+    "original_file": "Part_I_Data_wrangling_introduction_2026.pdf",
+    "original_sha256": "792d6973fb6affb4959ce11529be57cbc7c370fa8b9de47705e6e5119b2a90cd"
+  },
+  "ADIN005NABB": {
+    "filename": "ADIN005NABB.pdf",
+    "course_name": "Advanced Database Systems",
+    "source_type": "seminar_introduction",
+    "original_file": "ADB S01S02-Advanced Databases-Introduction-Revisit.pdf",
+    "original_sha256": "ea65a026202ac696979bd7c3f71882e74e81706b4dd9f1488fe01e06f489df2e"
+  },
+  "ADIN003NABB": {
+    "filename": "ADIN003NABB.pdf",
+    "course_name": "Advanced Programming",
+    "source_type": "full_syllabus",
+    "original_file": "advanced-programming-syllabus-24-25.pdf",
+    "original_sha256": "9b763c944ff3cee16ba83272329b6e0b0b03859ac8f3d4d6a59947013b8715cf"
+  }
+}

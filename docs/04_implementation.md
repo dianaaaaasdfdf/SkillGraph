@@ -1,115 +1,125 @@
-# 04 — Implementation and transformation logic
+# 4. Implementation and reproducibility
 
-This chapter explains the two deployed Python Lambda functions and the SQL analysis developed for SkillGraph. The implementation aims to be understandable and reproducible: key rules are visible in the source code rather than hidden in a third-party machine-learning model.
+## A. Project evolution
 
-## 4.1 Job ingestion Lambda
+1. Original November implementation: Arbeitnow, curated course metadata, ESCO, S3, Lambda, Glue/Athena, workflow; historical 115-ad cohort and scenarios saved separately.
+2. Isolated v4 pilot: fresh live API input, quality checks, per-run snapshots and SQL/Python reconciliation, initial manual execution.
+3. Automated course discovery: public subject links, PDF validation, authorised S3 document fallback, hash-based approval. The first public-only attempt yielded no valid syllabuses. Added private course file ingestion from eight authorised documents.
+4. Scheduler and failure isolation tests: one controlled failure and two one-time scheduler triggers, then updated analytics and dashboard. Confirmed old run results persisted.
+5. Multi-source release: EuroJobs connector, canonical tag mapping, separate SQL integration, early-career and EU-cohort analysis, cross-source comparison. One-time schedule executed the updated version successfully. Daily recurrence had already been configured and enabled after the earlier scheduled tests; the multi-source upgrade kept the same target. No next-day observation claimed.
 
-The function `skillgraph-pipeline` runs on **Python 3.12**, with **1,024 MB** configured memory. The AWS bucket is `skillgraph-lsda-2026`, region `us-east-1`. Its source is available in [`src/ingestion/lambda_function.py`](../src/ingestion/lambda_function.py).
+The repository contains the exact combined final code from the three December update bundles and the initial pilot, plus new explanatory documents, export CSVs and offline consistency checks. `src/CODE_SHA256.txt` records the Python files. Do not mix November metrics with December's different method and source sample.
 
-**Live ingestion process:**
+## B. Code map
 
-1. Generate a UTC run ID and acquire the live S3 lock through a conditional `PutObject` request (`IfNoneMatch='*'`). If the lock is already held, the function raises an error rather than starting another live merge.
-2. Fetch up to five API pages. The current Python code uses `urllib`, a request timeout and short pauses between pages.
-3. Validate that each page contains job data. Reject individual job records without an identifier (`slug`/URL) or description, and deduplicate IDs inside the retrieved batch.
-4. Compute a SHA-256 fingerprint from title, company, location, description and URL. Compare each record with the persistent S3 master and count new, updated and unchanged records.
-5. Write the master, preliminary candidate file and Athena-ready `jobs.jsonl`. The title-based candidate filter contains **14 keyword patterns**, including `data analyst`, `data engineer`, `analytics engineer` and `machine learning engineer`.
-6. Write a run report to `runs/`; release the S3 lock in `finally`.
-
-The changed-record count reflects **fingerprint differences**, not necessarily a meaningful change to skills or vacancy conditions. The master is cumulative; no expiry or deletion detection is implemented.
-
-**Replay mode** reads a saved `raw/jobs/` batch and calculates differences against the current master without writing the production master, candidates or analytical JSONL. It still writes a diagnostic run report. This was explicitly tested with `persisted_live_outputs: false`; it prevents an old replay test from rolling back current job content.
-
-Example invocations:
-
-```json
-{"mode":"live"}
-```
-
-```json
-{"mode":"replay","raw_key":"raw/jobs/batch_20261124_193006_415632.json"}
-```
-
-**Limitations.** The lock safeguards a single ingestion writer in the tested normal path, but a collision test and full workflow-level serialization were not completed. A crash may leave a stale lock requiring manual inspection. The candidate flag is a first-stage **job-title** filter and does not validate region, seniority or mandatory skill requirements.
-
-## 4.2 Skill extraction Lambda
-
-The second function, `skillgraph-skill-extractor`, runs separately, also on **Python 3.12** with **1,024 MB** configured memory. Source: [`src/extraction/lambda_function.py`](../src/extraction/lambda_function.py).
-
-**Inputs:**
-
-```text
-clean/jobs/analytics/jobs.jsonl
-clean/courses/skill_evidence/SkillGraph_course_skill_evidence_v2_verified.jsonl
-clean/esco/reference/SkillGraph_esco_reference.jsonl
-```
-
-**Outputs:**
-
-```text
-curated/job_skills/latest/job_skill_matches.jsonl
-curated/course_skills/latest/course_skill_matches.jsonl
-quality/skill_extraction/latest/report.json
-runs/skill_extraction/report_<RUN_ID>.json
-```
-
-**Processing logic.** The function reads line-delimited JSON using newline separation, strips basic HTML tags, decodes entities and applies **37 named regular-expression rules**. A rule records its matched phrase and surrounding text as evidence, plus an ESCO URI only when its configured label matches a unique concept in the reference data. Otherwise the skill remains a `TECHNOLOGY_TAG`. One rule produces at most one link per job; a job can match multiple skills.
-
-The course integration uses explicit syllabus-phrase lists attached to each rule. It includes only evidence marked `include_for_coverage = true` and retains `DIRECT_TOPIC` or `RELATED_TOPIC` for interpretation. A topic can be related without documenting hands-on mastery of a specific technology.
-
-**Quality correction.** We manually inspected examples and discovered that a permissive Spark rule matched “spark new ideas”. The rule was changed to recognize product-specific contexts, including `PySpark`, `Apache Spark` and capitalized `Spark`. We also narrowed `Git` to avoid treating generic `GitHub` references as direct Git evidence. This reduced false or questionable positives in the earlier sample. It does **not** mean the complete 37-rule dictionary has a measured precision or recall score.
-
-## 4.3 Glue and Athena integration
-
-AWS Glue crawlers registered data from the S3 sources in `skillgraph_db`. The main tables are `sg_catalog`, `sg_skill_evidence`, `sg_reference`, `sg_analytics`, `sg_js_latest` and `sg_cs_latest`. The crawlers are run on demand; they are **not** part of the deployed two-Lambda state machine.
-
-| Dataset | Verified result at final analysis |
-|---|---:|
-| Course catalog | 9 courses |
-| Syllabus topic evidence | 71 topic rows |
-| ESCO reference | 13,939 unique concept URIs |
-| Job master following final live run | 3,026 source job IDs |
-| Preliminary analyzed job candidates | 115 |
-| Candidate jobs with ≥1 rule match | 112 |
-| Distinct job–skill relationships | 680 |
-| Curated course–skill evidence links | 18 |
-| Distinct skill types observed in jobs | 35 of 37 rules |
-
-The final Athena data-quality check found **zero orphan job–skill links** and **zero duplicate `(job_id, skill_name)` pairs**. This validates the relationships in the saved cohort, but not the semantic correctness of every skill mention.
-
-The SQL layer creates `sg_final_skill_comparison` and `sg_review_priorities`. Job demand is measured as:
-
-\[
-\text{Demand percentage}_s = 100 \times \frac{\text{Distinct candidate jobs mentioning skill }s}{115}
-\]
-
-For example, Python appears in 83 of 115 candidate jobs (72.2%), and SQL appears in 69 (60.0%). This counts **mentions in descriptions**, which may be optional, contextual or historical—not necessarily required competencies.
-
-## 4.4 Skill co-occurrence and proposed workshop optimization
-
-The analysis joins job–skill records to count which technologies appear together. It then evaluates **six proposed workshop modules**, each with an *illustrative* teaching-hour cost and target-technology list. Athena SQL enumerates all **63 nonempty module combinations**, removes those above the chosen hours budget, and ranks the feasible combinations by either:
-
-- `MAX_LINKS`: number of distinct job–skill relationships targeted;
-- `MAX_JOBS`: number of distinct advertisements mentioning at least one targeted skill.
-
-Budget scenarios of 8, 10, 12, 14 and 16 hours were tested. The final **115-job** 12-hour `MAX_LINKS` plan selected **Lakehouse Engineering (5h), Analytics Engineering (4h) and Cloud Data Warehouses (3h)**, covering **199 job–skill relationships across 67 advertisements**. `MAX_JOBS` selected a different 12-hour plan covering **186 links across 73 advertisements**. These outcomes quantify *observed technology mentions targeted*; they do not measure teaching effectiveness or graduate employability.
-
-## 4.5 Physical snapshots and reproducibility
-
-Athena `CREATE TABLE AS SELECT` created two Snappy Parquet datasets after the final successful workflow execution. These tables are deliberately immutable analytical evidence for this submission:
-
-| Final table | Verified check |
+| File | Responsibility |
 |---|---|
-| `skillgraph_db.sg_skill_comparison_snapshot_20261129_final_v2` | 37 skill rows; 35 with observed mentions; 115 candidates |
-| `skillgraph_db.sg_optimization_snapshot_20261129_final` | 10 rows; 5 budgets; 2 objectives |
+| `src/pilot.py` | CloudShell deployment/read-only checks; manual/failure/scheduled tests, upgrades, monitoring and exports |
+| `src/pipeline.py` | Handler, primary acquisition and validation, S3 immutable writes, SQL, orchestrated analysis |
+| `src/engine.py` | Text cleaning, role keywords, 37 skill regexes, ESCO mapping, curated course matching |
+| `src/sources.py` | Public syllabus discovery and PDF validation; private file parsing, review, hash approvals |
+| `src/source_registry.json`, `public_urls.json` | Course registration and verified public link overrides |
+| `src/syllabus.py` | Optional private TXT inbox for reviewer proposals |
+| `src/eurojobs.py` | Three secondary API calls, ID cleaning, provider alias mapping, segmentation, cross-source comparison |
+| `src/analytics.py` | Demand, documented-link coverage, co-occurrence, scenario reach, snapshot change |
+| `src/segments.py` | Primary role, seniority and geography cues |
+| `src/decision.py` | Enumerate and score feasible one/two-workshop portfolios |
+| `src/reporting.py` | Generate human-readable HTML from final metrics |
+| `src/pypdf/` | Vendored PDF parser and upstream license |
 
-The first skill-snapshot attempt failed because a timestamp with timezone was not supported for the CTAS output type. The successful `_v2` statement serialized the snapshot time as an ISO-8601 UTC string and used a new empty S3 output prefix. Athena CTAS should not be repeated against a nonempty destination.
+## C. Review the project offline before deploying
 
-The repository includes the successful creation queries separately from their validation queries. Unlike the live `latest` data and Athena views, these Parquet snapshots **do not update automatically** when the API changes.
+From the repository root:
 
-## 4.6 Orchestration and monitoring
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+python tests/validate_evidence.py
+```
 
-The deployed Step Functions Standard workflow, `skillgraph-workflow`, invokes `IngestJobs` and then `ExtractSkills`. Its input is supplied through `ingestion_event`, and the execution outputs retain both Lambda results. The final recorded execution on **29 November 2026** succeeded with both stages and took approximately **12.7 seconds**. See [the verified execution report](appendix/final_execution.md) and the sanitized [deployed state machine definition](../workflows/state_machine_deployed_REDACTED.asl.json).
+Open `results/dashboard.html` in your browser. The evidence test checks input hashes, original HTML hash, counts, percentages and scenario constraints. It does not call any AWS service or reprocess private raw data.
 
-The current state machine does not contain explicit `Choice` states checking application-level error payloads, automatic Glue crawler executions or automatic Athena snapshot refreshes. The daily EventBridge schedule exists but remains **disabled**; CloudWatch includes a failure alarm with no notification destination. These are important distinctions between the implemented prototype and a production-ready always-on system.
+## D. AWS setup (existing learner lab)
 
-For full commands, source-file locations and expected checks, see the [reproducibility guide](10_reproducibility.md) and [data-quality chapter](05_data_quality.md).
+The final version is already deployed in the project author's lab. For an existing lab, first check instead of reinstalling. The zip packages are not additional AWS resources. CloudShell is just the authenticated terminal used to execute Python deployment commands and AWS CLI; Lambda runs the actual scheduled pipeline without CloudShell.
+
+For a separate environment, follow the prerequisites explicitly; do not blindly point to another account's bucket.
+
+1. Select AWS Region **US East (N. Virginia), us-east-1**. Confirm authorised account and supported services.
+2. Create or select a private S3 bucket. Bucket names are globally unique. Existing code uses `skillgraph-lsda-2026`; change `BUCKET`, `DB`, hardcoded DDL location and output bucket in `src/pipeline.py`, and the SQL files, to your own resources. Ensure S3 public access is blocked.
+3. Create Glue Data Catalog database `skillgraph_db` (or update code). Ensure Athena primary workgroup is available and can write query results to S3.
+4. Configure execution permissions. The educational deployment uses the existing `LabRole` for Lambda, Step Functions and Scheduler. Do not create broad access policies; ensure permitted trust relationships and access for functions, state machine start/invoke, prefix-specific S3 read/write/list, Athena queries and Glue table metadata. The user installing also needs relevant IAM pass-role/deploy rights. In a separate environment prefer distinct roles; consult institutional administrator. Adapt `pilot.py` role/resource names accordingly.
+5. Upload the pinned references from the repo root, using your own bucket:
+
+```bash
+aws s3 cp reference/SkillGraph_course_skill_evidence_v2_verified.jsonl s3://skillgraph-lsda-2026/clean/courses/skill_evidence/SkillGraph_course_skill_evidence_v2_verified.jsonl
+aws s3 cp reference/SkillGraph_esco_reference.jsonl s3://skillgraph-lsda-2026/clean/esco/reference/SkillGraph_esco_reference.jsonl
+```
+
+6. Optional authorised course documents: store private copies using the names in `src/source_registry.json`, not public GitHub. From the repo root, where `private/registered_documents/` contains your files:
+
+```bash
+aws s3 sync private/registered_documents/ s3://skillgraph-lsda-2026/skillgraph_pilot_v4/syllabus-documents/
+```
+
+The pinned documents are not distributed. Updated files must match the registered course identity or original hash. Without them public acquisition may be partial/unavailable, but baseline curated reference analysis can still operate.
+
+7. Check the existing lab from the repo root:
+
+```bash
+python src/pilot.py check
+```
+
+The command checks earlier workflow, original schedule, reference objects, Glue database, Athena workgroup and LabRole. For a fresh account the old workflow/schedule do not exist; this is expected.
+
+8. Create **only if not already deployed**:
+
+```bash
+python src/pilot.py install
+```
+
+It creates Lambda (1024 MB, Python 3.12, 600s) and Standard state machine. Existing v4 resources are updated with `python src/pilot.py upgrade` instead. Do not run install and upgrade unnecessarily or erase historical data. Both commands package the source files and vendored PDF parser; SDK boto3 is available in CloudShell/Lambda.
+
+9. Verify manual run and inspect results:
+
+```bash
+python src/pilot.py manual
+python src/pilot.py results
+```
+
+Wait until a success or failure manifest is produced; inspect Step Functions execution details. The handler emits separate status files and fails if primary data is invalid or mismatched.
+
+10. Test scheduling once the manual run succeeds:
+
+```bash
+python src/pilot.py one-test
+```
+
+This creates a single test scheduled three minutes ahead, UTC; the instruction will print the planned time. It automatically deletes after completion. Wait until after the scheduled time and inspect the execution in the AWS console. The final deployed onetime schedule was observed to succeed. The optional `two-tests` command creates triggers in 3 and 16 minutes. Avoid duplicate tests if already scheduled.
+
+11. Enable the daily schedule only once; it is **already enabled in the final lab**:
+
+```bash
+python src/pilot.py daily
+aws scheduler get-schedule --name skillgraph-pilot-v4-daily --query '{Name:Name,State:State,Frequency:ScheduleExpression,Timezone:ScheduleExpressionTimezone}' --output table --no-cli-pager
+```
+
+Expected output: ENABLED, `cron(0 9 * * ? *)`, Europe/Berlin. Existing schedule throws ResourceAlreadyExists/Conflict; inspect rather than creating duplicate schedules.
+
+12. Configure monitoring and export current results:
+
+```bash
+python src/pilot.py monitor
+python src/pilot.py multisource
+python src/pilot.py dashboard
+python src/pilot.py evidence
+```
+
+These last commands generate/locate the latest successful HTML and aggregate reports, and save local evidence JSON. They do not generate fake job data. Inspect the new files and retain private originals. An additional controlled failure test is available using `python src/pilot.py failure` but should only be used in a test environment.
+
+## E. SQL reproduction
+
+Use [sql/](../sql/README.md). From the private S3 fact prefix, identify an actual batch ID. In Athena select database `skillgraph_db`, run the DDL if missing and substitute the batch ID. Reproduce the anti-join for each kind independently. Note that the current final references and source API samples may change, so live reruns are not expected to return identical counts. The archived results represent the recorded date and hashes.
+
+## F. Source-review example
+
+For a valid private or public document, the run stores skill proposals and the document SHA-256. A course coordinator may review the full context and submit an approval JSON to the private S3 `approved/` prefix, with actual `code`, actual current `sha256`, and a list named `skills` of confirmed canonical names. Do not approve inferred prerequisites or generic staff biography references. The system matches approvals against current hash and extracted hits. The final run had zero approved additions; the version-bound approval is unit-tested, not demonstrated with a real coordinator approval. 

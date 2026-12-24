@@ -1,0 +1,16 @@
+flowchart LR
+  A[Arbeitnow job-board API] --> L
+  B[EuroJobs.ai jobs API] --> L
+  C[Corvinus public course pages] --> L
+  D[Private authorised course files in S3] --> L
+  E[ESCO reference and curated evidence in S3] --> L
+  S[EventBridge Scheduler 09:00 Europe/Berlin] --> W[Step Functions Standard RunPilot]
+  W --> L[AWS Lambda Python 3.12]
+  L --> R[S3 raw snapshots and document versions]
+  L --> F[S3 batch partition JSONL facts]
+  F --> G[Glue Data Catalog]
+  G --> Q[Athena separate anti-joins]
+  Q --> L
+  L --> H[S3 run report dashboard and status]
+  W --> M[CloudWatch execution metrics and alarms]
+  H --> U[Programme director career services students]

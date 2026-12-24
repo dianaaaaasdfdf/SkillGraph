@@ -1,91 +1,78 @@
-# 03 — AWS architecture and data flow
+# 3. Pipeline architecture and data model
 
-## 3.1 Design overview
+## Deployed design
 
-SkillGraph uses a serverless architecture in AWS `us-east-1`, built within AWS Academy Learner Lab. This was suitable because the main workload consists of short API collection runs, small reference datasets and interactive SQL analysis. The design separates **collection**, **transformation**, **cataloging** and **analysis**, so each part can be tested independently.
+```mermaid
+flowchart LR
+   A[Arbeitnow JSON] --> L[Lambda Python 3.12]
+   B[EuroJobs.ai JSON] --> L
+   C[Public course pages] --> L
+   D[S3 curriculum and ESCO] --> L
+   S[EventBridge Scheduler] --> W[Step Functions Standard]
+   W --> L
+   W --> M[CloudWatch alarms]
+   L --> R[S3 raw and reference snapshots]
+   L --> F[S3 batch facts]
+   F --> G[Glue Data Catalog]
+   G --> Q[Athena SQL]
+   Q --> L
+   L --> H[S3 HTML and JSON results]
+```
 
-![SkillGraph AWS architecture](../architecture/skillgraph_architecture.png)
+The workflow name and Lambda function are `skillgraph-pilot-v4`, in us-east-1. The State Machine is Standard and consists of one actual Task, `RunPilot`, with timeout 615s. Lambda has 1,024 MB memory and 600s timeout. All stages in the code are sequential inside the Task, not separate Lambda functions. The API snapshots, course parsing, SQL reconciliation and results are managed by that Lambda. The event carries the scheduler name, scheduled timestamp and execution ID. Existing earlier pipeline resources are left intact; the old daily schedule was disabled.
 
-The primary diagram is deliberately simplified into one left-to-right data flow. Its [editable Mermaid equivalent](../architecture/skillgraph_architecture.mmd) is included, along with a [more detailed earlier diagram](../architecture/skillgraph_architecture_original_detailed.png) and [detailed Mermaid source](../architecture/skillgraph_architecture_detailed.mmd). The simplified view does **not** imply that Glue crawlers or Athena snapshot creation are orchestrated automatically; those steps were run on demand.
+Why this architecture? S3 is cheap, durable and can preserve separate observed versions; Lambda eliminates a permanent server; Step Functions provides a workflow execution history and a failure state; Athena uses SQL over data in S3 without provisioning a database server; the Glue Data Catalog provides table schema metadata; EventBridge produces repeatable scheduled triggers; CloudWatch monitors workflow failure/timeout. Using these services reduces manual analyst intervention but does not make the implementation infinitely scalable.
 
-## 3.2 End-to-end data flow
+## Logical flow and data contracts
 
-**Stage 1 — Collect job data.** An on-demand Step Functions execution sends a `live` or `replay` instruction to `skillgraph-pipeline`. In live mode, this Lambda fetches at most five pages from Arbeitnow and saves the source responses to S3 `raw/jobs/`. Its incremental merge updates the job master and exports newline-delimited JSON for analysis. In replay mode, it reads a saved batch and performs a dry-run comparison without overwriting the live master.
+1. Trigger and write immutable start manifest.
+2. Collect raw JSON pages; save primary API responses.
+3. Validate/deduplicate primary job records and mark candidates.
+4. Read and hash curated course evidence and ESCO reference; store per-run snapshots.
+5. Check public syllabus sources; if unavailable, parse registered private course documents and screen review inbox. Verify approvals by document hash.
+6. Extract primary canonical ad-skill and course-skill matches. Collect and normalize EuroJobs, map provider tags separately.
+7. Save a unified JSONL fact shape partitioned by AWS Lambda request ID (batch); execute the Athena SQL join once per board and compare unmatched pairs with independent Python sets.
+8. Calculate KPIs, co-occurrence, segments, observed snapshot change and workshop optimization; generate HTML and JSON.
+9. Write success manifest only after dashboard generation. On exception write failure manifest and re-raise; earlier run keys stay unchanged.
 
-**Stage 2 — Extract skills.** The second Lambda, `skillgraph-skill-extractor`, reads the analytical jobs JSONL, ESCO reference and verified syllabus-evidence JSONL. It applies **37 transparent, rule-based skill patterns**, stores at most one match per rule per job, includes the triggering text and evidence snippet, and produces the job–skill and course–skill datasets under `curated/`.
+## Logical model
 
-**Stage 3 — Catalog and analyze.** AWS Glue crawlers register the source and curated datasets in the Glue Data Catalog. Athena views calculate employer demand, course evidence, co-occurrence and workshop optimization. The Glue crawlers and Athena analysis are **not tasks inside the deployed Step Functions workflow**; they were run on demand for the project.
+| Entity | Grain | Key | Representative fields |
+|---|---|---|---|
+| Primary normalized job | One source ad | `arbeitnow:<slug>` | title, description, company, location, candidate flag |
+| Secondary normalized job | One source ad | `eurojobs:<id>` | title, company, country, seniority, candidate flag |
+| Job-skill | One distinct ad-canonical skill | job_id + skill_name | source field, ESCO URI if mapped, mapping status |
+| Course evidence | One curated course topic/evidence row | course_id + skill phrase + source | include_for_coverage, location, evidence type |
+| Course-skill | One recognized course-skill association (may have multiple evidence rows) | course_id + skill_name | evidence metadata, rule mapping |
+| Athena integrated fact | One job/course skill association | batch + kind + item_id + skill | kind=job, secondary_job or course |
+| Run / dashboard | One invocation | batch | timestamps, quality counts, sources, KPIs, optimizer, status |
 
-**Stage 4 — Preserve results.** Two Athena `CREATE TABLE AS SELECT` (CTAS) queries wrote the final 29 November analysis to Parquet in S3. These are dated, physical snapshots that remain unchanged when a new Lambda execution updates the `latest` files.
+Partition projection is enabled with injected batch value; no crawler is necessary for the new table. The DDL registers one external table in Glue Data Catalog, `skillgraph_db.sg_pilot_v4`. SQL filters all CTEs by the same batch, extracts job links, LEFT JOINs to DISTINCT documented course skills, and selects unmatched links. A distinct course skill list prevents a course appearing twice from multiplying the ad-skill count. Source kinds stay separate.
 
-## 3.3 Services and justification
+## S3 storage
 
-| Service | Role in SkillGraph | Design reason |
-|---|---|---|
-| AWS Lambda (`skillgraph-pipeline`) | Ingest API batches, deduplicate and maintain master | Short, repeatable Python task with no permanent server |
-| AWS Lambda (`skillgraph-skill-extractor`) | Detect and normalize skill mentions | Isolates transformation logic for independent testing |
-| Amazon S3 | Store raw, cleaned, curated, evidence and Parquet datasets | Durable data-lake layout with clear processing stages |
-| AWS Glue crawlers / Data Catalog | Discover schemas and register S3 data | Enables Athena to query multiple JSONL sources |
-| Amazon Athena | Join, validate, aggregate and optimize | SQL-on-S3 analysis without a database server |
-| AWS Step Functions Standard | Invoke ingestion, then extraction | Explicit order and inspectable execution history |
-| EventBridge Scheduler | Configured daily trigger | Operational option, **disabled** at the evidence cutoff |
-| CloudWatch | Lambda logs, workflow metrics, failure alarm | Records runs and supports failure detection |
-
-## 3.4 Main S3 storage layers
+Existing bucket: `skillgraph-lsda-2026`. The current release uses an isolated prefix:
 
 ```text
-s3://skillgraph-lsda-2026/
-├── raw/jobs/batch_<RUN_ID>.json
-├── clean/jobs/jobs_master.json
-├── clean/jobs/job_candidates_latest.json
-├── clean/jobs/analytics/jobs.jsonl
-├── clean/esco/reference/SkillGraph_esco_reference.jsonl
-├── clean/courses/catalog/SkillGraph_courses_v2_verified.jsonl
-├── clean/courses/skill_evidence/SkillGraph_course_skill_evidence_v2_verified.jsonl
-├── curated/job_skills/latest/job_skill_matches.jsonl
-├── curated/course_skills/latest/course_skill_matches.jsonl
-├── curated/snapshots/skill_comparison_20261129_final_v2/
-├── curated/snapshots/optimization_20261129_final/
-├── quality/skill_extraction/latest/report.json
-├── runs/
-├── locks/skillgraph_ingestion_live.lock   # only present while a live run holds the lock
-└── athena-results/
+clean/courses/skill_evidence/SkillGraph_course_skill_evidence_v2_verified.jsonl
+clean/esco/reference/SkillGraph_esco_reference.jsonl
+skillgraph_pilot_v4/
+  syllabus-documents/         private registered source files
+  document-versions/         course code/hash/format
+  inbox/                     optional course-code.txt materials for screening
+  approved/                  version-bound human approvals
+  runs/<batch>/
+    start.json, raw.json, syllabus.jsonl, esco.jsonl
+    sources.json, approved.json, review.json, quality.json
+    job_matches.json, course_matches.json
+    eurojobs_raw.json, eurojobs_normalized.json, eurojobs_skill_links.json
+    dashboard.html, success.json OR failure.json
+  facts/<batch>/rows.jsonl
+  queries/                    Athena query outputs
 ```
 
-The bucket had **143 objects and 175,361,034 bytes** at the recorded CloudShell inventory check. This is a point-in-time footprint, not a forecast of storage growth.
+Raw ad descriptions and evidence snippets are private. The public-ready repo includes only aggregate outputs, pinned reference metadata, code, tests and a version-matched dashboard. The fact table uses JSON Lines for simple interoperability; Parquet/columnar partitioning and retention policies would be better at higher scale, but are not claimed as deployed for v4.
 
-## 3.5 Data model and Athena tables
+## Scalability options (not deployed)
 
-The pipeline works with different levels of detail:
-
-| Dataset | Record grain | Key or deduplication |
-|---|---|---|
-| Jobs master / `sg_analytics` | One stored advertisement | Arbeitnow source identifier |
-| ESCO / `sg_reference` | One skill concept | `conceptUri` |
-| Course catalog / `sg_catalog` | One university course | `course_id` |
-| Syllabus evidence / `sg_skill_evidence` | One documented course-topic statement | Source-specific evidence row |
-| Job skill matches / `sg_js_latest` | One matched skill rule per job | `(job_id, skill_name)` |
-| Course skill matches / `sg_cs_latest` | One eligible topic-to-rule relationship | Evidence row and skill |
-
-The analytical views `sg_final_skill_comparison` and `sg_review_priorities` bring demand and course evidence together using reviewed rule names and ESCO URIs where valid. Missing course evidence is kept visible as `NEEDS_CURRICULUM_REVIEW`, **not** labeled a confirmed educational gap.
-
-Our final physical Athena tables are:
-
-- `skillgraph_db.sg_skill_comparison_snapshot_20261129_final_v2`: **37 skill rows**, of which **35 appeared in the 115-job sample**.
-- `skillgraph_db.sg_optimization_snapshot_20261129_final`: **10 scenarios**, covering **5 budgets × 2 objectives**.
-
-These were manually created after the successful 29 November workflow execution. They are not continuously refreshed by Step Functions.
-
-## 3.6 Orchestration, monitoring and limitations
-
-The deployed state machine `skillgraph-workflow` contains two tasks, `IngestJobs` followed by `ExtractSkills`. A live run uses:
-
-```json
-{"ingestion_event":{"mode":"live"}}
-```
-
-Both tasks succeeded on **29 November 2026** in an end-to-end execution lasting approximately **12.7 seconds**. Ingestion produced **3,026 stored jobs** and **115 preliminary candidates**; extraction produced **680 distinct job–skill links** across **112 candidate jobs**, plus **18 course-evidence links**. Evidence and detailed timestamps are in [the final run report](appendix/final_execution.md).
-
-The ingestion Lambda uses an S3 conditional-create lock to block overlapping **live ingestion** writers. We observed the lock being acquired and released in a normal AWS test. However, simultaneous collision handling was not stress-tested, and this lock does **not** serialize the entire two-stage workflow. The current Step Functions definition also lacks an explicit check for an application-level error returned as a normal Lambda payload. The configured EventBridge schedule therefore remained **disabled**. The CloudWatch `ExecutionsFailed` alarm was created without email notifications.
-
-These limits are part of the deployed implementation and are documented rather than described as completed production-grade automation.
+Separate ingestion/parsing/integration tasks; Step Functions retries and catches per source; source-specific watermark/manifest and DLQ; partition by date plus batch, compact to Parquet; DynamoDB idempotency key (scheduled delivery) and a manifest pointer; institution-managed course catalog; limited IAM roles and KMS; maintain sufficient approved source access; alert action and monitoring of data freshness/coverage. See [costs](09_costs.md) and [limitations](10_limitations_rubric.md).
