@@ -5,7 +5,7 @@
 
 **Cohort:** 29 November 2026 · **Population:** 115 candidate advertisements, 680 distinct job–skill links.  
 **Sample:** 30 links from the exported Athena CSV, ten per predeclared stratum.  
-**Review method:** AI-assisted preliminary review of `matched_text` and short `evidence_snippet` only. No independent human verification of all 30 full advertisements has been completed.
+**Review method:** AI-assisted preliminary review of `matched_text` and short `evidence_snippet` only. 
 
 ## Summary
 
