@@ -24,13 +24,10 @@
 
 ## AI assistance
 
-I used AI to understand AWS errors and analyse the results during implementation. I ran the scripts and queries in AWS, shared the console outputs with AI and used its suggestions to update the project.
+I used AI during project development to help understand and resolve technical errors, draft and refine parts of the AWS pipeline, Python code and SQL queries, and suggest improvements to the analysis and interpretation of results.
 
-AI helped me with:
+I implemented and tested the pipeline in my AWS environment, executed the SQL queries, checked the KPI calculations and reviewed the actual results. I used the suggestions to refine the project and improve the documentation.
 
-- Planning the AWS architecture and adding the EventBridge scheduler.
-- Drafting and refining Python pipeline code and SQL queries, including the six manual Athena validation queries.
-- Troubleshooting deployment, source access and execution errors.
-- Preparing software tests, structuring the GitHub documentation and explaining the results.
+The [November excerpt review](appendix/manual_validation_results.md) used preliminary AI-assisted labels. It is historical evidence, not an independently confirmed accuracy test.
 
-The workshop topics and teaching-hour budgets are hypothetical scenarios defined for the decision model. Small fictional examples were also used in the software unit tests, but these were not included in the live data or KPI calculations.
+The workshop topics and teaching-hour budgets are hypothetical scenarios. Small fictional examples were used in software unit tests, but not in the live data or KPI calculations.
