@@ -24,17 +24,12 @@
 
 ## AI assistance
 
-I used AI to help develop the pipeline, understand AWS errors and analyse the results during implementation. I ran the scripts and queries in AWS, shared the console outputs with AI and used its suggestions to update the project.
+I used AI to understand AWS errors and analyse the results during implementation. I ran the scripts and queries in AWS, shared the console outputs with AI and used its suggestions to update the project.
 
 AI helped me with:
 
 - Planning the AWS architecture and adding the EventBridge scheduler.
-- Drafting and refining Python and SQL code for job collection, data cleaning, skill matching, syllabus extraction and Athena integration.
 - Troubleshooting deployment, source access and execution errors.
-- Reviewing the skills extracted from job advertisements and identifying tags that still needed to be mapped.
-- Analysing the KPI results and comparing different workshop combinations.
 - Preparing software tests, structuring the GitHub documentation and explaining the results.
-
-I tested the updated pipeline in my AWS learner lab, checked the scheduled executions and exported the actual results used in this project. After the final execution, I used AI to help draft six validation queries, ran them myself in Athena and used the returned results to check the analysis. I saved the actual screenshots and four original CSV exports. Two small result tables were transcribed from their screenshots. The final job-market analysis uses real job advertisements, course evidence and the ESCO reference. I did not use AI to generate a synthetic analytical dataset.
 
 The workshop topics and teaching-hour budgets are hypothetical scenarios defined for the decision model. Small fictional examples were also used in the software unit tests, but these were not included in the live data or KPI calculations.
