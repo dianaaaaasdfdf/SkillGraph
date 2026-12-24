@@ -100,24 +100,22 @@ After the final scheduled run, I also ran six SQL queries in Athena to check the
 
 ## Repository structure
 
-```text
-README.md
-docs/                  Project documentation
-architecture/          Architecture diagrams
-src/                   Final Python pipeline and PDF parser
-sql/                   Athena queries
-  validation_20261224/ Executed SQL checks
-reference/             ESCO and course evidence metadata
-evidence/              AWS console screenshots
-  athena/              Six December SQL result screenshots
-results/               Final results, dashboard and run history
-  athena_validation/   SQL validation result tables
-  historical/          Earlier November analysis
-tests/                 Software and data consistency checks
-.github/workflows/     Automated GitHub repository checks
-```
+| Folder | Contents |
+|---|---|
+| [docs/](docs/README.md) | Twelve chapters covering the business case, implementation, results and validation |
+| [architecture/](architecture/README.md) | Current December pipeline diagram and earlier November diagrams |
+| [src/](src/README.md) | Python pipeline, deployment commands, analysis and reporting code |
+| [reference/](reference/README.md) | Course evidence and ESCO reference used by the final pipeline |
+| [data/](data/) | Earlier reference preparation inputs, manifests and verified course metadata |
+| [sql/](sql/README.md) | Deployed SQL logic, six executed validation queries and historical SQL |
+| [results/](results/README.md) | Final report, dashboard, CSVs, execution history and earlier results |
+| [evidence/](evidence/README.md) | Actual console screenshots and links to the Athena analysis |
+| [figures/](figures/README.md) | Graphs from the November analysis |
+| [workflows/](workflows/README.md) | Current workflow description and earlier exported ASL definitions |
+| [tests/](tests/README.md) | Offline software tests and exported-result checks |
+| [.github/workflows/](.github/workflows/) | Automated repository checks |
 
-Some earlier project files are retained in the repository to show its development. The documentation linked above and the final report describe the December version. The original implementation is also preserved in the [backup-v1 branch](https://github.com/dianaaaaasdfdf/SkillGraph/tree/backup-v1).
+For the final project, I recommend starting with the twelve linked chapters, the December architecture, the final report and the six Athena checks. The November documents and results show my earlier development work and should not be mixed with the December cohort. The original implementation is also preserved in the [backup-v1 branch](https://github.com/dianaaaaasdfdf/SkillGraph/tree/backup-v1).
 
 ## Running the offline checks
 

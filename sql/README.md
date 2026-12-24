@@ -16,3 +16,7 @@ To run the queries, select database `skillgraph_db` in Athena and replace `<BATC
 The actual join runs once for Arbeitnow (`job`) and once for EuroJobs (`secondary_job`). The results are kept separate because their data collection methods differ. In the final execution, each SELECT scanned 240,150 bytes. The Lambda function also calculates the unmatched pairs using Python sets and verifies that the two methods return identical results. A failed comparison is recorded as an error instead of being treated as a valid result.
 
 See [architecture and data model](../docs/03_architecture.md) for how the table fits into the pipeline.
+
+## November SQL scripts
+
+The other numbered files in this folder are from the earlier Glue tables and 115-advertisement snapshot. Their [execution order](00_execution_order.md) is documented separately. They do not form part of the current scheduled analysis. The six [December validation queries](validation_20261224/) use the final integrated fact table and are the best place to start when checking the final results.
