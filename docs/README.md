@@ -17,8 +17,4 @@ This is the documentation index for the final December 2026 version.
 | [11 References](11_references.md) | Sources, pricing documentation and AI assistance |
 | [12 Athena validation](12_athena_validation.md) | Six executed queries, screenshots, result tables and interpretation |
 
-## Earlier November analysis
-
-I kept the following chapters as historical records: [data sources](02_data_sources.md), [data quality](05_data_quality.md), [KPIs](06_kpis_and_results.md), [optimization](07_optimization.md), [reproducibility](10_reproducibility.md), [limitations](11_limitations.md) and [references](12_references.md). They describe the earlier 115-advertisement analysis, not the final two-source December run. The [technical appendix](appendix/README.md) contains the detailed November validation and execution records. Use the twelve chapters above for the final project.
-
 The full project overview is in the [main README](../README.md).

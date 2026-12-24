@@ -18,6 +18,4 @@ The December pipeline starts in `pipeline.handler`. I used `pilot.py` from Cloud
 | [CODE_SHA256.txt](CODE_SHA256.txt) | Checksums of the main December Python files |
 | `pypdf/` | Third-party PDF parsing dependency, with its original license |
 
-The `ingestion/` and `extraction/` folders contain the earlier November Lambda functions. The `reference_prep/` folder holds the ESCO reference preparation script. The `quality/` folder contains the script for summarizing independently confirmed manual review labels; provisional labels are not treated as verified accuracy results.
-
 To follow the current implementation steps, see [Implementation and reproduction](../docs/04_implementation.md). For offline checks, see [Tests](../tests/README.md).

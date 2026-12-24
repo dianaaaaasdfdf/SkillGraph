@@ -28,6 +28,5 @@ I used AI during project development to help understand and resolve technical er
 
 I implemented and tested the pipeline in my AWS environment, executed the SQL queries, checked the KPI calculations and reviewed the actual results. I used the suggestions to refine the project and improve the documentation.
 
-The [November excerpt review](appendix/manual_validation_results.md) used preliminary AI-assisted labels. It is historical evidence, not an independently confirmed accuracy test.
 
 The workshop topics and teaching-hour budgets are hypothetical scenarios. Small fictional examples were used in software unit tests, but not in the live data or KPI calculations.

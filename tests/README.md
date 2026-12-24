@@ -13,4 +13,3 @@ The first command runs the 15 unit tests for data cleaning, skill matching, work
 
 The same current-version commands are configured in [GitHub Actions](../.github/workflows/checks.yml), so the repository can be checked automatically. These tests are separate from the live AWS workflow executions described in [automation and monitoring](../docs/08_operations.md).
 
-The earlier `validate_repo.py` file is retained as part of the November project history. It checks the original 115-advertisement analysis rather than the December results.

@@ -22,7 +22,7 @@ The two job boards use different identifiers, so I also checked whether their no
 
 ## How the curriculum data is collected
 
-One of my goals when improving the original project was to reduce manual syllabus collection. I implemented a function that checks the official Corvinus subject pages for the link labelled "Detailed Course Syllabus Sheet ENG". It accepts links on the allowed institutional domains or an explicitly registered URL. It then checks whether the downloaded file is a PDF, contains readable text and matches the course code. It limits the file size and number of pages, records a SHA-256 hash and does not try to bypass a login. The file for manually registered public URLs is currently empty.
+One of my goals was to reduce manual syllabus collection. I implemented a function that checks the official Corvinus subject pages for the link labelled "Detailed Course Syllabus Sheet ENG". It accepts links on the allowed institutional domains or an explicitly registered URL. It then checks whether the downloaded file is a PDF, contains readable text and matches the course code. It limits the file size and number of pages, records a SHA-256 hash and does not try to bypass a login. The file for manually registered public URLs is currently empty.
 
 I also tested whether this approach could be extended beyond my own programme. In CloudShell, I retrieved two public programme curriculum PDFs:
 - Data Science in Business: 8 PDF pages, 46 candidate course-code strings.

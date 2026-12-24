@@ -10,7 +10,7 @@ As a Data Science in Business student, I wanted to see how closely the skills we
 
 I developed SkillGraph to make this comparison easier. It collects live job advertisements, identifies the skills mentioned, compares them with available course evidence and evaluates possible short workshops. The intended users are programme directors, course coordinators, students and career services.
 
-The project started with one job board and manually collected syllabus information. In the enhanced version, I added a second job source, automatic checks of the university's public syllabus pages, automated processing of available course documents, daily scheduling and more detailed analysis.
+The pipeline uses two job sources, automatically checks the university's public syllabus pages, processes available course documents and runs on a daily schedule.
 
 ## Project objectives
 
@@ -102,20 +102,17 @@ After the final scheduled run, I also ran six SQL queries in Athena to check the
 
 | Folder | Contents |
 |---|---|
-| [docs/](docs/README.md) | Twelve chapters covering the business case, implementation, results and validation |
-| [architecture/](architecture/README.md) | Current December pipeline diagram and earlier November diagrams |
-| [src/](src/README.md) | Python pipeline, deployment commands, analysis and reporting code |
-| [reference/](reference/README.md) | Course evidence and ESCO reference used by the final pipeline |
-| [data/](data/) | Earlier reference preparation inputs, manifests and verified course metadata |
-| [sql/](sql/README.md) | Deployed SQL logic, six executed validation queries and historical SQL |
-| [results/](results/README.md) | Final report, dashboard, CSVs, execution history and earlier results |
-| [evidence/](evidence/README.md) | Actual console screenshots and links to the Athena analysis |
-| [figures/](figures/README.md) | Graphs from the November analysis |
-| [workflows/](workflows/README.md) | Current workflow description and earlier exported ASL definitions |
-| [tests/](tests/README.md) | Offline software tests and exported-result checks |
+| [docs/](docs/README.md) | Twelve chapters: business case, implementation, results and validation |
+| [architecture/](architecture/README.md) | AWS pipeline diagram |
+| [src/](src/README.md) | Python pipeline, deployment, analysis and reporting |
+| [reference/](reference/README.md) | ESCO and course evidence used by the pipeline |
+| [sql/](sql/README.md) | Deployed SQL and six manual Athena validation queries |
+| [results/](results/README.md) | Report, dashboard, CSVs and execution history |
+| [evidence/](evidence/README.md) | Athena console screenshots |
+| [tests/](tests/README.md) | Software tests and result checks |
 | [.github/workflows/](.github/workflows/) | Automated repository checks |
 
-For the final project, I recommend starting with the twelve linked chapters, the December architecture, the final report and the six Athena checks. The November documents and results show my earlier development work and should not be mixed with the December cohort. The original implementation is also preserved in the [backup-v1 branch](https://github.com/dianaaaaasdfdf/SkillGraph/tree/backup-v1).
+All implementation and analytical results here refer to the December 2026 project.
 
 ## Running the offline checks
 

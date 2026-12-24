@@ -1,14 +1,14 @@
 # 4. Implementation and reproducibility
 
-## How the project developed
+## Implementation steps
 
-1. In November, I built the original pipeline using Arbeitnow, selected course metadata and ESCO, with S3, Lambda, Glue, Athena and Step Functions. The earlier analysis of 115 candidate advertisements is stored separately.
-2. In December, I created a separate upgraded version so that I could test new functionality without losing the previous results. I added fresh API collection, quality checks, separate run folders and a comparison of the Athena results with the Python calculations. I first tested it manually.
-3. I worked on automating syllabus retrieval. When the public-only test yielded no valid syllabuses, I added automatic processing of eight available authorised course documents from S3, with document validation and approvals linked to the file hash.
-4. I tested the scheduler with two one-time triggers and deliberately triggered a failed execution to check that earlier results were preserved. I also extended the analysis and added a dashboard.
-5. I added EuroJobs.ai as the second job source, mapped its skill tags, ran independent SQL comparisons and added early-career and EU job-group analysis. A third one-time scheduler test successfully executed this version. The daily schedule was enabled after the earlier tests and still points to the upgraded workflow. Multi-day operation has not been observed.
+1. Set up a private S3 bucket, Glue database and Lambda processing function. The pipeline retrieves job advertisements from Arbeitnow and EuroJobs.ai, validates records and stores each run separately.
+2. Registered the ESCO reference and selected course evidence. I tested public syllabus availability and configured the automatic processing of eight authorised course documents available in S3.
+3. Matched job and course skills, created the integrated Athena fact table and checked the SQL results against the Python calculations.
+4. Calculated job demand, documented curriculum coverage, skill combinations, role and seniority segments, and workshop options. The pipeline generates an HTML dashboard and JSON report.
+5. Tested the workflow manually, used three one-time scheduler triggers, enabled the daily schedule and deliberately triggered a failure to check that successful reports remain intact. Multi-day operation has not been observed.
 
-The `src/` folder contains the code from the initial December pilot and subsequent updates. The file hashes are recorded in `src/CODE_SHA256.txt`, and the repository contains the exported results and offline validation tests. The November analysis remains available as earlier project evidence, but it used a different sample and method.
+The `src/` folder contains the tested pipeline. The file hashes are recorded in `src/CODE_SHA256.txt`. The repository includes the exported results and offline validation tests.
 
 ## Main Python files
 
@@ -69,7 +69,7 @@ The original course documents are not included in the repository. Updated files 
 python src/pilot.py check
 ```
 
-The command checks earlier workflow, original schedule, reference objects, Glue database, Athena workgroup and LabRole. For a fresh account the old workflow/schedule do not exist; this is expected.
+The command checks available AWS resources, reference objects, the Glue database, Athena workgroup and LabRole. Some optional resource checks may report not found in a fresh account.
 
 8. Create **only if not already deployed**:
 

@@ -19,7 +19,7 @@ flowchart LR
    L --> H[S3 HTML and JSON results]
 ```
 
-I deployed the final workflow and Lambda function under the name `skillgraph-pilot-v4` in the us-east-1 region. The Standard Step Functions workflow contains one Task called `RunPilot`, with a 615-second timeout. The Lambda function has 1,024 MB of memory and a 600-second timeout. The stages in the diagram all run sequentially inside this function. EventBridge passes the scheduler name, scheduled timestamp and execution ID to the workflow. I kept the original resources and disabled their previous schedule so that only the upgraded pipeline would be scheduled.
+I deployed the final workflow and Lambda function under the name `skillgraph-pilot-v4` in the us-east-1 region. The Standard Step Functions workflow contains one Task called `RunPilot`, with a 615-second timeout. The Lambda function has 1,024 MB of memory and a 600-second timeout. The stages in the diagram all run sequentially inside this function. EventBridge passes the scheduler name, scheduled timestamp and execution ID to the workflow.
 
 I chose a serverless architecture because the pipeline needs to run periodically, rather than require a server that stays active all day. Each AWS service has a specific role:
 

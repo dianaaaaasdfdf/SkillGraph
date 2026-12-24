@@ -20,13 +20,4 @@ The files in this folder document the final scheduled AWS run on 24 December 202
 
 The CSV files in this folder are derived from the exported JSON report. I also ran [six separate Athena checks](../docs/12_athena_validation.md) on the same saved batch. Their results are in [athena_validation/](athena_validation/): four original Athena CSVs and two tables transcribed from screenshots. They are not additional automated report files. Access to the underlying fact data requires authorisation in AWS; the first screenshot shows the batch identifier, not credentials.
 
-## Historical results
-
-- [historical/](historical/) contains the 115-advertisement analysis from 29 November, including the transcribed optimization results.
-- [final_run/](final_run/) contains the documented November workflow execution and snapshot checks. Its name refers to the final run of the earlier version, not December.
-- [manual_review/](manual_review/) contains the preliminary November review sample.
-- The root-level files with `20261129` in their names and the older manual review template also belong to the November version.
-
-I retained these records to show the earlier implementation. Their counts and methods should not be mixed with the December results.
-
 See [KPI analysis](../docs/06_kpis_results.md) and [optimization](../docs/07_decision.md) for the interpretation of the results.

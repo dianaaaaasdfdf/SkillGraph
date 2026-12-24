@@ -45,7 +45,7 @@ The course scan checked nine courses, processed eight readable private documents
 - The controlled failure intentionally raised ValueError before ingestion. It shows an error manifest and earlier successful records preserved; it does not prove all downstream failure scenarios.
 - Additional offline consistency checks on exported aggregate results passed. They verify arithmetic, counts, scenario constraints and source/output hashes; without access to the private raw responses they do not prove that every extracted skill is accurate.
 
-I did not measure precision and recall using an independently labelled test dataset for the final two-source release. A detection rate of 100% for Arbeitnow means every selected advertisement had at least one match, not that every match was necessarily correct. The November manual review is retained as historical evidence and is not used to claim extraction accuracy for the December sample.
+I did not measure precision and recall using an independently labelled test dataset for the final two-source release. A detection rate of 100% for Arbeitnow means every selected advertisement had at least one match, not that every match was necessarily correct.
 
 ## Data privacy
 

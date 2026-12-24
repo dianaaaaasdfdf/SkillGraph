@@ -23,7 +23,6 @@
 - Workshop reach shows how many advertisements mention at least one skill addressed by the proposed training. It does not show whether a student meets all the vacancy requirements or becomes more employable.
 - A keyword found in one of the eight automatically processed course documents may come from a prerequisite or lecturer biography rather than a learning outcome. Course coordinators still need to review the context.
 - I used assumed durations and a two-workshop limit for the scenarios. Implementing the workshops would require checking available teaching staff, budgets, feedback and learning outcomes.
-- The November and December analyses use different job samples and methods. They show how the project developed, but they cannot be treated as a statistical before-and-after evaluation.
 
 ## Project requirements and evidence
 
@@ -40,7 +39,7 @@
 
 ## Conclusion and future development
 
-Building this project helped me understand how a complete data pipeline connects technical processing with business analysis. The initial version focused on job ingestion and curriculum matching. The upgraded version adds independent live job sources, scheduled execution, automatic course-document checks, skill-group analysis and a workshop decision model.
+Building this project helped me understand how a complete data pipeline connects technical processing with business analysis. The pipeline combines two live job sources, scheduled execution, automatic course-document checks, skill-group analysis and a workshop decision model.
 
 The main priorities for future work are obtaining authorised access to current course materials, validating the skill extraction with course coordinators and independently labelled examples, and collecting a longer history of daily job data. I would also add more early-career sources, improve the programme registry to support other degrees and separate the workflow into smaller tasks as the data volume grows.
 

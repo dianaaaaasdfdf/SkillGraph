@@ -14,7 +14,6 @@
 | Flexible time | OFF |
 | Retry policy | 1 maximum target delivery retry, 120s maximum event age |
 | Test schedules | One-time UTC schedule(s), auto-delete after completion |
-| Original v1 schedule | DISABLED (prevents duplicate old pipeline runs) |
 
 I configured EventBridge to start the Step Functions workflow each day at 09:00 Europe/Berlin. The input includes the trigger name, scheduled timestamp and scheduler execution ID. In this way, the user does not need to start CloudShell, download vacancy data, run SQL or generate the dashboard manually.
 
@@ -34,7 +33,7 @@ The following table summarises the executions I tested on 24 December 2026. I us
 
 The final multi-source workflow started at 16:59:46.086 UTC and finished at 17:00:47.860 UTC, taking **61.774 seconds** in Step Functions. The Lambda handler took **60.530 seconds** according to its start and finish metadata. These are elapsed times, not an actual AWS billed-duration measurement.
 
-What was important in this test was that the updated code ran successfully through the scheduler after both earlier upgrades. All five executions, including the intentional failure, are recorded in [run_history.json](../results/run_history.json) and [execution_history.csv](../results/execution_history.csv). This demonstrates repeatability of the tested pipeline, rather than long-term service uptime.
+The last two scheduled tests also ran the dashboard and multi-source analysis successfully. All five executions, including the intentional failure, are recorded in [run_history.json](../results/run_history.json) and [execution_history.csv](../results/execution_history.csv). This demonstrates repeatability of the tested pipeline, rather than long-term service uptime.
 
 ### Failure handling
 
