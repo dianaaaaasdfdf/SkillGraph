@@ -1,5 +1,7 @@
 # 4. Implementation and reproducibility
 
+I started SkillGraph in November 2026 to explore how university course content aligns with labour-market skills. In December, I added scheduled execution, a second job source, automatic course-document checks and more detailed Athena analysis. The repository focuses on the final December implementation.
+
 ## Implementation steps
 
 1. Set up a private S3 bucket, Glue database and Lambda processing function. The pipeline retrieves job advertisements from Arbeitnow and EuroJobs.ai, validates records and stores each run separately.
@@ -8,7 +10,7 @@
 4. Calculated job demand, documented curriculum coverage, skill combinations, role and seniority segments, and workshop options. The pipeline generates an HTML dashboard and JSON report.
 5. Tested the workflow manually, used three one-time scheduler triggers, enabled the daily schedule and deliberately triggered a failure to check that successful reports remain intact. Multi-day operation has not been observed.
 
-The `src/` folder contains the tested pipeline. The file hashes are recorded in `src/CODE_SHA256.txt`. The repository includes the exported results and offline validation tests.
+The `src/` folder contains the pipeline, and the repository includes the exported results and offline validation tests. The checksums in `src/CODE_SHA256.txt` identify the exact [deployed Python source](https://github.com/dianaaaaasdfdf/SkillGraph/tree/29b85ba4198399191521fce297c47d37357d44aa/src) used to produce the recorded AWS evidence. The code was subsequently reformatted for readability without changing its parsed Python structure. All 15 unit tests and the result consistency checks passed after formatting. The formatted files have not been redeployed to AWS.
 
 ## Main Python files
 

@@ -1,157 +1,279 @@
-import re,json,html
+import re, json, html
 from collections import Counter, defaultdict
+
 KEYWORDS = [
-    "data analyst", "data engineer", "data engineering",
-    "data scientist", "data science", "data analytics",
-    "analytics engineer", "business intelligence",
-    "bi analyst", "bi developer",
-    "machine learning engineer", "ml engineer",
-    "data architect", "data platform"
+    "data analyst",
+    "data engineer",
+    "data engineering",
+    "data scientist",
+    "data science",
+    "data analytics",
+    "analytics engineer",
+    "business intelligence",
+    "bi analyst",
+    "bi developer",
+    "machine learning engineer",
+    "ml engineer",
+    "data architect",
+    "data platform",
 ]
 
 
 RULES = [
-    dict(name='Python', regex=r'\bpython\b', esco='Python (computer programming)', courses=['Python database handling'], course_type='RELATED_TOPIC'),
-    dict(name='SQL', regex=r'\bsql\b', esco='SQL', courses=['SQL']),
-    dict(name='Machine Learning', regex=r'\bmachine[\s-]+learning\b', esco='machine learning', courses=['machine learning']),
-    dict(name='Databricks', regex=r'\bdatabricks\b', esco=None, courses=[]),
-    dict(name='Apache Spark', regex=r'\b(?:apache[\s-]+spark|pyspark|spark[\s-]+(?:sql|streaming|mllib)|(?-i:Spark))\b', esco=None, courses=[]),
-    dict(name='AWS', regex=r'\bAWS\b|\bAmazon Web Services\b', esco=None, courses=['AWS']),
-    dict(name='Azure', regex=r'\b(?:microsoft\s+)?azure\b', esco=None, courses=[]),
-    dict(name='dbt', regex=r'\bdbt\b|\bdata build tool\b', esco=None, courses=[]),
-    dict(name='Airflow', regex=r'\b(?:apache\s+)?airflow\b', esco=None, courses=[]),
-    dict(name='Docker', regex=r'\bdocker\b', esco=None, courses=[]),
-    dict(name='Power BI', regex=r'\bpower\s*bi\b', esco=None, courses=['Power BI']),
-    dict(name='Tableau', regex=r'\btableau\b', esco=None, courses=['Tableau']),
-    dict(name='R Programming', regex=r'\bR\s+(?:programming|language|scripts?)\b|\bRStudio\b', esco='R', courses=['R']),
-    dict(name='Scala', regex=r'\bscala\b', esco='Scala', courses=[]),
-    dict(name='Deep Learning', regex=r'\bdeep[\s-]+learning\b', esco='deep learning', courses=[]),
-    dict(name='Natural Language Processing', regex=r'\bnatural[\s-]+language[\s-]+processing\b|\bNLP\b', esco='natural language processing', courses=[]),
-    dict(name='Data Mining', regex=r'\bdata[\s-]+mining\b', esco='data mining', courses=['data mining']),
-    dict(name='Data Engineering', regex=r'\bdata[\s-]+engineering\b', esco='data engineering', courses=[]),
-    dict(name='Snowflake', regex=r'\bsnowflake\b', esco=None, courses=[]),
-    dict(name='BigQuery', regex=r'\bbigquery\b', esco=None, courses=[]),
-    dict(name='PostgreSQL', regex=r'\bpostgres(?:ql)?\b', esco=None, courses=[]),
-    dict(name='Kubernetes', regex=r'\bkubernetes\b|\bk8s\b', esco=None, courses=[]),
-    dict(name='Git', regex=r'\bgit\b', esco=None, courses=[]),
-    dict(name='Google Cloud', regex=r'\bGoogle Cloud(?: Platform)?\b|\bGCP\b', esco=None, courses=[]),
-    dict(name='ETL or ELT', regex=r'\bETL\b|\bELT\b|\bextract[\s,]+transform[\s,]+load\b', esco=None, courses=[]),
-    dict(name='Data Warehousing', regex=r'\bdata[\s-]+warehous(?:e|ing)\b', esco=None, courses=['data warehousing']),
-    dict(name='Data Pipelines', regex=r'\bdata[\s-]+pipelines?\b', esco=None, courses=['data pipeline']),
-    dict(name='Data Modeling', regex=r'\bdata[\s-]+model(?:l)?ing\b|\bdimensional[\s-]+model(?:l)?ing\b', esco=None, courses=['dimensional modelling'], course_type='RELATED_TOPIC'),
-    dict(name='Data Visualization', regex=r'\bdata[\s-]+visuali[sz]ation\b|\bdata[\s-]+visuali[sz]ation\b|\bdata[\s-]+visualisation\b', esco=None, courses=['data visualisation']),
-    dict(name='Time Series Forecasting', regex=r'\btime[\s-]+series\b|\bforecasting\b', esco=None, courses=['time-series forecasting'], course_type='RELATED_TOPIC'),
-    dict(name='REST APIs', regex=r'\bREST(?:ful)?\s*APIs?\b|\bRESTful\b', esco=None, courses=['API ingestion / REST'], course_type='RELATED_TOPIC'),
-    dict(name='Kafka', regex=r'\b(?:apache\s+)?kafka\b', esco=None, courses=[]),
-    dict(name='Hadoop', regex=r'\bhadoop\b', esco=None, courses=[]),
-    dict(name='TensorFlow', regex=r'\btensorflow\b', esco=None, courses=[]),
-    dict(name='PyTorch', regex=r'\bpytorch\b', esco=None, courses=[]),
-    dict(name='Looker', regex=r'\blooker\b', esco=None, courses=[]),
-    dict(name='Terraform', regex=r'\bterraform\b', esco=None, courses=[]),
+    dict(
+        name="Python",
+        regex=r"\bpython\b",
+        esco="Python (computer programming)",
+        courses=["Python database handling"],
+        course_type="RELATED_TOPIC",
+    ),
+    dict(name="SQL", regex=r"\bsql\b", esco="SQL", courses=["SQL"]),
+    dict(
+        name="Machine Learning",
+        regex=r"\bmachine[\s-]+learning\b",
+        esco="machine learning",
+        courses=["machine learning"],
+    ),
+    dict(name="Databricks", regex=r"\bdatabricks\b", esco=None, courses=[]),
+    dict(
+        name="Apache Spark",
+        regex=r"\b(?:apache[\s-]+spark|pyspark|spark[\s-]+(?:sql|streaming|mllib)|(?-i:Spark))\b",
+        esco=None,
+        courses=[],
+    ),
+    dict(
+        name="AWS", regex=r"\bAWS\b|\bAmazon Web Services\b", esco=None, courses=["AWS"]
+    ),
+    dict(name="Azure", regex=r"\b(?:microsoft\s+)?azure\b", esco=None, courses=[]),
+    dict(name="dbt", regex=r"\bdbt\b|\bdata build tool\b", esco=None, courses=[]),
+    dict(name="Airflow", regex=r"\b(?:apache\s+)?airflow\b", esco=None, courses=[]),
+    dict(name="Docker", regex=r"\bdocker\b", esco=None, courses=[]),
+    dict(name="Power BI", regex=r"\bpower\s*bi\b", esco=None, courses=["Power BI"]),
+    dict(name="Tableau", regex=r"\btableau\b", esco=None, courses=["Tableau"]),
+    dict(
+        name="R Programming",
+        regex=r"\bR\s+(?:programming|language|scripts?)\b|\bRStudio\b",
+        esco="R",
+        courses=["R"],
+    ),
+    dict(name="Scala", regex=r"\bscala\b", esco="Scala", courses=[]),
+    dict(
+        name="Deep Learning",
+        regex=r"\bdeep[\s-]+learning\b",
+        esco="deep learning",
+        courses=[],
+    ),
+    dict(
+        name="Natural Language Processing",
+        regex=r"\bnatural[\s-]+language[\s-]+processing\b|\bNLP\b",
+        esco="natural language processing",
+        courses=[],
+    ),
+    dict(
+        name="Data Mining",
+        regex=r"\bdata[\s-]+mining\b",
+        esco="data mining",
+        courses=["data mining"],
+    ),
+    dict(
+        name="Data Engineering",
+        regex=r"\bdata[\s-]+engineering\b",
+        esco="data engineering",
+        courses=[],
+    ),
+    dict(name="Snowflake", regex=r"\bsnowflake\b", esco=None, courses=[]),
+    dict(name="BigQuery", regex=r"\bbigquery\b", esco=None, courses=[]),
+    dict(name="PostgreSQL", regex=r"\bpostgres(?:ql)?\b", esco=None, courses=[]),
+    dict(name="Kubernetes", regex=r"\bkubernetes\b|\bk8s\b", esco=None, courses=[]),
+    dict(name="Git", regex=r"\bgit\b", esco=None, courses=[]),
+    dict(
+        name="Google Cloud",
+        regex=r"\bGoogle Cloud(?: Platform)?\b|\bGCP\b",
+        esco=None,
+        courses=[],
+    ),
+    dict(
+        name="ETL or ELT",
+        regex=r"\bETL\b|\bELT\b|\bextract[\s,]+transform[\s,]+load\b",
+        esco=None,
+        courses=[],
+    ),
+    dict(
+        name="Data Warehousing",
+        regex=r"\bdata[\s-]+warehous(?:e|ing)\b",
+        esco=None,
+        courses=["data warehousing"],
+    ),
+    dict(
+        name="Data Pipelines",
+        regex=r"\bdata[\s-]+pipelines?\b",
+        esco=None,
+        courses=["data pipeline"],
+    ),
+    dict(
+        name="Data Modeling",
+        regex=r"\bdata[\s-]+model(?:l)?ing\b|\bdimensional[\s-]+model(?:l)?ing\b",
+        esco=None,
+        courses=["dimensional modelling"],
+        course_type="RELATED_TOPIC",
+    ),
+    dict(
+        name="Data Visualization",
+        regex=r"\bdata[\s-]+visuali[sz]ation\b|\bdata[\s-]+visuali[sz]ation\b|\bdata[\s-]+visualisation\b",
+        esco=None,
+        courses=["data visualisation"],
+    ),
+    dict(
+        name="Time Series Forecasting",
+        regex=r"\btime[\s-]+series\b|\bforecasting\b",
+        esco=None,
+        courses=["time-series forecasting"],
+        course_type="RELATED_TOPIC",
+    ),
+    dict(
+        name="REST APIs",
+        regex=r"\bREST(?:ful)?\s*APIs?\b|\bRESTful\b",
+        esco=None,
+        courses=["API ingestion / REST"],
+        course_type="RELATED_TOPIC",
+    ),
+    dict(name="Kafka", regex=r"\b(?:apache\s+)?kafka\b", esco=None, courses=[]),
+    dict(name="Hadoop", regex=r"\bhadoop\b", esco=None, courses=[]),
+    dict(name="TensorFlow", regex=r"\btensorflow\b", esco=None, courses=[]),
+    dict(name="PyTorch", regex=r"\bpytorch\b", esco=None, courses=[]),
+    dict(name="Looker", regex=r"\blooker\b", esco=None, courses=[]),
+    dict(name="Terraform", regex=r"\bterraform\b", esco=None, courses=[]),
 ]
 
 
 def clean_html(text):
     # Basic HTML removal: human review remains necessary for text from complex pages.
-    text = re.sub(r'(?is)<(?:script|style)\b[^>]*>.*?</(?:script|style)>', ' ', str(text or ''))
-    text = re.sub(r'(?s)<[^>]*>', ' ', text)
-    return re.sub(r'\s+', ' ', html.unescape(text)).strip()
+    text = re.sub(
+        r"(?is)<(?:script|style)\b[^>]*>.*?</(?:script|style)>", " ", str(text or "")
+    )
+    text = re.sub(r"(?s)<[^>]*>", " ", text)
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
 def esco_lookup(esco_rows):
     by_label = defaultdict(set)
     for row in esco_rows:
-        uri = row.get('conceptUri')
-        label = row.get('preferredLabel')
+        uri = row.get("conceptUri")
+        label = row.get("preferredLabel")
         if uri and label:
             by_label[label.strip().casefold()].add(uri)
     # Ambiguous labels should NEVER be assigned to an arbitrary ESCO concept.
-    return {label: next(iter(uris)) for label, uris in by_label.items() if len(uris) == 1}
+    return {
+        label: next(iter(uris)) for label, uris in by_label.items() if len(uris) == 1
+    }
 
 
 def extract(jobs, evidence, esco_rows):
     esco = esco_lookup(esco_rows)
-    patterns = [(r, re.compile(r['regex'], re.IGNORECASE)) for r in RULES]
+    patterns = [(r, re.compile(r["regex"], re.IGNORECASE)) for r in RULES]
     for r in RULES:
-        if r['esco'] and r['esco'].casefold() not in esco:
-            raise ValueError('ESCO preferredLabel missing or ambiguous: ' + r['esco'])
+        if r["esco"] and r["esco"].casefold() not in esco:
+            raise ValueError("ESCO preferredLabel missing or ambiguous: " + r["esco"])
 
-    candidate_jobs = [j for j in jobs if str(j.get('candidate_flag', '')).lower() == 'true']
+    candidate_jobs = [
+        j for j in jobs if str(j.get("candidate_flag", "")).lower() == "true"
+    ]
     job_matches = []
     missing_jobs = []
     counts = Counter()
     for job in candidate_jobs:
-        description = clean_html(job.get('description'))
+        description = clean_html(job.get("description"))
         matched = 0
         for rule, pattern in patterns:
             hit = pattern.search(description)
             if not hit:
                 continue
             matched += 1
-            counts[rule['name']] += 1
+            counts[rule["name"]] += 1
             start, end = hit.span()
-            snippet = description[max(0, start-75):min(len(description), end+85)]
-            uri = esco.get(rule['esco'].casefold()) if rule['esco'] else None
-            job_matches.append({
-                'job_id': str(job['job_id']),
-                'title': str(job.get('title') or ''),
-                'location': str(job.get('location') or ''),
-                'skill_name': rule['name'],
-                'matched_text': hit.group(0),
-                'evidence_snippet': snippet,
-                'esco_uri': uri,
-                'mapping_status': 'ESCO_MAPPED' if uri else 'TECHNOLOGY_TAG',
-                'source_field': 'description',
-                'extraction_method': 'RULE_BASED_V1_1',
-            })
+            snippet = description[max(0, start - 75) : min(len(description), end + 85)]
+            uri = esco.get(rule["esco"].casefold()) if rule["esco"] else None
+            job_matches.append(
+                {
+                    "job_id": str(job["job_id"]),
+                    "title": str(job.get("title") or ""),
+                    "location": str(job.get("location") or ""),
+                    "skill_name": rule["name"],
+                    "matched_text": hit.group(0),
+                    "evidence_snippet": snippet,
+                    "esco_uri": uri,
+                    "mapping_status": "ESCO_MAPPED" if uri else "TECHNOLOGY_TAG",
+                    "source_field": "description",
+                    "extraction_method": "RULE_BASED_V1_1",
+                }
+            )
         if matched == 0:
-            missing_jobs.append({'job_id': str(job['job_id']), 'title': str(job.get('title') or '')})
+            missing_jobs.append(
+                {"job_id": str(job["job_id"]), "title": str(job.get("title") or "")}
+            )
 
-    included = [e for e in evidence if str(e.get('include_for_coverage', False)).lower() == 'true']
+    included = [
+        e
+        for e in evidence
+        if str(e.get("include_for_coverage", False)).lower() == "true"
+    ]
     course_matches = []
     for rule in RULES:
-        phrase_set = {x.strip().casefold() for x in rule['courses']}
-        uri = esco.get(rule['esco'].casefold()) if rule['esco'] else None
+        phrase_set = {x.strip().casefold() for x in rule["courses"]}
+        uri = esco.get(rule["esco"].casefold()) if rule["esco"] else None
         for e in included:
-            phrase = str(e.get('skill_phrase') or '').strip()
+            phrase = str(e.get("skill_phrase") or "").strip()
             if phrase.casefold() not in phrase_set:
                 continue
-            course_matches.append({
-                'course_id': str(e['course_id']),
-                'course_name': str(e.get('course_name') or ''),
-                'skill_name': rule['name'],
-                'skill_phrase': phrase,
-                'evidence_source': str(e.get('evidence_source') or ''),
-                'evidence_page': str(e.get('evidence_page') or ''),
-                'course_evidence_type': rule.get('course_type', 'DIRECT_TOPIC'),
-                'esco_uri': uri,
-                'mapping_status': 'ESCO_MAPPED' if uri else 'TECHNOLOGY_TAG',
-            })
+            course_matches.append(
+                {
+                    "course_id": str(e["course_id"]),
+                    "course_name": str(e.get("course_name") or ""),
+                    "skill_name": rule["name"],
+                    "skill_phrase": phrase,
+                    "evidence_source": str(e.get("evidence_source") or ""),
+                    "evidence_page": str(e.get("evidence_page") or ""),
+                    "course_evidence_type": rule.get("course_type", "DIRECT_TOPIC"),
+                    "esco_uri": uri,
+                    "mapping_status": "ESCO_MAPPED" if uri else "TECHNOLOGY_TAG",
+                }
+            )
 
     report = {
-        'pipeline_version': 'skillgraph-rule-based-v1.1',
-        'candidate_jobs': len(candidate_jobs),
-        'source_job_records': len(jobs),
-        'jobs_with_skills': len(candidate_jobs) - len(missing_jobs),
-        'jobs_without_skills': len(missing_jobs),
-        'extraction_coverage_pct': round(100.0 * (len(candidate_jobs) - len(missing_jobs)) / max(1, len(candidate_jobs)), 1),
-        'job_skill_links': len(job_matches),
-        'course_skill_evidence_links': len(course_matches),
-        'skill_rules': len(RULES),
-        'esco_mapped_rules': sum(1 for r in RULES if r['esco']),
-        'job_counts_by_skill': dict(counts.most_common()),
-        'sample_jobs_without_skills': missing_jobs[:15],
-        'sample_job_matches_for_review': job_matches[:20],
-        'interpretation_warning': 'Mentions do not establish mandatory requirements, accuracy, sample representativeness, or a curriculum gap.'
+        "pipeline_version": "skillgraph-rule-based-v1.1",
+        "candidate_jobs": len(candidate_jobs),
+        "source_job_records": len(jobs),
+        "jobs_with_skills": len(candidate_jobs) - len(missing_jobs),
+        "jobs_without_skills": len(missing_jobs),
+        "extraction_coverage_pct": round(
+            100.0
+            * (len(candidate_jobs) - len(missing_jobs))
+            / max(1, len(candidate_jobs)),
+            1,
+        ),
+        "job_skill_links": len(job_matches),
+        "course_skill_evidence_links": len(course_matches),
+        "skill_rules": len(RULES),
+        "esco_mapped_rules": sum(1 for r in RULES if r["esco"]),
+        "job_counts_by_skill": dict(counts.most_common()),
+        "sample_jobs_without_skills": missing_jobs[:15],
+        "sample_job_matches_for_review": job_matches[:20],
+        "interpretation_warning": "Mentions do not establish mandatory requirements, accuracy, sample representativeness, or a curriculum gap.",
     }
     return job_matches, course_matches, report
 
+
 # Approved, exact canonical topics can also match new evidence.
 for rule in RULES:
-    if rule['name'] not in ('Python','REST APIs','Time Series Forecasting','Data Modeling'):
-        rule['courses'].append(rule['name'])
+    if rule["name"] not in (
+        "Python",
+        "REST APIs",
+        "Time Series Forecasting",
+        "Data Modeling",
+    ):
+        rule["courses"].append(rule["name"])
 
 # Allow canonical approval labels without inflating legacy evidence.
 for rule in RULES:
-    if rule['name'] not in rule['courses']:
-        rule['courses'].append(rule['name'])
+    if rule["name"] not in rule["courses"]:
+        rule["courses"].append(rule["name"])
