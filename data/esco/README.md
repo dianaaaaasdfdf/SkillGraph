@@ -1,5 +1,8 @@
 # ESCO reference: transparent, reproducible input
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../../reference/README.md).
+
+
 These two files are an **official European Commission ESCO-derived reference** used in SkillGraph.
 
 - `skills_en.csv` — original supplied English skills CSV; the preparation script expects its original header names.

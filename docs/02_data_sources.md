@@ -1,5 +1,8 @@
 # 02 — Data sources, provenance and refresh policy
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](02_sources.md).
+
+
 ## Why three sources are required
 
 SkillGraph compares job-market demand with the skills documented in a university programme. A job advertisement can describe employer expectations, but it cannot tell us which subjects a degree teaches. A syllabus describes planned course content, but it cannot measure current demand. ESCO provides a reference vocabulary that helps standardize certain skills across these two sources. Using all three sources therefore makes the comparison more informative than analyzing any one dataset separately.

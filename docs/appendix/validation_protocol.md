@@ -1,5 +1,8 @@
 # 16 — Final AWS validation and evidence-freeze protocol
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../05_quality.md).
+
+
 **Purpose:** finish one coherent, traceable analytical run. This checklist is designed for the last AWS Academy lab session and should be completed before replacing historical results in the README or creating the final GitHub repository.
 
 ## A. Environment and deployment

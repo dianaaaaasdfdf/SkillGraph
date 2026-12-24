@@ -1,5 +1,8 @@
 # Manual review findings
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../05_quality.md).
+
+
 **Cohort:** 29 November 2026 · **Population:** 115 candidate advertisements, 680 distinct job–skill links.  
 **Sample:** 30 links from the supplied Athena CSV, ten per predeclared stratum.  
 **Review level:** Assistant inspection of the exported `matched_text` and short `evidence_snippet` only. **Not yet independently verified against all 30 complete job descriptions.**

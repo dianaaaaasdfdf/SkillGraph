@@ -1,5 +1,8 @@
 # Manual skill-validation protocol
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../05_quality.md).
+
+
 ## 25.1 Aim and status
 
 The final AWS execution of 29 November 2026 yielded **115 title-filtered candidate advertisements**, **112 jobs with at least one detected dictionary skill**, and **680 unique job–skill links**. Our automated integrity check found zero orphan or duplicate job–skill pairs. Those checks establish that the data can be joined correctly; they do **not** establish that every skill mention is semantically correct or required by an employer.

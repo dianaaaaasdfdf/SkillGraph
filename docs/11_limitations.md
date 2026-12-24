@@ -1,5 +1,8 @@
 # 11 — Limitations, interpretation and future improvements
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](10_limitations_rubric.md).
+
+
 SkillGraph demonstrates a functioning three-source integration and an explainable analytical method. At the same time, several limitations affect how the results should be interpreted.
 
 ## 1. Job-market representativeness

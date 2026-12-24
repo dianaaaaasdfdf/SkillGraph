@@ -1,5 +1,8 @@
 # 05 — Data quality, validation and evidence controls
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](05_quality.md).
+
+
 ## 5.1 Quality risks and measures
 
 | Layer | Risk | Current control | Remaining limitation |

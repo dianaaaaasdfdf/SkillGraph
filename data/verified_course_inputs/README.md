@@ -1,5 +1,8 @@
 # Verified course inputs
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../../reference/README.md).
+
+
 These are the small JSONL exports that were actually prepared from documented Corvinus programme/course materials and used in the SkillGraph analysis. The exported files retain course source, syllabus evidence and inclusion flags. They are **not automatically generated on each pipeline run**.
 
 - `SkillGraph_courses_v2_verified.jsonl`: 9 course records.

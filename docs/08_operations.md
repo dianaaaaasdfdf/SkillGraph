@@ -1,6 +1,6 @@
 # 8. Automation, execution evidence and operations
 
-## Actual scheduler
+## Scheduler configuration
 
 | Configuration | Value |
 |---|---|
@@ -16,11 +16,13 @@
 | Test schedules | One-time UTC schedule(s), auto-delete after completion |
 | Original v1 schedule | DISABLED (prevents duplicate old pipeline runs) |
 
-EventBridge schedules the Step Functions execution. The target payload has trigger name, scheduled timestamp and scheduler execution ID. When the daily schedule fires, no user needs to open CloudShell, upload a job file, run a SQL query or generate the HTML. The daily recurrence was configured; the project schedule tests were one-time triggers. Learner Lab access and expiry constrain longer observation. Do not claim daily production history over multiple calendar days.
+I configured EventBridge to start the Step Functions workflow each day at 09:00 Europe/Berlin. The input includes the trigger name, scheduled timestamp and scheduler execution ID. In this way, the user does not need to start CloudShell, download vacancy data, run SQL or generate the dashboard manually.
+
+To test the automation within the learner lab session, I used three one-time schedules. All three succeeded. I enabled the daily recurrence as well, but I have not observed execution across multiple calendar days because of the lab's limited availability.
 
 ## Recorded executions
 
-The following actual run history comes from exported S3 manifests and Step Functions execution timestamps, on 24 December 2026. All times UTC (add one hour for Europe/Berlin in December).
+The following table summarises the executions I tested on 24 December 2026. I used the stored S3 run records and Step Functions timestamps to reconstruct the results. Times are shown in UTC (one hour behind Europe/Berlin on that date).
 
 | Run | Scheduled time | Lambda started | Finished | Outcome | Evidence |
 |---|---|---|---|---|---|
@@ -30,25 +32,29 @@ The following actual run history comes from exported S3 manifests and Step Funct
 | 4 Scheduler + analytics upgrade | 16:37:12 | 16:37:51 | 16:38:23 | SUCCEEDED | 50 candidates, 300 links, dashboard |
 | 5 Scheduler + multi-source upgrade | 16:59:44 | 16:59:47 | 17:00:47 | SUCCEEDED | 54 primary ads, 300 secondary ads, final dashboard |
 
-Run #5 Step Functions start 16:59:46.086 UTC; end 17:00:47.860 UTC; elapsed **61.774s**. Lambda observed handler runtime from start/finish metadata **60.530s**. These are elapsed timestamps, not the AWS billing duration metric. Three actual successful scheduler deliveries; all five workflow executions are present in [run_history.json](../results/run_history.json) and [execution_history.csv](../results/execution_history.csv). This is proof of repeated functioning including failure and two deployed upgrades, not proof of continuous production uptime.
+The final multi-source workflow started at 16:59:46.086 UTC and finished at 17:00:47.860 UTC, taking **61.774 seconds** in Step Functions. The Lambda handler took **60.530 seconds** according to its start and finish metadata. These are elapsed times, not an actual AWS billed-duration measurement.
+
+What was important in this test was that the updated code ran successfully through the scheduler after both earlier upgrades. All five executions, including the intentional failure, are recorded in [run_history.json](../results/run_history.json) and [execution_history.csv](../results/execution_history.csv). This demonstrates repeatability of the tested pipeline, rather than long-term service uptime.
 
 ### Failure handling
 
-The controlled error was deliberately raised at the start of the handler. `failure.json` recorded the exception type, then the state machine was marked FAILED. The previous success manifests remained accessible. Conditional S3 writes and per-invocation path isolate outputs. For a live source error, the primary fails if validation fails; EuroJobs unavailable/partial is recorded and primary analysis can continue. Primary SQL mismatch fails; secondary mismatch marks analysis_failed. There is no state-machine Task retry or DLQ configured. Scheduler's target-delivery retry is different from retrying a failed Lambda execution. Duplicate target delivery could create a second batch, rather than true exactly-once processing.
+I intentionally raised a ValueError at the beginning of a test execution to check how failures are handled. The workflow returned FAILED and wrote `failure.json` with the error type. I confirmed that the earlier successful run was still available because each execution has its own S3 folder and the handler avoids overwriting existing objects.
+
+Primary validation or SQL reconciliation errors cause the workflow to fail. If EuroJobs is temporarily unavailable, its incomplete status is recorded and the valid primary analysis can continue. A secondary SQL mismatch is recorded as `analysis_failed`. The current Step Functions task does not have its own Retry or Catch configuration, and there is no dead-letter queue. The scheduler retry setting applies to delivering the event, not to rerunning a failed Lambda. A repeated delivery could therefore create another batch.
 
 ## Monitoring
 
-Created CloudWatch alarms `skillgraph-pilot-v4-ExecutionsFailed` and `skillgraph-pilot-v4-ExecutionsTimedOut`. Both metrics come from AWS/States, Sum, 300-second period, threshold ≥1, one evaluation period, missing data not breaching. Observed initial state was INSUFFICIENT_DATA. This proves configuration, not a notification delivery or alarm transition test. No SNS action was configured.
+I configured two CloudWatch alarms, `skillgraph-pilot-v4-ExecutionsFailed` and `skillgraph-pilot-v4-ExecutionsTimedOut`. They monitor AWS/States metrics, using a sum over a 300-second period, threshold of at least one, one evaluation period and missing data treated as not breaching. The alarms initially showed INSUFFICIENT_DATA. Their configuration is documented, but I did not test a notification or alarm transition, and no SNS notification action was configured.
 
-Operational procedure:
+To review later executions:
 1. AWS EventBridge Scheduler > Schedules > daily: verify enabled, timezone, target.
-2. Step Functions > state machines > skillgraph-pilot-v4 > Executions: inspect new success/failure, input and timestamps. Do not click Start execution when demonstrating automatic scheduling; distinguish manual from scheduled.
+2. Step Functions > state machines > skillgraph-pilot-v4 > Executions: check success/failure, input and timestamps of the scheduled run.
 3. S3 > run folder: inspect success/failure and dashboard. Confirm source status and latest report time.
 4. CloudWatch > Alarms: inspect failed/timed-out states; investigate a failed query/source and fix the cause. Check Lambda logs if enabled by role.
 5. CloudShell > `python src/pilot.py multisource`, `dashboard`, `evidence` from repository root; download saved local files for audit.
 
-The dashboard is generated per successful run and stored privately in S3, not automatically published to a public website. `pilot.py dashboard` downloads the most recent success that produced a dashboard; user must open/download again for a refreshed local view. Its selection scans manifests; a production system could maintain an atomically updated latest-success pointer.
+Every successful run generates a new dashboard in private S3 storage. Running `pilot.py dashboard` downloads the latest successful dashboard. To see the latest update locally, it needs to be downloaded and opened again. The current command searches the stored run records; a larger system could maintain a pointer to the most recent successful result.
 
-## Cost/budget and lab preservation
+## Keeping the schedule within lab limits
 
-Check learner lab budget and access before leaving a schedule active. To prevent future scheduled runs when no longer needed, disable from EventBridge in the console, or use `python src/pilot.py stop-daily` which **deletes** the daily schedule. Deletion differs from disabling; choose deliberately. Preserve evidence and code first. The scheduled job cannot be guaranteed to run after lab expiry/suspension.
+The scheduler depends on the learner lab remaining available and having enough budget. When regular executions are no longer needed, the schedule can be disabled from the EventBridge console. The separate `python src/pilot.py stop-daily` command deletes the schedule rather than simply disabling it. The code and execution evidence should be preserved before changing the schedule. There is no guarantee of future AWS runs after the lab expires or is suspended.

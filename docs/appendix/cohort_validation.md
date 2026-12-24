@@ -1,5 +1,8 @@
 # Final cohort validation
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../05_quality.md).
+
+
 ## Source and scope
 
 The project author's AWS Step Functions screenshot shows both `IngestJobs` and `ExtractSkills` succeeded during the latest lab session. The following aggregate results were returned by the Athena query against `skillgraph_db.sg_analytics`, `sg_js_latest` and `sg_cs_latest`. They were supplied in the conversation, not independently downloaded from AWS.

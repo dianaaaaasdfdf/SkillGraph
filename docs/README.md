@@ -1,20 +1,21 @@
 # SkillGraph documentation
 
-The main [README](../README.md) is a short overview of the use case, pipeline and results. The chapters below provide the implementation details and evidence required by the Large-Scale Data Architectures project.
+This is the documentation index for the final December 2026 version.
 
-| Chapter | Focus | Main question answered |
-|---|---|---|
-| [01 — Business case and stakeholders](01_business_case.md) | Problem and target users | What decision does SkillGraph support? |
-| [02 — Data sources](02_data_sources.md) | Arbeitnow, ESCO, Corvinus | Why use three sources, and how are they refreshed? |
-| [03 — AWS architecture](03_architecture.md) | S3, Lambda, Glue, Athena, Step Functions | What are the services and data flow? |
-| [04 — Implementation](04_implementation.md) | Ingestion, extraction, schemas and SQL | What code ran and why? |
-| [05 — Quality and validation](05_data_quality.md) | Duplicates, mappings, limits | How do we know the records are reliable? |
-| [06 — KPIs and results](06_kpis_and_results.md) | Definitions and measured outcomes | What did the final data show? |
-| [07 — Optimization](07_optimization.md) | Module options, constraints and objectives | How was the teaching-time decision modeled? |
-| [08 — Operations and monitoring](08_operations.md) | Scheduling, retries, controls | Can it run again and how are failures detected? |
-| [09 — Cost analysis](09_costs.md) | Measured consumption and price scenarios | What would it cost at an assumed frequency? |
-| [10 — Reproducibility](10_reproducibility.md) | S3 inputs, deployment and query order | Can another student reconstruct the work? |
-| [11 — Limitations and future work](11_limitations.md) | Sampling, semantics and governance | What should not be concluded? |
-| [12 — Sources and references](12_references.md) | Official data and AWS documentation | Which sources support the design? |
+| Chapter | Main topic |
+|---|---|
+| [01 Business case](01_business_case.md) | Business problem, stakeholders, objectives and value |
+| [02 Data sources](02_sources.md) | Job APIs, university course documents and ESCO |
+| [03 Architecture](03_architecture.md) | AWS services, data flow, data model and S3 structure |
+| [04 Implementation](04_implementation.md) | Project development, source code and execution steps |
+| [05 Data quality](05_quality.md) | Cleaning, duplicate removal, validation and privacy |
+| [06 KPIs and results](06_kpis_results.md) | KPI definitions, demand, skill combinations, cohorts and interpretation |
+| [07 Optimization](07_decision.md) | Workshop options, teaching-hour scenarios and recommendations |
+| [08 Operations](08_operations.md) | Scheduler, repeated executions, failure test and monitoring |
+| [09 Costs](09_costs.md) | Measured performance, estimated operating costs and scalability |
+| [10 Limitations](10_limitations_rubric.md) | Future development and project requirements |
+| [11 References](11_references.md) | Sources, pricing documentation and GenAI disclosure |
 
-[**Technical appendix**](appendix/README.md) contains the detailed data dictionary, the final run output, query validation, manual skill review and workflow audit. This separates the main explanation from the evidence behind it.
+The original November documentation and [technical appendix](appendix/README.md) remain available for historical context. The earlier analysis was based on a different 115-advertisement cohort and should not be confused with the final scheduled two-source results.
+
+The full project overview is in the [main README](../README.md).

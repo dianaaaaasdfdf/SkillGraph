@@ -1,5 +1,8 @@
 # Data dictionary
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../03_architecture.md).
+
+
 The project maintains several dataset grains instead of trying to join every source directly in one table. The following field names reflect the Python code and observed Glue/Athena schema; when a crawler infers lowercase names, SQL uses the inferred form.
 
 ## Jobs — `sg_analytics`

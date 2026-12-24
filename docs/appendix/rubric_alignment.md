@@ -1,5 +1,8 @@
 # 17 — Assignment requirements and where the evidence appears
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../10_limitations_rubric.md).
+
+
 This traceability table follows the wording of the supplied **Final project** brief. It distinguishes implemented evidence from work that still needs to be attached before GitHub submission.
 
 | Requirement from the brief | Where it is documented | Evidence/status |

@@ -1,5 +1,8 @@
 # Snapshot freeze and reproducibility
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../../results/README.md).
+
+
 ## Why snapshots are required
 
 `sg_analytics`, `sg_js_latest` and `sg_cs_latest` are updated by the live AWS pipeline. Athena views read current sources, so an unversioned result can change between query runs. The assessment evidence therefore includes physical Parquet snapshots, a recorded analysis date and validation queries.

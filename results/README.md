@@ -1,14 +1,25 @@
-# Evidence and results
+# Results and execution evidence
 
-This directory contains aggregate observations exported after the final scheduled AWS run on 24 December 2026. `dashboard.html` is the generated HTML copied byte for byte. `final_report.json` and `run_history.json` retain the measured aggregates, times, trigger names and status, with internal batch/query/delivery identifiers removed. Derived CSVs split the report into reusable source- and cohort-specific tables. See `source_exports_provenance.json` for hashes of the private originals and exact redacted key names. To independently review the SQL, use original authorised S3 batch ID and inputs; it is not publicly provided.
+The files in this folder document the final scheduled AWS run on 24 December 2026. The HTML dashboard is the original generated file. The report and run history contain the actual aggregate results, timestamps, trigger names and status. I removed the private batch, query and scheduler delivery identifiers before sharing the JSON files.
 
-- `cross_source_demand.csv`: separate source demand shares; do not pool.
-- `kpis.csv`: source/cohort denominators, detection, documented and review shares.
-- `skill_demand.csv`, `technology_cooccurrence.csv`: full ranks and pair associations.
-- `workshop_scenarios.csv`: all 6 budgets × 2 objectives per recorded cohort, not just selected optimum.
-- `snapshot_change.csv`: two short-interval primary snapshots; not a time series trend.
-- `unmapped_provider_tags.csv`: provider tags not mapped to canonical taxonomy.
-- `execution_history.csv`: manual, intentionally failed and scheduler test runs.
-- `historical/`: 29 November reported 115-ad cohort (optimization CSV transcribed from Athena output, not raw downloaded export), different method, included only as earlier project context.
+| File | What it shows |
+|---|---|
+| [dashboard.html](dashboard.html) | The generated dashboard. Download and open it in a browser. |
+| [final_report.json](final_report.json) | Full results of the final multi-source run |
+| [run_history.json](run_history.json) | Recorded workflow and S3 run history |
+| [execution_history.csv](execution_history.csv) | Manual, intentional failure and scheduler test executions |
+| [scheduler_console_evidence.md](scheduler_console_evidence.md) | Daily schedule and monitoring configuration |
+| [kpis.csv](kpis.csv) | KPIs with source or job-group denominators |
+| [cross_source_demand.csv](cross_source_demand.csv) | Skill demand comparison across the two sources |
+| [skill_demand.csv](skill_demand.csv) | Detailed skill rankings |
+| [technology_cooccurrence.csv](technology_cooccurrence.csv) | Technologies mentioned together |
+| [workshop_scenarios.csv](workshop_scenarios.csv) | All six time limits and both objectives for the analysed job groups |
+| [snapshot_change.csv](snapshot_change.csv) | Changes between the two recent primary snapshots |
+| [unmapped_provider_tags.csv](unmapped_provider_tags.csv) | EuroJobs tags that were not matched to the skill dictionary |
+| [source_exports_provenance.json](source_exports_provenance.json) | Original file hashes and information about removed private identifying fields |
 
-Read the detailed interpretation and limitations before using results. No raw job text, private documents, or account-specific AWS execution identifiers are published.
+The CSV files are derived from the exported JSON report. Reproducing the original Athena query requires the authorised S3 batch identifier and inputs, which are kept privately.
+
+The [historical](historical/) folder contains the reported 115-advertisement analysis from 29 November. Its optimization results were transcribed from Athena output. It used a different method and is included to show the earlier stage of the project, rather than as the final result.
+
+See [KPI analysis](../docs/06_kpis_results.md) and [optimization](../docs/07_decision.md) for the interpretation of the results.

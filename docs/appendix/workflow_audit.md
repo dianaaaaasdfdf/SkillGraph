@@ -1,5 +1,8 @@
 # Deployed workflow audit
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../03_architecture.md).
+
+
 **Evidence:** the state-machine JSON exported by the project author from AWS Step Functions, uploaded on 29 November 2026 as `skillgraph-workflow.asl.json`. A GitHub-safe version with the AWS account ID redacted is retained at [`workflows/state_machine_deployed_REDACTED.asl.json`](../../workflows/state_machine_deployed_REDACTED.asl.json).
 
 ## What AWS is actually running

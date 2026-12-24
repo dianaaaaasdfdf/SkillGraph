@@ -1,12 +1,12 @@
-# 7. Prescriptive analytics: constrained workshop allocation
+# 7. Workshop optimization and recommendations
 
 ## Why optimization?
 
-A programme director may only have a limited budget of optional teaching hours. Selecting technologies in rank order could double-count the same ads and overlook combinations. SkillGraph therefore converts unmatched canonical ad-skill pairs into a transparent combinatorial allocation model.
+After identifying the skills that require further curriculum review, I wanted to take the analysis one step further and consider how the university could use a limited number of teaching hours. Simply choosing the two most popular skills could target the same advertisements twice. I therefore developed an optimization model that evaluates combinations of workshop topics instead of just individual skill rankings.
 
-### Candidate portfolio assumptions
+### Proposed workshops
 
-These are proposed workshops and estimated instructional hours for scenario analysis, not existing approved courses, not measured cost or student learning outcomes. Maximum two workshops per scenario.
+I defined six example workshops based on related technologies. The hours are assumed for the purpose of comparing scenarios. They are not officially approved courses or measured teaching durations. Each scenario allows a maximum of two workshops.
 
 | Workshop | Hours | Canonical topics |
 |---|---:|---|
@@ -17,9 +17,18 @@ These are proposed workshops and estimated instructional hours for scenario anal
 | ML Development Tools | 4 | PyTorch, Docker, Git |
 | Streaming Technologies | 3 | Kafka, Scala, Apache Spark |
 
-For each option form the union of topics, then filter the actual set of unmatched (ad, skill) pairs to topics in the union. Count each pair once, and each ad once, regardless of overlapping workshops. The objective is either maximize distinct ads addressed by at least one review link ("jobs"), or maximize distinct review links addressed ("links"). Both are opportunity signals, not newly eligible jobs or estimated employment outcomes.
+For each workshop combination, the code combines all its topics and matches them against the job-skill links identified for curriculum review. If two workshops contain the same skill, the matching pair and advertisement are counted only once.
 
-The algorithm enumerates 6 singles + 15 unordered pairs = 21 candidate portfolios. For each of 5, 6, 7, 8, 9 and 12 hours, keep feasible choices. Maximize the primary objective, break ties using the other objective, then fewer hours and stable lexical tie-break. With so few combinations enumeration is exact and easily auditable. This is a form of budget-constrained maximum coverage (see [references](11_references.md)). At large numbers of modules, mixed-integer optimization or approximation may be needed. Budget hours and workshop contents can be changed in `src/decision.py`.
+I used two objectives:
+
+- **Jobs:** maximise the number of different advertisements with at least one review skill addressed by the selected workshops.
+- **Links:** maximise the number of different job-skill review links addressed by the selected workshops.
+
+The first objective gives a broader view of the advertisements reached, while the second focuses on the volume of skills addressed. Neither measures how many jobs a student becomes qualified for.
+
+The model evaluates six single workshops and 15 different pairs, giving 21 possible combinations. For each of the time limits (5, 6, 7, 8, 9 and 12 hours), it compares only the combinations that fit the limit. It selects the option that maximises the main objective, then uses the second objective, fewer hours and the workshop name to resolve ties.
+
+Since there are only 21 combinations, testing every possibility is practical and gives an exact best solution for the defined scenario. This approach is related to the budgeted maximum coverage problem (see [references](11_references.md)). A much larger list of workshops could require a different optimization method. The definitions and time limits are in `src/decision.py`.
 
 ## Actual result: 12-hour budget cap
 
@@ -32,9 +41,9 @@ The algorithm enumerates 6 singles + 15 unordered pairs = 21 candidate portfolio
 | EuroJobs EU-coded (212) | Jobs | Lakehouse Engineering + Cloud Data Warehouses | 8 | 112 | 244 | 85 | +27 |
 | EuroJobs early-career (26) | Jobs | Lakehouse Engineering + Cloud Data Warehouses | 8 | 8 | 26 | 7 | +1 |
 
-The objectives differ in how they distribute benefit: ads maximize breadth, links maximize the volume of matched review opportunities. All portfolios use no more than two workshops; the 12-hour cap is not a requirement to spend 12 hours. Best singles are the maximum distinct-ad reach among feasible singles and the comparison is relative to that baseline even for the links objective.
+The results depend on the objective. For example, in the EuroJobs sample, Lakehouse Engineering plus Analytics Engineering reaches 147 ads, while Lakehouse Engineering plus Cloud Data Warehouses addresses 316 different review links. The 12-hour limit does not require the university to use all 12 hours. The last two columns compare distinct advertisements reached with the best feasible single workshop, even when the main optimization objective is links.
 
-## Budget sensitivity of jobs objective
+## How the teaching-hour limit affects the results
 
 | Hour cap | Arbeitnow reach | EuroJobs all reach | EuroJobs early career reach | EuroJobs EU reach |
 |---|---:|---:|---:|---:|
@@ -45,13 +54,13 @@ The objectives differ in how they distribute benefit: ads maximize breadth, link
 | 9 | 29 ads, 8h | 147 ads, 9h | 8 ads, 8h | 112 ads, 8h |
 | 12 | 29 ads, 8h | 147 ads, 9h | 8 ads, 8h | 112 ads, 8h |
 
-The table is a decision frontier: more time does not necessarily increase opportunity reach, because the portfolio is capped at two workshops and skill coverage overlaps.
+The table shows why testing different limits is useful. For example, increasing the EuroJobs time limit from 9 to 12 hours does not reach any additional advertisements. The best feasible combination already fits within nine hours. For the early-career group, the number of ads reached increases from seven to eight at six hours and does not increase further. This suggests that a shorter workshop plan may sometimes be sufficient.
 
 ## Recommendations to stakeholders
 
-1. **Programme director / course coordinators:** validate the high-frequency unmatched skills (dbt, Databricks, Azure, Spark, cloud warehouses), particularly where automatic mention analysis suggests possible existing content. Do not allocate a workshop solely because it is not found in current documents.
-2. **Career services:** pilot Lakehouse Engineering + Cloud Data Warehouses (8h) when focusing on the EU-coded cohort; this reaches at least one review link in 112/212 ads (52.83%) versus 85 for the best single (27 additional ads). For explicit early-career ads the improvement is only 8 vs 7; a single workshop may be a more economical option while collecting additional evidence.
-3. **Programme-wide alternative:** if maximizing breadth across the larger EuroJobs sample, Lakehouse + Analytics reaches 147/300 ads (49%); the Arbeitnow sample instead prefers Analytics + ML tools. The divergence is an argument for segmentation and stakeholder judgement.
-4. **Measure after implementation:** faculty confirm learning objectives and pre/post assessment results, career services monitor workshop participation and skills feedback, and IT monitors scheduled pipelines. These additional outcomes are proposed, not already measured.
+1. **Programme director and course coordinators:** first review high-frequency unmatched skills such as dbt, Databricks, Azure, Spark and cloud warehouses. Check whether these topics are already covered in the programme before adding new training.
+2. **Career services:** for the EU-coded EuroJobs group, I would recommend considering the Lakehouse Engineering and Cloud Data Warehouses combination. The eight-hour option reaches 112/212 ads (52.83%), compared with 85 for the best single workshop. However, the explicit early-career results show only one extra ad reached (8 rather than 7), so a single workshop might be more reasonable until more student-oriented data is available.
+3. **Programme-wide training:** if the goal is to reach the largest number of ads in the full EuroJobs sample, Lakehouse Engineering plus Analytics Engineering reaches 147/300 ads (49%). The Arbeitnow sample instead favours Analytics Engineering plus ML Development Tools. This difference is a reason to consider the target job group before choosing a workshop.
+4. **Evaluate the proposed training:** if any workshop is implemented, I would suggest collecting feedback and measuring student skills before and after the workshop. Career services could monitor participation and university IT could monitor the scheduled pipeline. These outcomes would need to be measured separately.
 
-All scenarios and objective-specific rankings are in [workshop_scenarios.csv](../results/workshop_scenarios.csv). No synthetic job records were used. The workshops are hypothetical planning assumptions.
+All scenarios and objective-specific rankings are in [workshop_scenarios.csv](../results/workshop_scenarios.csv). The job advertisements are real; the six workshop options and hours are hypothetical planning assumptions.

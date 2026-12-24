@@ -1,5 +1,8 @@
 # 12 — Sources and supporting evidence
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](11_references.md).
+
+
 The technical and academic statements in this repository are based on (a) the project author's actual AWS execution reports and exported source code, (b) the supplied Corvinus/ESCO input files, and (c) the official service documentation linked below. The final report should include exact retrieval dates, source-document page references and screenshots where the assignment requires evidence.
 
 ## Input datasets

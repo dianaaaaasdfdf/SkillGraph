@@ -1,16 +1,16 @@
 # 4. Implementation and reproducibility
 
-## A. Project evolution
+## How the project developed
 
-1. Original November implementation: Arbeitnow, curated course metadata, ESCO, S3, Lambda, Glue/Athena, workflow; historical 115-ad cohort and scenarios saved separately.
-2. Isolated v4 pilot: fresh live API input, quality checks, per-run snapshots and SQL/Python reconciliation, initial manual execution.
-3. Automated course discovery: public subject links, PDF validation, authorised S3 document fallback, hash-based approval. The first public-only attempt yielded no valid syllabuses. Added private course file ingestion from eight authorised documents.
-4. Scheduler and failure isolation tests: one controlled failure and two one-time scheduler triggers, then updated analytics and dashboard. Confirmed old run results persisted.
-5. Multi-source release: EuroJobs connector, canonical tag mapping, separate SQL integration, early-career and EU-cohort analysis, cross-source comparison. One-time schedule executed the updated version successfully. Daily recurrence had already been configured and enabled after the earlier scheduled tests; the multi-source upgrade kept the same target. No next-day observation claimed.
+1. In November, I built the original pipeline using Arbeitnow, selected course metadata and ESCO, with S3, Lambda, Glue, Athena and Step Functions. The earlier analysis of 115 candidate advertisements is stored separately.
+2. In December, I created a separate upgraded version so that I could test new functionality without losing the previous results. I added fresh API collection, quality checks, separate run folders and a comparison of the Athena results with the Python calculations. I first tested it manually.
+3. I worked on automating syllabus retrieval. When the public-only test yielded no valid syllabuses, I added automatic processing of eight available authorised course documents from S3, with document validation and approvals linked to the file hash.
+4. I tested the scheduler with two one-time triggers and deliberately triggered a failed execution to check that earlier results were preserved. I also extended the analysis and added a dashboard.
+5. I added EuroJobs.ai as the second job source, mapped its skill tags, ran independent SQL comparisons and added early-career and EU job-group analysis. A third one-time scheduler test successfully executed this version. The daily schedule was enabled after the earlier tests and still points to the upgraded workflow. Multi-day operation has not been observed.
 
-The repository contains the exact combined final code from the three December update bundles and the initial pilot, plus new explanatory documents, export CSVs and offline consistency checks. `src/CODE_SHA256.txt` records the Python files. Do not mix November metrics with December's different method and source sample.
+The `src/` folder contains the code from the initial December pilot and subsequent updates. The file hashes are recorded in `src/CODE_SHA256.txt`, and the repository contains the exported results and offline validation tests. The November analysis remains available as earlier project evidence, but it used a different sample and method.
 
-## B. Code map
+## Main Python files
 
 | File | Responsibility |
 |---|---|
@@ -27,7 +27,7 @@ The repository contains the exact combined final code from the three December up
 | `src/reporting.py` | Generate human-readable HTML from final metrics |
 | `src/pypdf/` | Vendored PDF parser and upstream license |
 
-## C. Review the project offline before deploying
+## Running the offline checks
 
 From the repository root:
 
@@ -36,18 +36,18 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 python tests/validate_evidence.py
 ```
 
-Open `results/dashboard.html` in your browser. The evidence test checks input hashes, original HTML hash, counts, percentages and scenario constraints. It does not call any AWS service or reprocess private raw data.
+The first command runs the unit tests, and the second checks whether the exported results agree with the recorded input hashes, original dashboard hash, counts, percentages and workshop constraints. Neither command needs AWS access or reprocesses private source data. The dashboard can be viewed by opening `results/dashboard.html` in a browser.
 
-## D. AWS setup (existing learner lab)
+## AWS setup and execution
 
-The final version is already deployed in the project author's lab. For an existing lab, first check instead of reinstalling. The zip packages are not additional AWS resources. CloudShell is just the authenticated terminal used to execute Python deployment commands and AWS CLI; Lambda runs the actual scheduled pipeline without CloudShell.
+I deployed and tested the final version in AWS Academy Learner Lab. I used CloudShell as the terminal for uploading code, starting test runs and checking AWS resources. Once the scheduled workflow was configured, CloudShell was no longer required for the automatic execution itself.
 
-For a separate environment, follow the prerequisites explicitly; do not blindly point to another account's bucket.
+The following steps describe how to reproduce the pipeline. If using a different AWS account, the bucket, database, role and region settings must match that account. In an existing lab, check the deployed resources before installing them again.
 
-1. Select AWS Region **US East (N. Virginia), us-east-1**. Confirm authorised account and supported services.
-2. Create or select a private S3 bucket. Bucket names are globally unique. Existing code uses `skillgraph-lsda-2026`; change `BUCKET`, `DB`, hardcoded DDL location and output bucket in `src/pipeline.py`, and the SQL files, to your own resources. Ensure S3 public access is blocked.
+1. Select AWS Region **US East (N. Virginia), us-east-1**, which is the region I used. Check that the account has access to the required services.
+2. Create or select a private S3 bucket with public access blocked. My bucket was named `skillgraph-lsda-2026`. Bucket names are globally unique, so change `BUCKET`, `DB` and the DDL/output locations in `src/pipeline.py`, along with the SQL files, if using a different bucket or database.
 3. Create Glue Data Catalog database `skillgraph_db` (or update code). Ensure Athena primary workgroup is available and can write query results to S3.
-4. Configure execution permissions. The educational deployment uses the existing `LabRole` for Lambda, Step Functions and Scheduler. Do not create broad access policies; ensure permitted trust relationships and access for functions, state machine start/invoke, prefix-specific S3 read/write/list, Athena queries and Glue table metadata. The user installing also needs relevant IAM pass-role/deploy rights. In a separate environment prefer distinct roles; consult institutional administrator. Adapt `pilot.py` role/resource names accordingly.
+4. Configure execution permissions. In the learner lab, I used the existing `LabRole` for Lambda, Step Functions and Scheduler. The services need permission to invoke the appropriate functions or workflow, read and write the necessary S3 locations, run Athena queries and access Glue metadata. Deployment also requires permission to pass the role. In a separate environment, I would use distinct roles with the minimum required permissions and adapt their names in `pilot.py`.
 5. Upload the pinned references from the repo root, using your own bucket:
 
 ```bash
@@ -61,7 +61,7 @@ aws s3 cp reference/SkillGraph_esco_reference.jsonl s3://skillgraph-lsda-2026/cl
 aws s3 sync private/registered_documents/ s3://skillgraph-lsda-2026/skillgraph_pilot_v4/syllabus-documents/
 ```
 
-The pinned documents are not distributed. Updated files must match the registered course identity or original hash. Without them public acquisition may be partial/unavailable, but baseline curated reference analysis can still operate.
+The original course documents are not included in the repository. Updated files must match the registered course identity or original hash. If these documents are not available, the syllabus scan may be partial or unavailable, but the existing selected course evidence can still be used for the main analysis.
 
 7. Check the existing lab from the repo root:
 
@@ -77,7 +77,7 @@ The command checks earlier workflow, original schedule, reference objects, Glue 
 python src/pilot.py install
 ```
 
-It creates Lambda (1024 MB, Python 3.12, 600s) and Standard state machine. Existing v4 resources are updated with `python src/pilot.py upgrade` instead. Do not run install and upgrade unnecessarily or erase historical data. Both commands package the source files and vendored PDF parser; SDK boto3 is available in CloudShell/Lambda.
+The install command creates the Lambda function (1,024 MB, Python 3.12, 600-second timeout) and Standard state machine. If they already exist, use `python src/pilot.py upgrade` to update the code while keeping the previous results. Both commands package the Python files and PDF parser. The AWS SDK boto3 is available in CloudShell and Lambda.
 
 9. Verify manual run and inspect results:
 
@@ -94,7 +94,7 @@ Wait until a success or failure manifest is produced; inspect Step Functions exe
 python src/pilot.py one-test
 ```
 
-This creates a single test scheduled three minutes ahead, UTC; the instruction will print the planned time. It automatically deletes after completion. Wait until after the scheduled time and inspect the execution in the AWS console. The final deployed onetime schedule was observed to succeed. The optional `two-tests` command creates triggers in 3 and 16 minutes. Avoid duplicate tests if already scheduled.
+This creates one test scheduled three minutes later in UTC and prints its planned time. The test schedule is deleted after it completes. After the scheduled time, check the new Step Functions execution. This is how I tested the final multi-source version. The optional `two-tests` command creates test triggers in 3 and 16 minutes.
 
 11. Enable the daily schedule only once; it is **already enabled in the final lab**:
 
@@ -103,7 +103,7 @@ python src/pilot.py daily
 aws scheduler get-schedule --name skillgraph-pilot-v4-daily --query '{Name:Name,State:State,Frequency:ScheduleExpression,Timezone:ScheduleExpressionTimezone}' --output table --no-cli-pager
 ```
 
-Expected output: ENABLED, `cron(0 9 * * ? *)`, Europe/Berlin. Existing schedule throws ResourceAlreadyExists/Conflict; inspect rather than creating duplicate schedules.
+The expected output is ENABLED, `cron(0 9 * * ? *)`, Europe/Berlin. If this schedule already exists, check its settings rather than creating another one.
 
 12. Configure monitoring and export current results:
 
@@ -114,12 +114,12 @@ python src/pilot.py dashboard
 python src/pilot.py evidence
 ```
 
-These last commands generate/locate the latest successful HTML and aggregate reports, and save local evidence JSON. They do not generate fake job data. Inspect the new files and retain private originals. An additional controlled failure test is available using `python src/pilot.py failure` but should only be used in a test environment.
+These commands configure monitoring, display the latest multi-source results, download the generated dashboard and save the execution evidence. I used the exported files to document the actual results. An intentional failure test is available with `python src/pilot.py failure`, which should only be run in a test environment.
 
-## E. SQL reproduction
+## Reproducing the SQL integration
 
-Use [sql/](../sql/README.md). From the private S3 fact prefix, identify an actual batch ID. In Athena select database `skillgraph_db`, run the DDL if missing and substitute the batch ID. Reproduce the anti-join for each kind independently. Note that the current final references and source API samples may change, so live reruns are not expected to return identical counts. The archived results represent the recorded date and hashes.
+Use [sql/](../sql/README.md). From the private S3 fact prefix, identify an actual batch ID. In Athena select database `skillgraph_db`, run the DDL if missing and substitute the batch ID. Reproduce the anti-join for each kind independently. The job advertisements may change by the time the query is rerun on a new batch. The stored results represent the exact recorded execution and reference hashes, so a new live run is not expected to return identical counts.
 
-## F. Source-review example
+## Reviewing newly extracted course skills
 
-For a valid private or public document, the run stores skill proposals and the document SHA-256. A course coordinator may review the full context and submit an approval JSON to the private S3 `approved/` prefix, with actual `code`, actual current `sha256`, and a list named `skills` of confirmed canonical names. Do not approve inferred prerequisites or generic staff biography references. The system matches approvals against current hash and extracted hits. The final run had zero approved additions; the version-bound approval is unit-tested, not demonstrated with a real coordinator approval. 
+When a valid course document is processed, the run stores skill proposals and the SHA-256 hash of the file. A course coordinator could check the full context, confirm which skills are actually taught and provide an approval JSON file in the private S3 `approved/` folder. The JSON must contain the course `code`, current `sha256` hash and a list of confirmed `skills`. This avoids treating a prerequisite, lecturer biography or passing mention as a learning outcome. The software test checks whether approvals match the current document version. In the final live run there were zero new approvals, so I have not yet demonstrated this process with a course coordinator. 

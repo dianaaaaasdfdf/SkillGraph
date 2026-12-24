@@ -1,5 +1,8 @@
 # Final AWS workflow execution evidence — 29 November 2026
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../README.md).
+
+
 **Verified:** The project author supplied the full final Step Functions execution output with both business-result Lambda payloads. The following GitHub-safe files preserve the observed values, with AWS SDK headers and account identifiers omitted:
 
 - `workflow_execution_summary_20261129.json`: success status, UTC timing, 12.734-second duration, four observed state transitions and workflow input.

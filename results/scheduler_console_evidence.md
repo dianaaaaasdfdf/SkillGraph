@@ -1,6 +1,6 @@
-# Schedule configuration evidence
+# Scheduler and monitoring evidence
 
-The project author copied this AWS CLI result into the project conversation on 24 December 2026 after running `python3 pilot.py daily`:
+On 24 December 2026, I checked the daily schedule in AWS CloudShell after running `python3 pilot.py daily`. The AWS CLI returned the following configuration:
 
 ```text
 GetSchedule
@@ -8,7 +8,9 @@ Frequency            Name                      State       Timezone
 cron(0 9 * * ? *)    skillgraph-pilot-v4-daily   ENABLED     Europe/Berlin
 ```
 
-The two CloudWatch alarms were configured and the console initially returned:
+This confirms that the daily schedule was enabled for 09:00 Europe/Berlin.
+
+After configuring CloudWatch, I checked the two alarms. Their initial status was:
 
 ```text
 Alarm                         Metric             Status
@@ -16,4 +18,4 @@ skillgraph-pilot-v4-ExecutionsFailed    ExecutionsFailed    INSUFFICIENT_DATA
 skillgraph-pilot-v4-ExecutionsTimedOut  ExecutionsTimedOut  INSUFFICIENT_DATA
 ```
 
-These are transcriptions of actual console output, not newly issued API calls from the documentation environment. They supplement the original S3/Step Functions export. The final multi-source run's Step Functions and run metadata are provided in run_history.json.
+These tables are transcriptions of the AWS console output from the lab session. The execution timestamps and observed outcomes are available in [run_history.json](run_history.json). The initial alarm status confirms configuration, rather than a tested notification. See [automation and monitoring](../docs/08_operations.md).

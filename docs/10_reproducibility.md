@@ -1,5 +1,8 @@
 # 10 — Reproducibility and testing guide
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](04_implementation.md).
+
+
 This guide describes how another student could reproduce the **logic** in a compatible AWS account. It is not a one-click deployment script: the current course project was configured interactively in AWS Academy Learner Lab, and the deployed Step Functions definition has now been reviewed and included in a redacted form; exact crawler configurations and execution outputs still need to be exported.
 
 ## Prerequisites

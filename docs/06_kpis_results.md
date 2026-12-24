@@ -2,9 +2,11 @@
 
 **Reference date:** 24 December 2026, 16:59:47-17:00:47 UTC (17:59:47-18:00:47 Europe/Berlin). Final release `v4-multisource-dashboard`. The [actual report](../results/final_report.json) and [KPI CSV](../results/kpis.csv) are the numeric sources for this section.
 
-## KPIs with explicit measurement logic
+## KPI definitions and calculations
 
-Let N be the number of unique title-filtered advertisements in a specific source/cohort, J the set of unique canonical ad-skill pairs, T the project taxonomy's technology subset, and C the set of matched curated course skills. All metrics are calculated independently by source. If a denominator is zero, the code reports null where applicable, not a meaningful 0%.
+I defined the KPIs around three main questions: which skills are mentioned in relevant vacancies, how often those skills appear in the selected course evidence, and which workshop options could address the largest number of review areas. I also track the reliability of the data collection process.
+
+In the formulas, N is the number of unique relevant advertisements in the selected job source or group. J is the set of unique job-skill pairs, T is the subset of technology skills and C is the set of skills matched to the selected course evidence. The calculations are performed independently for each source. If a denominator is zero, the applicable result is reported as null instead of 0%.
 
 | KPI | Formula | Arbeitnow | EuroJobs.ai | Use / reference |
 |---|---|---:|---:|---|
@@ -16,9 +18,9 @@ Let N be the number of unique title-filtered advertisements in a specific source
 | Explicit early-career share | 100 × early-career indicator count / N | 6/54 = 11.11% | 26/300 = 8.67% | Student relevance; primary title cue or provider seniority, not equivalent across feeds |
 | Operational test success | successful observed scheduled triggers / observed scheduled triggers | 3/3 overall | same workflow | Repeatability; execution export, not production uptime |
 
-The coverage and workshop KPIs are **project-defined indicators**, not external standards or proof of educational outcomes. Conceptual reference: [ESCO common language](https://esco.ec.europa.eu/en/about-esco/what-esco), providing a consistent skills vocabulary; provider sources establish job evidence. See [references](11_references.md). Computed from actual pipeline facts, not numbers copied from other research.
+I developed the coverage and workshop KPIs for this project. They are calculated from collected data, rather than taken from an established education standard. The [ESCO skills framework](https://esco.ec.europa.eu/en/about-esco/what-esco) provides the consistent skill vocabulary, and the two job-board APIs provide the underlying demand information. The course evidence supplies the other side of the comparison. More details are included in [the references](11_references.md).
 
-## 1. Market demand: agreement and differences
+## 1. Which skills are employers mentioning?
 
 | Canonical skill | Arbeitnow (N=54) | EuroJobs (N=300) | Documented in curated evidence? |
 |---|---:|---:|---|
@@ -33,13 +35,15 @@ The coverage and workshop KPIs are **project-defined indicators**, not external 
 | Airflow | 8 (14.81%) | 38 (12.67%) | No documented match |
 | Snowflake | 8 (14.81%) | 36 (12.00%) | No documented match |
 
-Python and SQL are prominent in both providers; their presence in the curated documentation supports retaining foundations. dbt and Databricks recur across both sources without documented matches. Azure differs substantially between sources, suggesting the need to examine source coverage/role mix rather than assert precise national demand. Both providers independently yield around 47% documented technology links. Agreement is meaningful as exploratory evidence, but correlated biases and extraction differences prevent a representative market estimate.
+Python and SQL are clearly important in both samples. They also appear in the selected course evidence, so I would keep them as foundational skills. More specialised technologies such as dbt and Databricks appear frequently in both sources without a documented course match. Azure is more common in the EuroJobs sample than in Arbeitnow (23.00% versus 11.11%). This difference could be related to the role mix or the way the boards collect and describe vacancies.
 
-The word "documented" does not mean proven teaching depth; Python is explicitly related-topic evidence (Python database handling). Absence does not mean the curriculum never covers a technology. A missing source or a different phrasing can explain a nonmatch.
+Both sources show similar documented technology coverage, around 47%. This provides a useful starting point for curriculum review, but it does not mean that this percentage applies to every data-related vacancy in Europe.
+
+For the coverage calculation, a documented match means that the technology or a related topic appears in the selected course evidence. Python, for instance, is represented through evidence about Python database handling. This does not indicate the level of teaching. A technology without a match may still be covered in another course, an unavailable syllabus or under a different name.
 
 ## 2. Skill combinations
 
-Two technologies often appear together in advertisements. The pipeline computes distinct co-occurring ads and Jaccard overlap: count(A and B) / count(A or B). This is used to bundle topics rather than create workshops independently of their observed combinations.
+Looking only at individual skills can miss useful combinations. I therefore counted the number of distinct job advertisements mentioning each pair of technologies. I also calculated Jaccard similarity, which divides the number of ads containing both skills by the number containing either skill. This helps identify tools that could be taught together in a practical workshop.
 
 ### Arbeitnow
 
@@ -63,9 +67,9 @@ Two technologies often appear together in advertisements. The pipeline computes 
 | Azure + SQL | 62 | 28.18% |
 | Databricks + SQL | 61 | 27.85% |
 
-The observed combinations support applied projects that combine SQL/Python foundations with modern data engineering tools. They are associations, not causal relationships.
+Python and SQL form the strongest combination in both sources, appearing together in 30 Arbeitnow ads and 182 EuroJobs ads. SQL with dbt and SQL with Databricks also demonstrate how existing foundational skills can be combined with data engineering tools in project-based learning. These results show associations between skill mentions, not causal relationships.
 
-## 3. Student-oriented cohorts
+## 3. Are the jobs relevant to students?
 
 | Source/cohort | Ads | Detection | Documented technology coverage | Best jobs-objective workshop reach (12h cap) |
 |---|---:|---:|---:|---:|
@@ -77,18 +81,18 @@ The observed combinations support applied projects that combine SQL/Python found
 | EuroJobs - explicit early career | 26 | 76.92% | 46.51% | 8 (30.77%) |
 | EuroJobs - EU country code | 212 | 90.57% | 45.25% | 112 (52.83%) |
 
-Primary roles: 27 Data Engineering, 11 Data Science, 11 Analytics/BI, 5 Machine Learning. Seniority: 27 senior/leadership, 21 unspecified, 6 explicit entry-level. Geography: 25 EU cues, 10 UK, 7 Swiss, 7 unclassified, 5 unknown/remote. Title and place cues do not verify work authorization or country.
+In the Arbeitnow sample, the 54 ads consisted of 27 Data Engineering, 11 Data Science, 11 Analytics/BI and 5 Machine Learning roles. Half (27) had senior or leadership title indicators, 21 did not specify seniority and only 6 explicitly indicated entry-level work. The location labels contained 25 EU cues, 10 UK, 7 Swiss, 7 unclassified and 5 remote/unknown. These are indicators from the title or location text, rather than verified country or work-authorisation information.
 
-EuroJobs early-career: 26 ads (14 junior, 12 intern); 20 had mapped tags. SQL appears in 18/26 (69.23%), Python in 16/26 (61.54%), Google Cloud in 7/26 (26.92%), Databricks and AWS in 6/26 each. This improves the sample size relative to the primary six explicit entry-level ads, but 26 observations remain small. The 212 EU-coded ads are a different cohort, not necessarily early-career or accessible to a particular student.
+EuroJobs provided 26 explicit early-career ads (14 junior and 12 internship positions), of which 20 had mapped tags. SQL appeared in 18/26 (69.23%), Python in 16/26 (61.54%), Google Cloud in 7/26 (26.92%), and Databricks and AWS in 6/26 each. This is a more useful group for students than the six explicit entry-level ads from Arbeitnow alone, although 26 advertisements is still a small sample. The 212 advertisements with EU country codes are analysed as a separate group; they are not necessarily early-career roles or accessible to every student.
 
-## 4. Curriculum sensitivity and snapshot change
+## 4. Additional course evidence and changes between runs
 
-The automatic course-document scan produced 15 distinct detected skill names, 206 matched ad-skill pairs and 53 ads with at least one matching mention in readable materials. These are **not verified learning outcomes**, so the main KPI remains the curated baseline. See the report's `automatic_document_mention_analysis` and hypothetical `if_all_document_mentions_confirmed` scenarios for audit.
+The course document scan identified 15 skill names and 206 matching job-skill pairs, with 53 of the 54 primary ads having at least one matching mention. I kept this comparison as an additional analysis because mentions in readable course materials have not all been verified as learning outcomes. The main coverage calculation still uses the selected course evidence. The extra results are stored in the report under `automatic_document_mention_analysis` and `if_all_document_mentions_confirmed`.
 
-The latest primary sample has 54 candidates versus 50 in the preceding comparable run. Using the same method, Looker demand increased 10.00% to 12.96% (+2.96 percentage points), Python decreased 82.00% to 79.63% (-2.37 pp). These are short-interval sample changes, not a trend or forecast. A genuine time series requires retained daily runs over weeks/months and controls for sample changes.
+The final Arbeitnow run contained 54 relevant ads, compared with 50 in the preceding comparable execution. With the same calculation method, Looker's share increased from 10.00% to 12.96% (+2.96 percentage points) and Python's share decreased from 82.00% to 79.63% (-2.37 percentage points). These executions were close together in time, so I interpret the differences as changes in the samples rather than a market trend. Daily data over several weeks or months would be needed for meaningful trend analysis.
 
-## 5. Decision
+## 5. Implications for the programme
 
-Prioritize verification of dbt, Databricks, Spark and cloud technologies, rather than assuming curriculum deficiency. Review with coordinators and select a workshop package with the optimization in the next section. Use early-career segmentation as a decision constraint rather than simply optimizing all senior positions.
+Based on the results, I would first discuss dbt, Databricks, Spark and cloud technologies with course coordinators to find out which topics are already covered in more detail. I would then use the early-career results when choosing workshops for students rather than relying only on vacancies for experienced professionals. The following section compares possible workshop packages using these findings.
 
 All detailed ranks, co-occurrences, cohorts and scenarios are exported under `results/`. The denominator for each source and subset is explicitly retained.

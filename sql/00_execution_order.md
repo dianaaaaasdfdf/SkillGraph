@@ -1,5 +1,8 @@
 # Athena SQL execution order (one statement per Run)
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](README.md).
+
+
 Athena will reject a pasted script containing multiple standalone SQL statements. **Copy and run one statement at a time.**
 
 **First-time deployment** after six Glue tables exist:

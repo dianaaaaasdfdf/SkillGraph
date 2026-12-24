@@ -1,5 +1,8 @@
 # Final execution evidence
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../08_operations.md).
+
+
 ## Executive summary
 
 The **deployed Standard Step Functions workflow** completed a live, two-Lambda run on 29 November 2026 with both `IngestJobs` and `ExtractSkills` succeeding. The ingestion Lambda stored a final master containing **3,026 jobs** and identified **115 preliminary data-role candidates**. The extractor returned **680 distinct job–skill relationships for 112 candidate jobs** and **18 course–skill evidence links**. These outputs agree with subsequent Athena reconciliation for the 115-job cohort: no job–skill orphans or duplicate pairs were reported.

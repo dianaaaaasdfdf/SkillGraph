@@ -1,5 +1,8 @@
 # Step Functions workflow definitions — deployment evidence
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../docs/08_operations.md).
+
+
 ## Deployed configuration (export reviewed 29 November 2026)
 
 [`state_machine_deployed_REDACTED.asl.json`](state_machine_deployed_REDACTED.asl.json) is derived from the **actual uploaded AWS Step Functions export**, with only the AWS account ID replaced by the AWS documentation-style example `123456789012`. The user retains the unredacted export privately as `skillgraph-workflow.asl.json`. **Replace the placeholder account ID** and confirm Lambda ARNs/permissions before re-deploying. The redacted copy is intended for GitHub and is not an untouched exact-byte export.

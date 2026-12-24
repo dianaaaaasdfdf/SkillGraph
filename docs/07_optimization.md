@@ -1,5 +1,8 @@
 # 07 — Curriculum optimization and sensitivity analysis
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](07_decision.md).
+
+
 ## 7.1 Decision problem
 
 SkillGraph's objective is to identify short training topics that would address frequently mentioned technologies in the sampled data-job advertisements. This is an **exploratory planning exercise**, not an official proposal from Corvinus University. The workshop content and teaching hours are assumptions developed for the project. Employer job descriptions are used to estimate *topic relevance*; they cannot establish the actual learning outcomes of a workshop.

@@ -1,5 +1,8 @@
 # Run evidence
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../08_operations.md).
+
+
 This evidence log distinguishes tests performed at different times. The source for each item is the project author's console results or uploaded code, not an independent live connection to their AWS account.
 
 | Time / phase | Test | Observed result | Interpretation |

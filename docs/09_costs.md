@@ -1,12 +1,12 @@
 # 9. AWS cost and scalability
 
-## Measured versus estimated
+## Measurements from the final run
 
-Observed final handler time: 60.530 seconds, memory configured 1,024 MB. State-machine wall duration: 61.774 seconds. Athena SELECT scan: 240,150 bytes per query, 480,300 total bytes across the two source-specific SELECTs. No invoice or actual billed-duration/storage report was extracted for the final release. The calculations below are illustrative recurring costs, not the user's actual AWS charges.
+To estimate what SkillGraph might cost if it runs once a day, I used the measurements from the final successful execution. Lambda had 1,024 MB of memory configured and its observed run time was 60.530 seconds. The complete Step Functions execution took 61.774 seconds. The two data queries in Athena scanned 240,150 bytes each (480,300 bytes in total). I did not obtain an AWS invoice or actual billed-duration and storage report for this version, so the monthly calculations below are estimates.
 
-## Monthly scenario (US East, N. Virginia)
+## Estimated monthly costs (US East, N. Virginia)
 
-Assume 30 daily successful runs, similar duration and sample volume to final run, no extra tests, x86 Lambda on-demand, standard S3 tier. Assume 50 MB retained per run including raw files, references and outputs (not measured), 90-day retention (not configured), 50 PUT and 100 GET requests per run as illustrative assumptions, 0.5 GB log ingestion/archive per month, two standard CloudWatch alarms. Regional pricing can change; verify before deployment. Figures use public list pricing and exclude free-tier credits unless stated.
+I estimated the cost of 30 successful daily runs in a month, using a similar duration and data volume to the final run and no additional tests. I assumed on-demand x86 Lambda, S3 Standard storage, 50 MB of retained data per run, a 90-day retention period, 50 PUT and 100 GET requests per run, 0.5 GB of monthly log ingestion and storage and two standard CloudWatch alarms. The stored data size and request counts were not measured, and the 90-day lifecycle policy was not configured. These assumptions allow an illustrative cost calculation using the public AWS price lists. Free tier credits are excluded unless stated.
 
 | Service | Unit / calculation | USD per month |
 |---|---|---:|
@@ -22,11 +22,11 @@ Assume 30 daily successful runs, similar duration and sample volume to final run
 | CloudWatch logs | 0.5 GB × $0.50 ingestion + 0.5 GB × $0.03 storage | $0.265 |
 | **Illustrative total** | sum rounded to cents | **~$0.61/month** |
 
-This is a steady-state scenario with 90-day retention under a proposed lifecycle policy, before applicable free tiers for Lambda/Step Functions/CloudWatch. AWS Academy Lab has its own budget/constraints, not necessarily comparable to public pricing. S3 storage volume may be different; note the 8.67 MB ESCO reference is copied into every successful run by the deployed code. Versioned document hashes avoid repeated identical document versions, but there is no configured retention or compaction claimed. Listing existing run history on each invocation also grows; API request counts and logs may be higher with more records.
+Under these assumptions, the estimated cost is approximately $0.61 per month once 90 days of data are retained. The actual amount could differ, especially because the AWS Academy lab has its own budget and because additional runs, retries and logs consume resources. The current implementation copies the 8.67 MB ESCO reference into each successful run. Identical versions of course documents are stored using their hashes, but I did not configure a retention or compaction policy. As the number of executions grows, the history listing and request counts may also grow.
 
-Athena billing rounds data scan up and charges a 10 MB query minimum, so measured 480,300 bytes should not be billed as exactly 480,300 bytes. The two queries scan the same JSONL batch partition. DDL catalog operations are not expected to scan data. Costs exclude optional NAT gateways, paid job APIs, QuickSight, emails/SNS, expanded scraping, cross-region transfer, human review effort and any other account resources. The estimate assumes no NAT, no paid API or persistent compute. Actual billing depends on regional prices, memory architecture, duration rounding, logs, retention and AWS account usage.
+An important point in the calculation is that Athena charges a minimum of 10 MB per query, so I used the billing minimum rather than the measured 480,300 bytes. Both queries scan the same batch partition; the DDL registers the table and is not expected to scan data. The estimate excludes NAT gateways, paid job APIs, QuickSight, email/SNS, cross-region transfer and human review effort, which are not part of this cost scenario. Actual billing also depends on AWS region, memory architecture, billable duration, storage, logs and other account usage.
 
-## Cost control
+## How I would control costs as the project grows
 
 - Bound API pages, delays and timeouts; daily rather than continuous refresh.
 - Use S3 batch partitions and query only one batch. At higher scale store normalized facts as Parquet with partition pruning and compression.

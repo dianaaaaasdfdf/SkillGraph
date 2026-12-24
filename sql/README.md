@@ -1,5 +1,16 @@
-# Athena SQL
+# Athena SQL queries
 
-The first two files reproduce the DDL and join executed in `src/pipeline.py`. The latter two are additional diagnostic queries for a reviewer, not claimed as executed. Replace `<BATCH>` with the actual AWS Lambda batch identifier from your private S3 run folder. Use Glue Data Catalog database `skillgraph_db`. The table stores one record per source/job/skill or course/skill association, not one row per job advertisement. Filtering by batch is mandatory because the partition is injected. The difference between `job` and `secondary_job` preserves the two acquisition methods; never use their union as a market denominator.
+I used Athena to compare the skills found in job advertisements with the skills matched to the selected course evidence. The first two files below reproduce the table definition and join from the deployed pipeline. The additional diagnostic queries are included for inspecting the results and were not separately executed as part of the final live run.
 
-The two actual SELECTs each scanned 240,150 bytes in the final run. The same partition contains both sources and courses, so the two queries scan that partition independently. The Python handler verifies that the SQL anti-join returns exactly the same unique unmatched pairs as its own set calculation; missing rows or duplicate rows cause a failure or a secondary analysis-failed status.
+| Query | Purpose |
+|---|---|
+| [01_create_facts.sql](01_create_facts.sql) | Register the external table in the Glue Data Catalog |
+| [02_unmatched_pairs_deployed.sql](02_unmatched_pairs_deployed.sql) | Find the job-skill pairs without a documented course match |
+| [03_source_skill_demand_optional.sql](03_source_skill_demand_optional.sql) | Inspect source-specific skill counts |
+| [04_coverage_optional.sql](04_coverage_optional.sql) | Inspect documented and unmatched links across all canonical skills (not only technologies) |
+
+To run the queries, select database `skillgraph_db` in Athena and replace `<BATCH>` with the actual batch identifier found in your authorised S3 run folder. The table stores one record per job-skill or course-skill association, rather than one row per advertisement. Batch filtering is required because the table uses injected partition projection.
+
+The actual join runs once for Arbeitnow (`job`) and once for EuroJobs (`secondary_job`). The results are kept separate because their data collection methods differ. In the final execution, each SELECT scanned 240,150 bytes. The Lambda function also calculates the unmatched pairs using Python sets and verifies that the two methods return identical results. A failed comparison is recorded as an error instead of being treated as a valid result.
+
+See [architecture and data model](../docs/03_architecture.md) for how the table fits into the pipeline.

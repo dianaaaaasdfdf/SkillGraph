@@ -1,5 +1,8 @@
 # Technical appendix
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../README.md).
+
+
 These supplementary files preserve implementation-level evidence without making the main report difficult to read.
 
 - [Data dictionary](data_dictionary.md)

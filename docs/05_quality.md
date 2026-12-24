@@ -1,8 +1,8 @@
 # 5. Data quality, cleaning, validation and privacy
 
-## Cleaning logic
+## Cleaning and validation
 
-| Stage | Rule and implementation | Why |
+| Stage | How the data is checked or cleaned | Reason |
 |---|---|---|
 | Primary schema | Record must have non-empty title, description, slug strings, non-empty cleaned description | Avoid invalid joins and unusable postings |
 | Primary duplicates | Use source slug, retain first valid occurrence | Prevent double-counting within a run |
@@ -17,9 +17,11 @@
 | Integration | Match unique ad-skill links to DISTINCT course skills; reconcile SQL results with Python | Avoid multiplicative joins or silent SQL errors |
 | Output | Unique request-ID S3 prefix and conditional new-object writes; success only after HTML generation | Preserve prior successes and separate partial failures |
 
-Invalid-source threshold: primary run fails for empty valid jobs or rejected proportion >5%. Reference shrinkage below 71 course evidence rows or 13,939 ESCO concepts fails. No detected primary matches or no course matches fails. A primary Athena mismatch fails. Secondary API errors produce partial/unavailable status; if its SQL reconciliation fails, secondary analysis is suppressed rather than reported as verified. Separate primary output can still succeed. All secondary errors and statuses appear in the report.
+I defined several conditions that prevent the pipeline from producing a misleading result. The primary analysis fails if there are no valid advertisements, the rejection rate exceeds 5%, the reference datasets contain fewer than 71 course evidence rows or 13,939 ESCO concepts, no primary or course skill matches can be found, or Athena and Python return different unmatched pairs.
 
-## Quality metrics observed
+EuroJobs is handled separately, so a secondary API error is recorded as partial or unavailable. If its SQL comparison fails, the secondary analysis is not reported as verified. The primary processing can still finish, with the secondary source status and errors included in the report.
+
+## Data quality results
 
 | Source/run | Raw | Unique | Duplicates | Invalid | Candidates | With skills | Links |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -29,11 +31,13 @@ Invalid-source threshold: primary run fails for empty valid jobs or rejected pro
 | Arbeitnow final scheduled | 1,500 | 1,500 | 0 | 0 | 54 | 54 | 323 |
 | EuroJobs final scheduled | 300 | 300 | 0 | 0 | 300 | 263 | 1,084 |
 
-Secondary provider tags: 274/300 = 91.33% supplied; 263/300 = 87.67% mapped; 37 ads lacked mapped skills (26 with no provider tags + 11 with tags but no mapped canonical label). Unknown tags are retained in a diagnostic count instead of treated as confirmed matches. Example max-frequency unmapped tag: LLM (47 occurrences), Java (15), SAP (14). These frequencies support dictionary maintenance.
+The earlier Arbeitnow samples contained 37 and 74 duplicate records. The final sample did not contain any duplicates, but the cleaning step is still necessary because the number of repeated records changes between runs.
 
-Automatic curriculum scan: 9 courses, 8 readable private documents, 0 verified public PDFs, 0 approved additions, partial status. The raw document keyword layer matched 206 of the primary ad-skill pairs, covering 53 of the 54 ads, and detected 15 skill names. This is intentionally a sensitivity layer, not a curriculum-coverage assertion. Databricks/Azure references in a course introduction can describe staff experience, not a learning objective. A true reviewer must check context.
+On EuroJobs, 274 of 300 advertisements (91.33%) had provider skill tags. The pipeline successfully mapped at least one tag for 263 ads (87.67%). This means 37 ads had no mapped skills: 26 had no provider tags and 11 had tags that could not be matched to the skill dictionary. Unmapped tags such as LLM (47 occurrences), Java (15) and SAP (14) are recorded separately. I can use this list when deciding which new rules to add.
 
-## Tests and verification
+The course scan checked nine courses, processed eight readable private documents, found no verified public PDFs and added no new approved evidence. Its status was partial. The keyword analysis found 15 skill names and matched 206 primary job-skill pairs, covering 53 of the 54 advertisements. I kept these results separate from the main curriculum coverage KPI because a keyword may occur in a lecturer's biography or an introductory example, rather than a learning outcome. For example, mentioning Databricks or Azure does not prove that the course teaches those tools.
+
+## How I tested the pipeline
 
 - 15 offline unit tests passed in the assembled release: deduplication, false gain/overlap/budget constraints, course matching, failure isolation, inbox, URL selection, invalid PDF rejection, approval versioning, metrics, segment cues, dashboard, EuroJobs aliases and partial failure handling.
 - Final two Athena SELECTs reconciled to Python on actual records, each scanning 240,150 bytes.
@@ -41,8 +45,8 @@ Automatic curriculum scan: 9 courses, 8 readable private documents, 0 verified p
 - The controlled failure intentionally raised ValueError before ingestion. It shows an error manifest and earlier successful records preserved; it does not prove all downstream failure scenarios.
 - Additional offline consistency checks on exported aggregate results passed. They verify arithmetic, counts, scenario constraints and source/output hashes; without access to the private raw responses they do not prove that every extracted skill is accurate.
 
-No measurement of precision/recall against a human-labelled gold standard was conducted for the final multisource release. 100% primary detection means every candidate had at least one match, not that every match is valid. Prior manual review materials from November are not used to make unsupported accuracy claims about December.
+I did not measure precision and recall using an independently labelled test dataset for the final two-source release. A detection rate of 100% for Arbeitnow means every selected advertisement had at least one match, not that every match was necessarily correct. The November manual review is retained as historical evidence and is not used to claim extraction accuracy for the December sample.
 
-## Privacy and governance
+## Data privacy
 
-Use only authorised copies and permitted public access. Keep raw ad descriptions, private course documents and extracted snippets in private S3; never publish credentials, lab tokens, student information or account-specific identifiers. The published package retains aggregate metrics, short curated skill metadata and source provenance; check provider and university permissions before sharing. Access to Moodle requires institutional approval. Production improvements: least-privilege roles per service, encryption policy, access audit, retention/lifecycle, versioned schema and data-owner review. These are recommendations, not unverified statements about lab settings.
+I kept the original job descriptions, private course documents and extracted text snippets in private S3 storage. The final GitHub package contains aggregate results, short skill evidence metadata and information about the sources. AWS credentials, lab tokens and account-specific execution identifiers are not included. Access to private Moodle files requires university permission. For a production system, I would also configure minimum-access roles, encryption and retention policies, audit access and define who can approve course evidence. These are proposed improvements.

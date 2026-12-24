@@ -1,6 +1,6 @@
 # 3. Pipeline architecture and data model
 
-## Deployed design
+## AWS architecture
 
 ```mermaid
 flowchart LR
@@ -19,23 +19,33 @@ flowchart LR
    L --> H[S3 HTML and JSON results]
 ```
 
-The workflow name and Lambda function are `skillgraph-pilot-v4`, in us-east-1. The State Machine is Standard and consists of one actual Task, `RunPilot`, with timeout 615s. Lambda has 1,024 MB memory and 600s timeout. All stages in the code are sequential inside the Task, not separate Lambda functions. The API snapshots, course parsing, SQL reconciliation and results are managed by that Lambda. The event carries the scheduler name, scheduled timestamp and execution ID. Existing earlier pipeline resources are left intact; the old daily schedule was disabled.
+I deployed the final workflow and Lambda function under the name `skillgraph-pilot-v4` in the us-east-1 region. The Standard Step Functions workflow contains one Task called `RunPilot`, with a 615-second timeout. The Lambda function has 1,024 MB of memory and a 600-second timeout. The stages in the diagram all run sequentially inside this function. EventBridge passes the scheduler name, scheduled timestamp and execution ID to the workflow. I kept the original resources and disabled their previous schedule so that only the upgraded pipeline would be scheduled.
 
-Why this architecture? S3 is cheap, durable and can preserve separate observed versions; Lambda eliminates a permanent server; Step Functions provides a workflow execution history and a failure state; Athena uses SQL over data in S3 without provisioning a database server; the Glue Data Catalog provides table schema metadata; EventBridge produces repeatable scheduled triggers; CloudWatch monitors workflow failure/timeout. Using these services reduces manual analyst intervention but does not make the implementation infinitely scalable.
+I chose a serverless architecture because the pipeline needs to run periodically, rather than require a server that stays active all day. Each AWS service has a specific role:
 
-## Logical flow and data contracts
+| AWS service | Why I used it |
+|---|---|
+| Amazon S3 | Store source data, separate runs, reference datasets and reports |
+| AWS Lambda | Collect and process data without managing a server |
+| AWS Step Functions | Start the processing task and record execution success or failure |
+| AWS Glue Data Catalog | Register the schema and location of the external Athena table |
+| Amazon Athena | Integrate the datasets using SQL directly over S3 |
+| EventBridge Scheduler | Start the workflow at a defined time |
+| CloudWatch | Monitor failed and timed-out workflow executions |
 
-1. Trigger and write immutable start manifest.
-2. Collect raw JSON pages; save primary API responses.
-3. Validate/deduplicate primary job records and mark candidates.
-4. Read and hash curated course evidence and ESCO reference; store per-run snapshots.
-5. Check public syllabus sources; if unavailable, parse registered private course documents and screen review inbox. Verify approvals by document hash.
-6. Extract primary canonical ad-skill and course-skill matches. Collect and normalize EuroJobs, map provider tags separately.
-7. Save a unified JSONL fact shape partitioned by AWS Lambda request ID (batch); execute the Athena SQL join once per board and compare unmatched pairs with independent Python sets.
-8. Calculate KPIs, co-occurrence, segments, observed snapshot change and workshop optimization; generate HTML and JSON.
-9. Write success manifest only after dashboard generation. On exception write failure manifest and re-raise; earlier run keys stay unchanged.
+## How the data moves through the pipeline
 
-## Logical model
+1. The scheduler starts the workflow, which writes a start record for the new run.
+2. Lambda collects the Arbeitnow JSON pages and stores the original API responses.
+3. It validates the records, removes duplicates and identifies relevant job titles.
+4. It reads the course evidence and ESCO reference, records their hashes and stores a copy for the run.
+5. It checks the public syllabus pages, processes available registered course files from S3 and checks the review inbox. Approvals must match the document hash.
+6. It matches keywords in the primary job descriptions and course evidence, then collects EuroJobs records and maps the skill tags separately.
+7. It stores the combined skill records as JSONL in a partition specific to the Lambda request ID. Athena runs the join separately for each job source, and Python checks the resulting unmatched pairs.
+8. It calculates the KPIs, skill combinations, job-group comparisons, changes between snapshots and workshop options. The results are saved as HTML and JSON.
+9. After successfully generating the dashboard, Lambda writes a success record. If the run fails, it writes a failure record and returns the error to the workflow. Previous runs remain unchanged.
+
+## Data model
 
 | Entity | Grain | Key | Representative fields |
 |---|---|---|---|
@@ -47,7 +57,9 @@ Why this architecture? S3 is cheap, durable and can preserve separate observed v
 | Athena integrated fact | One job/course skill association | batch + kind + item_id + skill | kind=job, secondary_job or course |
 | Run / dashboard | One invocation | batch | timestamps, quality counts, sources, KPIs, optimizer, status |
 
-Partition projection is enabled with injected batch value; no crawler is necessary for the new table. The DDL registers one external table in Glue Data Catalog, `skillgraph_db.sg_pilot_v4`. SQL filters all CTEs by the same batch, extracts job links, LEFT JOINs to DISTINCT documented course skills, and selects unmatched links. A distinct course skill list prevents a course appearing twice from multiplying the ad-skill count. Source kinds stay separate.
+The integrated table is `skillgraph_db.sg_pilot_v4`. I registered it as an external table in the Glue Data Catalog using SQL DDL. Each execution has its own batch partition, which Athena identifies using partition projection. This avoids having to run a crawler for every batch.
+
+The query filters both the job and course skill records to the same batch, selects distinct course skills and uses a LEFT JOIN to find job skills without a documented match. Selecting distinct course skills is important because multiple courses may mention the same skill and would otherwise increase the job-skill link count incorrectly. I ran the same comparison separately for each job source.
 
 ## S3 storage
 
@@ -71,8 +83,8 @@ skillgraph_pilot_v4/
   queries/                    Athena query outputs
 ```
 
-Raw ad descriptions and evidence snippets are private. The public-ready repo includes only aggregate outputs, pinned reference metadata, code, tests and a version-matched dashboard. The fact table uses JSON Lines for simple interoperability; Parquet/columnar partitioning and retention policies would be better at higher scale, but are not claimed as deployed for v4.
+The raw job descriptions, course files and text excerpts remain in private S3 storage. On GitHub I included the aggregate results, reference metadata, code, tests and the generated dashboard. I used JSON Lines (JSONL) for the final fact table because it is easy to write from Python and query with Athena. For a larger implementation I would consider Parquet and a retention policy to reduce storage and query costs.
 
-## Scalability options (not deployed)
+## How the architecture could be extended
 
-Separate ingestion/parsing/integration tasks; Step Functions retries and catches per source; source-specific watermark/manifest and DLQ; partition by date plus batch, compact to Parquet; DynamoDB idempotency key (scheduled delivery) and a manifest pointer; institution-managed course catalog; limited IAM roles and KMS; maintain sufficient approved source access; alert action and monitoring of data freshness/coverage. See [costs](09_costs.md) and [limitations](10_limitations_rubric.md).
+The current Lambda processes all stages in sequence, which is sufficient for the tested sample. At a larger scale I would separate the API ingestion, syllabus extraction and analytical processing into individual tasks, configure retries and error handling per source, and add a dead-letter queue. I would also use date and batch partitions with Parquet, avoid duplicate deliveries through an idempotency key, store a pointer to the latest successful report and configure separate IAM roles, encryption and alert notifications. An institutional course catalogue would support future programmes. These are proposed improvements; they were not deployed in the final pilot. See [costs](09_costs.md) and [limitations](10_limitations_rubric.md).

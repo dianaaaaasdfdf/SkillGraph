@@ -1,5 +1,8 @@
 # 06 — KPI definitions, measurements and results
 
+> **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](06_kpis_results.md).
+
+
 ## Measurement population
 
 **Current analytical cohort (29 November 2026):** 115 title-matched candidate advertisements, 112 with at least one detected skill, 680 distinct-record job–skill links reported by Athena, and 35 detected skill names. These include European and remote postings; the data is not a probability sample of European vacancies. Course evidence remains 18 normalized links from 7 courses. The job-ID integrity check **passed** (112 valid jobs with matches; 0 orphaned links; 0 duplicate pairs). The current 35-skill demand ranking is stored in `results/skill_demand_ranking_115jobs_20261129.csv`.

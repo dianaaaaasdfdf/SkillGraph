@@ -1,42 +1,54 @@
 # 1. Business problem and stakeholder value
 
-## Context
+## Background
 
-University programmes are revised on academic cycles, while technologies used in job advertisements change faster. Reviewing curricula through static syllabuses and occasional manual searches makes it difficult to identify emerging demand, audit whether a course provides evidence of the requested skills, and decide which gaps deserve scarce workshop hours. Individual students can search vacancies, but their observations do not produce a repeatable, comparable programme-level signal.
+University programmes are usually reviewed on the academic calendar, while the technologies used by employers can change much faster. As a Data Science in Business student, I often see new tools in vacancy descriptions and have to check separately whether they are covered in my courses.
 
-SkillGraph is a prototype for Corvinus University of Budapest's Data Science in Business programme. The use case is labour-market alignment: connect current skill evidence in job postings to existing course evidence, quantify coverage and prioritise review. The target decision is not to change an accredited curriculum automatically. Instead, the output supports a programme director and career services in selecting a small teaching intervention and asking course coordinators targeted questions.
+This is also a problem for universities. Job advertisements are spread across different websites, and course information is stored in separate documents or university platforms. Comparing these sources manually takes time, and the findings can become outdated before the next curriculum review.
 
-## Problem decomposition
+The project focuses on the Data Science in Business programme at Corvinus University of Budapest. SkillGraph brings the available job-market and curriculum information together so that programme directors and career services can identify which skills are worth reviewing and decide where short workshops might be useful.
 
-| Decision question | Current pain | SkillGraph output |
+## Business questions
+
+| Question | Existing problem | SkillGraph output |
 |---|---|---|
-| What technologies recur in data roles? | Searching individual ads is time-consuming and noisy | Source-specific demand rankings and co-occurrence |
-| Are frequently mentioned skills documented in selected courses? | Syllabuses are dispersed and may require login | Canonical skill links, curriculum evidence flag, ranked review candidates |
-| Which interventions fit the available teaching time? | Choosing the loudest technology can duplicate existing teaching or cover the same ads | Constrained optimization over six workshop options and two objectives |
-| Are recommendations relevant to students? | Senior positions may dominate job boards | Explicit early-career and EU-oriented cohorts, with sample-size warnings |
-| Can the analysis run repeatedly? | One-time spreadsheets become outdated | Daily AWS scheduler, isolated snapshots, actual scheduled-run evidence |
+| Which technologies appear most frequently in data-related jobs? | Individual searches provide only a small view of the market | Skill demand ranking and comparisons between two job sources |
+| Which frequently mentioned skills are documented in the courses? | Syllabuses are stored separately and may require authentication | Skill matches and a list of areas requiring further review |
+| How can limited teaching hours be used effectively? | Workshops may cover overlapping topics or repeat existing teaching | Comparison of six workshop options under different time limits |
+| How relevant are the findings to students? | Many advertisements are for senior positions | Separate analysis of junior, internship and EU-oriented job groups |
+| How can the university keep the information updated? | Manual analysis needs to be repeated regularly | Daily scheduled collection, processing and reporting |
 
-## Stakeholders
+## Stakeholders and their benefits
 
-| Stakeholder | Role / responsibility | Proposed value / action |
+| Stakeholder | Role | Potential benefit |
 |---|---|---|
-| Programme director (primary decision-maker) | Allocate optional teaching hours; approve review | Review high-demand technologies lacking documented evidence and approve a limited workshop portfolio |
-| Course coordinators (data owner and reviewer) | Confirm syllabus evidence and outcomes; maintain curriculum | Resolve flagged mentions, reject prerequisites or staff-biography references, approve versioned evidence |
-| Career services | Translate job-market signals into student support | Target early-career and EU-relevant skills, choose training and employer events |
-| Students | Build portfolios and choose workshops | Understand observed technology combinations; discuss skills without mistaking ad mentions for hiring guarantees |
-| Data engineer / university IT | Operate, secure and monitor the pipeline | Investigate failure alarms, source drift, quality gates, cost and freshness |
-| External employers (indirect) | Provide signals through published ads | Potentially stronger alignment of learning opportunities with observed recruiting language |
+| Programme director | Main decision-maker for programme development | Identify priority areas for curriculum review and allocate optional teaching hours |
+| Course coordinators | Review course contents and learning outcomes | Check whether skills marked for review are already taught or should receive more attention |
+| Career services | Support students in preparing for employment | Plan targeted workshops and focus on technologies mentioned in early-career vacancies |
+| Students | Use the findings to guide their learning | Identify which tools are commonly used together and choose relevant training |
+| Data engineer / university IT | Maintain the pipeline and manage access to data | Monitor scheduled runs, data quality, failures and operating costs |
+| Employers | Indirect stakeholder supplying job-market information through postings | Potentially benefit from training that is better aligned with observed job requirements |
 
-## Scope and requirements
+The goal is to support decisions, rather than automatically change a degree programme. Final decisions about teaching should be made by course coordinators and the programme director.
 
-- Focus on data-related roles with English title cues and 37 canonical skill rules.
-- Collect two bounded live job feeds on a daily cadence; keep samples and methods separate.
-- Reconcile two sets of detected ad-skill pairs with the same pinned curriculum evidence using SQL.
-- Keep course-document evidence traceable, private where required, and distinct from verified course coverage.
-- Return repeatable, interpretable metrics with explicit denominators, and compare possible interventions with different budgets.
-- Preserve historical execution evidence, failed runs, input hashes and outputs.
-- Support future programme extension through course IDs, authorised documents and a broader role/skill dictionary, not through assumed access to private Moodle content.
+## Main project requirements
 
-## Success criteria
+To answer these business questions, I designed the pipeline to:
 
-Technical: successful automatic execution, valid non-empty source data, deterministic matching, SQL agreement, separate source status, repeatable output and retained prior successful runs. Business: stakeholders receive an actionable, evidence-qualified ranking and feasible workshop plan. The project does not measure employment outcomes, salaries, student skills, learning improvement or return on teaching investment; those would require additional data and evaluation.
+- Collect two live job feeds on a daily schedule and analyse them separately.
+- Select data-related roles using English job title keywords.
+- Identify skills using 37 defined skill rules and map relevant concepts to ESCO.
+- Match job skills with the selected curriculum evidence using Athena SQL.
+- Keep course-document references and approval status separate from unverified skill mentions.
+- Calculate comparable KPIs and evaluate workshops under different teaching-hour budgets.
+- Preserve the input versions, output reports and history of successful and failed executions.
+
+The design could later be adapted to other university programmes by registering their courses and defining the relevant job roles and skills.
+
+## How I evaluate the project
+
+From a technical perspective, the pipeline should retrieve valid data, avoid duplicate records, produce consistent SQL results and execute automatically without manual intervention. Its outputs should remain available even if a later run fails.
+
+From a business perspective, the output should help stakeholders understand which skills to review and which workshop combinations might be worth considering.
+
+SkillGraph does not measure employment rates, salary changes, individual student skills, learning improvement or the financial return on teaching. These would require different datasets and further evaluation.

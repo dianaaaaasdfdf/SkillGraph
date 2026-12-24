@@ -1,44 +1,56 @@
-# SkillGraph | Labour-market and curriculum intelligence
+# SkillGraph: Connecting university skills with the job market
 
-**Large Scale Data Architecture - final project | AWS serverless data engineering | December 2026**
+**Large Scale Data Architecture - final project**  
+Data Science in Business, Corvinus University of Budapest  
+December 2026
 
-SkillGraph helps university programme directors identify which technologies appear in current job advertisements, whether those technologies have documented curriculum evidence, and which short supplementary workshops could address the largest observed gaps under a limited teaching-hour budget. It is an evidence-based decision-support pipeline, not a curriculum accreditation system or job recommendation engine.
+## About the project
 
-The final release, `v4-multisource-dashboard`, was successfully triggered by EventBridge Scheduler on 24 December 2026. A separate daily schedule was enabled for 09:00 Europe/Berlin. Actual public job API data from Arbeitnow and EuroJobs.ai were integrated with a pinned European Commission ESCO reference and Corvinus course evidence. A public syllabus discovery mechanism ran automatically, with an authorised private-document fallback where the university's documents were unavailable.
+As a Data Science in Business student, I wanted to understand how the skills covered in university courses compare with the skills employers currently mention in job advertisements. Job boards and course syllabuses contain a lot of useful information, but they are difficult to compare manually and the job market keeps changing.
 
-## Contents
+I developed SkillGraph as an AWS-based data pipeline that collects live job advertisements, extracts skills, compares them with available course evidence and suggests short workshops that could address the skills selected for further curriculum review. The main idea is to help programme directors and career services make more informed decisions about practical training.
 
-1. [Business problem, stakeholders and decisions](docs/01_business_case.md)
-2. [Data sources and acquisition](docs/02_sources.md)
-3. [Architecture and data model](docs/03_architecture.md)
-4. [Implementation and reproduction](docs/04_implementation.md)
-5. [Data quality, validation and security](docs/05_quality.md)
-6. [KPI definitions and actual findings](docs/06_kpis_results.md)
-7. [Optimization and business recommendations](docs/07_decision.md)
-8. [Scheduler, monitoring and execution evidence](docs/08_operations.md)
-9. [AWS cost and scalability](docs/09_costs.md)
-10. [Limitations, future development and rubric alignment](docs/10_limitations_rubric.md)
-11. [References and GenAI disclosure](docs/11_references.md)
+The project started with one job board and manually collected syllabus information. In the enhanced version, I added a second job source, automatic checks of the university's public syllabus pages, automated processing of available course documents, daily scheduling and more detailed analysis.
 
-## Final results at a glance
+## Project objectives
 
-| Actual metric | Arbeitnow | EuroJobs.ai |
+- Collect and clean live job advertisements automatically.
+- Identify frequently mentioned skills and compare the results across two job sources.
+- Check whether those skills are documented in the selected university courses.
+- Analyse relevant job groups, including junior and internship advertisements.
+- Compare workshop combinations within a limited teaching-hour budget.
+- Run the process on a schedule and keep the results of each execution.
+
+## Data used in the final version
+
+| Source | Purpose |
+|---|---|
+| Arbeitnow | Job descriptions and skill extraction |
+| EuroJobs.ai | Additional job advertisements, provider skill tags, country and seniority information |
+| Corvinus University | Available course documents and selected course skill evidence |
+| European Commission ESCO | A reference vocabulary containing 13,939 skill concepts |
+
+The final results use real source data collected on 24 December 2026. The job samples are analysed separately because the two websites supply skills in different ways.
+
+## Main results
+
+| Metric | Arbeitnow | EuroJobs.ai |
 |---|---:|---:|
 | Retrieved records | 1,500 | 300 |
 | Unique source records | 1,500 | 300 |
-| Relevant title-filtered advertisements | 54 | 300 |
-| Ads with a detected/mapped skill | 54 (100%) | 263 (87.67%) |
-| All canonical ad-skill links | 323 | 1,084 |
-| Technology links with documented curriculum evidence | 109 / 229 (47.60%) | 510 / 1,084 (47.05%) |
-| Technology links needing review | 52.40% | 52.95% |
-| Explicit early-career signals | 6 | 26 |
-| Best workshop reach (12h cap; at most 2 workshops) | 29 / 54 (53.70%) | 147 / 300 (49.00%) |
+| Relevant advertisements after title filtering | 54 | 300 |
+| Advertisements with at least one identified skill | 54 (100%) | 263 (87.67%) |
+| All job-skill links | 323 | 1,084 |
+| Technology links with documented course evidence | 109 / 229 (47.60%) | 510 / 1,084 (47.05%) |
+| Technology links requiring further review | 52.40% | 52.95% |
+| Explicit junior, internship or entry-level indicators | 6 | 26 |
+| Best workshop reach (12-hour limit, maximum two workshops) | 29 / 54 (53.70%) | 147 / 300 (49.00%) |
 
-These are separate bounded source samples with different skill acquisition methods. Percentages are not pooled or generalized to the entire labour market. "Documented" means a match to the selected, curated course evidence, not proof of mastery. "Review" is not proof that a skill is absent from the programme.
+Python and SQL were among the most frequently mentioned skills in both samples. Several technologies, including dbt, Databricks and Apache Spark, also appeared regularly but did not have a documented match in the selected course evidence. I would therefore recommend reviewing whether these tools are already covered in more detail and considering them for supplementary workshops.
 
-**What to do with these results:** retain Python and SQL as foundational skills; review curriculum evidence for dbt, Databricks and cloud/data engineering tooling; pilot a short workshop portfolio, particularly Lakehouse Engineering plus Cloud Data Warehouses for the EU-coded/early-career EuroJobs samples. Validate the recommendations with course coordinators before allocating teaching resources.
+The results do not mean that roughly half of the programme is missing, or that attending a workshop guarantees a job. They show how many technology mentions in the selected job samples matched the course evidence available to the project.
 
-## Architecture
+## Pipeline architecture
 
 ```mermaid
 flowchart TD
@@ -57,44 +69,66 @@ flowchart TD
     W --> M[CloudWatch alarms]
 ```
 
-All analytical processing currently runs sequentially in one Lambda Task. The diagram does not imply a separately deployed Lambda per logical step. See [architecture details](docs/03_architecture.md).
+EventBridge starts the Step Functions workflow, which invokes one Lambda function. The function collects and processes the data, stores it in S3, runs Athena SQL and generates the report. The diagram shows the main processing stages, all of which run inside the same Lambda task.
 
-## Evidence and how to review
+I tested three successful automatic scheduler triggers and one intentional failure. The daily schedule was enabled for 09:00 Europe/Berlin. The final scheduled workflow completed in approximately 62 seconds. These tests demonstrate that the pipeline can run without manually starting it; continuous multi-day operation was not tested in the learner lab.
 
-- [Open dashboard HTML](results/dashboard.html) - download and open locally in a browser; GitHub normally shows HTML source rather than rendering it.
-- [Final aggregate JSON](results/final_report.json) - actual run; execution IDs removed for publication.
-- [Execution history](results/execution_history.csv) - actual manual, failure and scheduled tests.
-- [Source-specific KPI table](results/kpis.csv), [skill comparison](results/cross_source_demand.csv), [workshop scenarios](results/workshop_scenarios.csv), [skill co-occurrence](results/technology_cooccurrence.csv).
-- [SQL actually executed](sql/02_unmatched_pairs_deployed.sql), [source code](src/) and [reference inputs](reference/).
-- [Offline tests](tests/) and [data export provenance](results/source_exports_provenance.json).
+## Documentation
 
-## Repository layout
+1. [Business problem and stakeholders](docs/01_business_case.md)
+2. [Data sources and collection](docs/02_sources.md)
+3. [AWS architecture and data model](docs/03_architecture.md)
+4. [Implementation and reproduction](docs/04_implementation.md)
+5. [Data cleaning and quality checks](docs/05_quality.md)
+6. [KPIs, findings and interpretation](docs/06_kpis_results.md)
+7. [Workshop optimization and recommendations](docs/07_decision.md)
+8. [Scheduler, monitoring and execution evidence](docs/08_operations.md)
+9. [AWS costs and scalability](docs/09_costs.md)
+10. [Limitations, future work and assessment requirements](docs/10_limitations_rubric.md)
+11. [References and use of GenAI](docs/11_references.md)
+
+## Results and evidence
+
+- [HTML dashboard](results/dashboard.html) - download the file and open it in a browser to view the dashboard.
+- [Final report](results/final_report.json) and [execution history](results/execution_history.csv).
+- [KPI results](results/kpis.csv), [skill comparison](results/cross_source_demand.csv), [skill combinations](results/technology_cooccurrence.csv) and [workshop scenarios](results/workshop_scenarios.csv).
+- [Scheduler configuration](results/scheduler_console_evidence.md), [run history](results/run_history.json) and [data export provenance](results/source_exports_provenance.json).
+- [SQL queries](sql/README.md), [Python source files](src/) and [reference datasets](reference/README.md).
+
+## Repository structure
 
 ```text
 README.md
-docs/                  Detailed report and defence material
-architecture/          Mermaid source of deployed architecture
-src/                   Final deployed Python release and vendored PDF parser
-sql/                   Executed SQL and labelled optional diagnostic queries
-reference/             Pinned ESCO and curated curriculum metadata
-results/               Actual final aggregate exports, dashboard and CSVs
-  historical/          Earlier 29 November reported baseline, separate method
-tests/                 Offline unit and evidence-consistency tests
-.github/workflows/     Optional GitHub CI for repository checks
+docs/                  Project documentation
+architecture/          Architecture diagrams
+src/                   Final Python pipeline and PDF parser
+sql/                   Athena queries
+reference/             ESCO and course evidence metadata
+results/               Final results, dashboard and run history
+  historical/          Earlier November analysis
+tests/                 Software and data consistency checks
+.github/workflows/     Automated GitHub repository checks
 ```
 
-## Quick start (review without AWS)
+Some earlier project files are retained in the repository to show its development. The documentation linked above and the final report describe the December version. The original implementation is also preserved in the [backup-v1 branch](https://github.com/dianaaaaasdfdf/SkillGraph/tree/backup-v1).
+
+## Running the offline checks
+
+The following commands can be run from the repository root without AWS credentials:
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 python tests/validate_evidence.py
 ```
 
-The two commands passed locally while preparing this repository (15 unit tests and aggregate checks). They require Python 3.12-compatible code; no AWS credentials or internet calls. Tests use fictional small fixtures only; actual source data and recorded results are real. For AWS installation and reruns, read [the deployment guide](docs/04_implementation.md) first.
+All 15 unit tests and the result consistency checks passed when the final version was prepared. The unit tests use small fictional examples to test the software, while the actual business results come from live data.
 
-## Status
+The AWS setup and execution instructions are explained in the [implementation section](docs/04_implementation.md).
 
-- **Verified:** live ingestion, bounded source-specific cleaning, curriculum material parsing, Athena/Python reconciliation, business analytics, workshop optimization, dashboard generation, three successful one-time scheduler triggers, controlled failure logging, daily schedule configured and enabled.
-- **Not claimed:** uninterrupted multi-day lab operation, fully automatic access to Moodle/private syllabuses, complete coverage of all degrees or the European labour market, validated extraction accuracy, production-grade permissions or notification delivery.
+## Conclusion
 
-The AWS account is an educational lab. Raw ads, private course documents and any credentials remain outside this GitHub-ready package. Before publication, confirm institutional/provider rules for use of the reference metadata and aggregate outputs. 
+The main achievement of SkillGraph is that it connects data collection with the business decision itself. Rather than only listing popular tools, it also compares them with available curriculum evidence and evaluates how different workshop options may address the identified review areas.
+
+The main limitation is access to complete university syllabuses. The pipeline automatically checks public pages and processes eight available authorised course documents, but some university files are unpublished or require authentication. A full Moodle integration would require permission from the university. The job-market analysis also uses limited samples and does not establish actual student competency or employment outcomes.
+
+The next step would be to collect evidence over a longer period, work with course coordinators to verify more skill mappings and extend the same approach to other programmes.

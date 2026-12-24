@@ -1,6 +1,6 @@
 # 2. Data sources and ingestion
 
-## Source inventory
+## Why I selected these data sources
 
 | Source | Location / format | Daily acquisition | Role |
 |---|---|---|---|
@@ -10,40 +10,40 @@
 | Authorised course materials and curated evidence | Private S3 prefix: PDF/DOCX/Markdown, plus 71 JSONL reference entries | Read the registered material when public discovery has not succeeded; reference snapshot every run | Evidence for course skills, subject to approval |
 | European Commission ESCO | Official English skills classification, 13,939 unique concept URIs, version previously recorded as 1.2.1; CSV manifest cannot independently establish release | Pinned JSONL read and snapshotted from S3 on every run; dataset not refreshed automatically | Canonical concepts for mapped rules |
 
-Arbeitnow provides a broad, public board sample; EuroJobs adds role-targeted postings and explicit seniority/country metadata. Two acquisition methods make it possible to triangulate rather than assume that a single board represents the market. EuroJobs source adds meaningful sample and segmentation rather than synthetic rows. Provider docs/links and methodological references are [here](11_references.md).
+I started with Arbeitnow because its public API provides job descriptions that can be used for skill extraction. However, the relevant job sample was small, especially for students looking for entry-level positions. I added EuroJobs.ai because it provides more targeted data vacancies as well as skill tags, country and seniority information. This allows me to compare the findings across sources and examine student-oriented job groups without generating artificial advertisements. The source links and references are listed [here](11_references.md).
 
 ### Final retrieved records (24 December 2026)
 
-Arbeitnow: 5 pages; 1,500 rows; 1,500 unique slugs; 0 duplicate/rejected; 54 title-filtered candidates. Earlier runs had 37 and 74 duplicates; deduplication is necessary even when the last input has no repeats.
+From Arbeitnow, I retrieved five pages containing 1,500 records. All records had unique slugs (posting identifiers), and none were rejected. After filtering the job titles, 54 advertisements remained. In earlier runs, the same collection process produced 37 and 74 duplicates, which shows why duplicate removal is an important part of the pipeline.
 
-EuroJobs.ai: separate searches returned 100, 100, 100 records; provider-reported search pools 852, 7,663 and 602 respectively. These reported pools are not additive because the searches may overlap. The downloaded sample had 300 unique provider IDs, no rejected rows, 300 relevant title-filtered candidates, 274 with non-empty tag arrays, 263 with mapped tags. 26 explicit early-career ads (14 junior + 12 intern), 212 with EU country codes. There are also 83 GB, 2 CH, 2 NO and 1 unknown; the feed is not solely EU.
+For EuroJobs.ai, I searched for data analyst, data engineer and data scientist roles. Each search returned 100 records. The API reported 852, 7,663 and 602 available results respectively, but these totals may overlap and should not be added together. The downloaded sample contained 300 unique relevant advertisements and no rejected records. Of these, 274 had skill tags and 263 had at least one tag that could be mapped to the project's skill dictionary. There were 26 explicit early-career advertisements (14 junior and 12 internship positions) and 212 advertisements with EU country codes. The remaining records were from GB (83), CH (2), NO (2) or an unknown country (1).
 
-Arbeitnow and EuroJobs do not share stable IDs. Exact normalized employer/title/location overlap count was 0; this is only a conservative fingerprint, not proof that no vacancy is listed on both boards. Do not combine source denominators or treat 1,800 raw responses as 1,800 relevant jobs. Search queries, page limits, language, posting freshness and provider methods create selection bias.
+The two job boards use different identifiers, so I also checked whether their normalised employer, title and location fields matched. The comparison returned zero exact overlaps, but the same vacancy could still appear under different wording. I therefore keep the two analyses separate. The 1,800 retrieved records should not be confused with the 354 relevant advertisements, and neither sample represents the entire labour market.
 
-## Curriculum acquisition and honest automation boundary
+## How the curriculum data is collected
 
-The original version relied on manually collected syllabus metadata. The enhanced version attempts automatic discovery on official Corvinus subject pages. Only a link labelled "Detailed Course Syllabus Sheet ENG" on the allowed institutional domains, or an explicitly configured verified URL, is considered. It validates PDF signatures, checks the course code and readable course context, limits size/pages, records SHA-256 and does not automate authentication. The public URL pins file is currently empty.
+One of my goals when improving the original project was to reduce manual syllabus collection. I implemented a function that checks the official Corvinus subject pages for the link labelled "Detailed Course Syllabus Sheet ENG". It accepts links on the allowed institutional domains or an explicitly registered URL. It then checks whether the downloaded file is a PDF, contains readable text and matches the course code. It limits the file size and number of pages, records a SHA-256 hash and does not try to bypass a login. The file for manually registered public URLs is currently empty.
 
-An exploratory CloudShell test retrieved two programme curriculum PDFs:
+I also tested whether this approach could be extended beyond my own programme. In CloudShell, I retrieved two public programme curriculum PDFs:
 - Data Science in Business: 8 PDF pages, 46 candidate course-code strings.
 - International Business Economics: 7 PDF pages, 62 candidate strings, including a programme identifier that requires exclusion; rotated-text warnings indicate parsing is not guaranteed complete.
 
-This demonstrated that programme-level course discovery is possible using public documents, but the deployed pilot uses nine fixed Data Science course IDs. Fully automatic multi-programme registry generation is future work. The International Business curriculum has not been used for any skill-coverage KPI.
+This test showed that candidate course codes can be identified from programme-level documents. However, automated processing of additional programmes would still require validating the extracted codes and registering their courses. The deployed version uses nine fixed Data Science in Business course IDs. International Business Economics is not included in the reported coverage KPIs.
 
-Public subject checks exposed real source barriers: pages returned HTTP 404, some displayed an unavailable syllabus notice, and others routed the download through university sign-in. A published unrelated university policy PDF was rejected because it was not a course syllabus. These are observed institutional access/publication constraints, not evidence that the underlying courses lack syllabuses. When valid detailed PDFs are made publicly available, the existing connector can check and extract them on subsequent runs; that successful public-document branch has not been observed on these nine courses.
+During testing, several course pages returned HTTP 404, displayed a message that the syllabus was unavailable or redirected to university sign-in. One page also contained a general university policy PDF, which the course-document check correctly rejected. These results explain why the pipeline could not retrieve a valid detailed public syllabus for any of the nine courses. The connector checks the pages automatically and can process valid public files when they become available. I have not yet observed a successful public syllabus download for these nine courses.
 
-### Authorised fallback
+### Processing available course documents from S3
 
-Eight course files, previously available to the project author, were uploaded once to the private S3 prefix `skillgraph_pilot_v4/syllabus-documents/`. The source registry records filename, course ID, document type, and SHA-256. Documents comprise formal syllabuses, course introductions, requirements slides and seminar material. The ninth course (ADIN011NABB, Software Engineering) has no original registered document here.
+I uploaded eight course files that were already available to me once to the private S3 prefix `skillgraph_pilot_v4/syllabus-documents/`. The source registry records filename, course ID, document type, and SHA-256. Documents comprise formal syllabuses, course introductions, requirements slides and seminar material. The ninth course (ADIN011NABB, Software Engineering) has no original registered document here.
 
-The scheduler then retrieves and parses available S3 documents automatically, validates identity, records document versions by hash, and finds skill mentions with page/paragraph/line references. Final results: nine sources checked, zero confirmed public PDFs, eight private documents processed, partial status, zero new approved evidence entries. Private text is not committed to GitHub. See `src/source_registry.json`.
+After this initial upload, the scheduled pipeline reads and parses the available S3 documents automatically. It checks the course identity, stores the document version using its hash and records where a skill is mentioned (page, paragraph or line). In the final run, nine sources were checked, eight private documents were processed, zero valid public PDFs were found and zero new evidence entries were approved. This is why the syllabus source status is partial. The original course documents are kept outside the public repository. See `src/source_registry.json`.
 
-A separate existing 71-row curated evidence file is used for the main KPI. The official-public/private extraction is a pipeline contribution but does not silently change the approved evidence. Reviewers can submit a JSON approval tied to current document hash and skill names; only matching current documents are accepted. A changed document must be reviewed again.
+For the main curriculum coverage KPI, I used the existing reference file with 71 selected course evidence records. Automatic keyword matching adds information for review, rather than automatically changing the reference. A reviewer can approve a skill using a JSON file that contains the course code, document hash and skill names. If a document changes, the old approval no longer applies to the new version.
 
 ### Why use another job source, rather than a larger sample from one board?
 
-A preliminary Jobicy remote-feed trial returned just 18 data-related listings and only one explicit junior search result, which was a linguistic tester, not a target data role. EuroJobs produced much richer targeted data and seniority signals. Coverage is still limited, especially for 26 early-career observations. Any expansion should prioritize legitimate source terms of use, regional coverage, entry-level counts and matching accuracy, rather than sheer volume.
+Before choosing the second source, I tested Jobicy as well. The remote-job query returned 18 data-related listings, and the junior search returned only one result, a linguistic tester, which was outside my target roles. EuroJobs was more suitable because it returned more relevant advertisements and useful seniority information. Even so, 26 early-career observations are still a small sample. I would prioritise relevant junior roles, geographical coverage and reliable skill information when adding more sources.
 
-## Source refresh policies
+## Update frequency and current limitations
 
-Job API and course availability checks are scheduled daily; the ESCO and curated reference are reused each day. There is no Moodle authentication, scraping or bypass. Production integration would require a university-authorised Moodle API/service account or course owners depositing approved documents through an institutional workflow. The university controls publication and access; no service can guarantee automatic retrieval of files not made available to it.
+The job APIs and public course-page checks are scheduled daily. The ESCO reference and the selected course evidence are reused each day, unless their input files are updated. The pipeline does not log in to Moodle. To automate the retrieval of private course materials in the future, the university would need to provide an authorised API or another way for course owners to supply updated documents.
