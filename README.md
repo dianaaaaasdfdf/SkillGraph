@@ -88,6 +88,10 @@ I tested three successful automatic scheduler triggers and one intentional failu
 11. [References and AI assistance](docs/11_references.md)
 12. [Athena SQL analysis and screenshots](docs/12_athena_validation.md)
 
+## Power BI report
+
+I also built an interactive Power BI report from the saved AWS and Athena data. It includes four pages: labour-market overview, curriculum alignment, skill relationships and workshop optimization. [Download the PBIX report and see the model and refresh notes](powerbi/README.md). Power BI uses the recorded CSV snapshot; its refresh is not scheduled in Power BI Service.
+
 ## Results and evidence
 
 After the final scheduled run, I also ran six SQL queries in Athena to check the counts, compare job demand, identify curriculum review priorities, find skill combinations and reproduce the workshop rankings. The SQL, actual console screenshots and downloadable result tables are included in [my Athena analysis](docs/12_athena_validation.md). These are separate checks of the same saved batch, not extra scheduled workflow stages.
@@ -108,6 +112,7 @@ After the final scheduled run, I also ran six SQL queries in Athena to check the
 | [reference/](reference/README.md) | ESCO and course evidence used by the pipeline |
 | [sql/](sql/README.md) | Deployed SQL and six manual Athena validation queries |
 | [results/](results/README.md) | Report, dashboard, CSVs and execution history |
+| [powerbi/](powerbi/README.md) | Interactive Power BI report and data model notes |
 | [evidence/](evidence/README.md) | Athena console screenshots |
 | [tests/](tests/README.md) | Software tests and result checks |
 | [.github/workflows/](.github/workflows/) | Automated repository checks |

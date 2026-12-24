@@ -18,3 +18,5 @@ This is the documentation index for the final December 2026 version.
 | [12 Athena validation](12_athena_validation.md) | Six executed queries, screenshots, result tables and interpretation |
 
 The full project overview is in the [main README](../README.md).
+
+[Power BI report](../powerbi/README.md) — interactive visual analysis of the December snapshot and instructions for manual refresh.

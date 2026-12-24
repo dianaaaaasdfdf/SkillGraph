@@ -88,3 +88,7 @@ The raw job descriptions, course files and text excerpts remain in private S3 st
 ## How the architecture could be extended
 
 The current Lambda processes all stages in sequence, which is sufficient for the tested sample. At a larger scale I would separate the API ingestion, syllabus extraction and analytical processing into individual tasks, configure retries and error handling per source, and add a dead-letter queue. I would also use date and batch partitions with Parquet, avoid duplicate deliveries through an idempotency key, store a pointer to the latest successful report and configure separate IAM roles, encryption and alert notifications. An institutional course catalogue would support future programmes. These are proposed improvements; they were not deployed in the final pilot. See [costs](09_costs.md) and [limitations](10_limitations_rubric.md).
+
+## Power BI reporting layer
+
+The Power BI Desktop report imports aggregate CSV results exported from the recorded AWS run, including the manual Athena validation exports. A shared scope dimension connects cohort-level tables, while full-sample comparisons remain independent. This reporting layer sits downstream of AWS and does not change the scheduled workflow. See [the report and model notes](../powerbi/README.md). Power BI has no configured automatic refresh or direct Athena connection.
