@@ -18,7 +18,7 @@ The files in this folder document the final scheduled AWS run on 24 December 202
 | [unmapped_provider_tags.csv](unmapped_provider_tags.csv) | EuroJobs tags that were not matched to the skill dictionary |
 | [source_exports_provenance.json](source_exports_provenance.json) | Original file hashes and information about removed private identifying fields |
 
-The CSV files are derived from the exported JSON report. Reproducing the original Athena query requires the authorised S3 batch identifier and inputs, which are kept privately.
+The CSV files in this folder are derived from the exported JSON report. I also ran [six separate Athena checks](../docs/12_athena_validation.md) on the same saved batch. Their results are in [athena_validation/](athena_validation/): four original Athena CSVs and two tables transcribed from screenshots. They are not additional automated report files. Access to the underlying fact data requires authorisation in AWS; the first screenshot shows the batch identifier, not credentials.
 
 The [historical](historical/) folder contains the reported 115-advertisement analysis from 29 November. Its optimization results were transcribed from Athena output. It used a different method and is included to show the earlier stage of the project, rather than as the final result.
 

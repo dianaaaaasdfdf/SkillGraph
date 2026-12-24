@@ -43,6 +43,10 @@ Since there are only 21 combinations, testing every possibility is practical and
 
 The results depend on the objective. For example, in the EuroJobs sample, Lakehouse Engineering plus Analytics Engineering reaches 147 ads, while Lakehouse Engineering plus Cloud Data Warehouses addresses 316 different review links. The 12-hour limit does not require the university to use all 12 hours. The last two columns compare distinct advertisements reached with the best feasible single workshop, even when the main optimization objective is links.
 
+## Checking the workshop ranking in SQL
+
+I also reproduced the jobs-objective ranking in Athena using the same workshop options and hours. The [SQL result](12_athena_validation.md#6-check-the-workshop-recommendations) gave the same best options as Python: 29 of 54 Arbeitnow ads and 147 of 300 EuroJobs ads. I ran this as a manual check against the saved data. It verifies the ranking for the two full source cohorts, not the early-career or EU-specific scenarios.
+
 ## How the teaching-hour limit affects the results
 
 | Hour cap | Arbeitnow reach | EuroJobs all reach | EuroJobs early career reach | EuroJobs EU reach |

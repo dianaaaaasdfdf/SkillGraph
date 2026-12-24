@@ -6,9 +6,9 @@ December 2026
 
 ## About the project
 
-As a Data Science in Business student, I wanted to understand how the skills covered in university courses compare with the skills employers currently mention in job advertisements. Job boards and course syllabuses contain a lot of useful information, but they are difficult to compare manually and the job market keeps changing.
+As a Data Science in Business student, I wanted to see how closely the skills we study match what employers are looking for. After reading job advertisements and course materials, I realised that comparing them manually would take a lot of time, especially as job requirements change.
 
-I developed SkillGraph as an AWS-based data pipeline that collects live job advertisements, extracts skills, compares them with available course evidence and suggests short workshops that could address the skills selected for further curriculum review. The main idea is to help programme directors and career services make more informed decisions about practical training.
+I developed SkillGraph to make this comparison easier. It collects live job advertisements, identifies the skills mentioned, compares them with available course evidence and evaluates possible short workshops. The intended users are programme directors, course coordinators, students and career services.
 
 The project started with one job board and manually collected syllabus information. In the enhanced version, I added a second job source, automatic checks of the university's public syllabus pages, automated processing of available course documents, daily scheduling and more detailed analysis.
 
@@ -48,7 +48,7 @@ The final results use real source data collected on 24 December 2026. The job sa
 
 Python and SQL were among the most frequently mentioned skills in both samples. Several technologies, including dbt, Databricks and Apache Spark, also appeared regularly but did not have a documented match in the selected course evidence. I would therefore recommend reviewing whether these tools are already covered in more detail and considering them for supplementary workshops.
 
-The results do not mean that roughly half of the programme is missing, or that attending a workshop guarantees a job. They show how many technology mentions in the selected job samples matched the course evidence available to the project.
+These percentages refer to documented technology matches, not the percentage of the programme covered. They do not measure employability. My additional Athena query covering all recognized skills found 172/323 (53.25%) for Arbeitnow and 510/1,084 (47.05%) for EuroJobs; it uses a different scope from the technology-only KPI.
 
 ## Pipeline architecture
 
@@ -85,9 +85,12 @@ I tested three successful automatic scheduler triggers and one intentional failu
 8. [Scheduler, monitoring and execution evidence](docs/08_operations.md)
 9. [AWS costs and scalability](docs/09_costs.md)
 10. [Limitations, future work and assessment requirements](docs/10_limitations_rubric.md)
-11. [References and use of GenAI](docs/11_references.md)
+11. [References and AI assistance](docs/11_references.md)
+12. [Athena SQL analysis and screenshots](docs/12_athena_validation.md)
 
 ## Results and evidence
+
+After the final scheduled run, I also ran six SQL queries in Athena to check the counts, compare job demand, identify curriculum review priorities, find skill combinations and reproduce the workshop rankings. The SQL, actual console screenshots and downloadable result tables are included in [my Athena analysis](docs/12_athena_validation.md). These are separate checks of the same saved batch, not extra scheduled workflow stages.
 
 - [HTML dashboard](results/dashboard.html) - download the file and open it in a browser to view the dashboard.
 - [Final report](results/final_report.json) and [execution history](results/execution_history.csv).
@@ -103,8 +106,12 @@ docs/                  Project documentation
 architecture/          Architecture diagrams
 src/                   Final Python pipeline and PDF parser
 sql/                   Athena queries
+  validation_20261224/ Executed SQL checks
 reference/             ESCO and course evidence metadata
+evidence/              AWS console screenshots
+  athena/              Six December SQL result screenshots
 results/               Final results, dashboard and run history
+  athena_validation/   SQL validation result tables
   historical/          Earlier November analysis
 tests/                 Software and data consistency checks
 .github/workflows/     Automated GitHub repository checks

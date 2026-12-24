@@ -1,6 +1,6 @@
 # Athena SQL queries
 
-I used Athena to compare the skills found in job advertisements with the skills matched to the selected course evidence. The first two files below reproduce the table definition and join from the deployed pipeline. The additional diagnostic queries are included for inspecting the results and were not separately executed as part of the final live run.
+I used Athena to compare the skills found in job advertisements with the skills matched to the selected course evidence. The first two files below reproduce the table definition and join from the deployed pipeline. The older optional inspection queries were not separate stages of the final live run. After that run, I executed six additional queries manually using the saved batch. They are in [validation_20261224/](validation_20261224/) with [the actual results and interpretation](../docs/12_athena_validation.md).
 
 | Query | Purpose |
 |---|---|
@@ -8,6 +8,8 @@ I used Athena to compare the skills found in job advertisements with the skills 
 | [02_unmatched_pairs_deployed.sql](02_unmatched_pairs_deployed.sql) | Find the job-skill pairs without a documented course match |
 | [03_source_skill_demand_optional.sql](03_source_skill_demand_optional.sql) | Inspect source-specific skill counts |
 | [04_coverage_optional.sql](04_coverage_optional.sql) | Inspect documented and unmatched links across all canonical skills (not only technologies) |
+
+For the six additional queries, I used the 54 and 300 candidate counts from the final report where a denominator was needed. For a different batch, use that batch's counts.
 
 To run the queries, select database `skillgraph_db` in Athena and replace `<BATCH>` with the actual batch identifier found in your authorised S3 run folder. The table stores one record per job-skill or course-skill association, rather than one row per advertisement. Batch filtering is required because the table uses injected partition projection.
 

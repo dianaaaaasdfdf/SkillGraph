@@ -14,7 +14,8 @@ This is the documentation index for the final December 2026 version.
 | [08 Operations](08_operations.md) | Scheduler, repeated executions, failure test and monitoring |
 | [09 Costs](09_costs.md) | Measured performance, estimated operating costs and scalability |
 | [10 Limitations](10_limitations_rubric.md) | Future development and project requirements |
-| [11 References](11_references.md) | Sources, pricing documentation and GenAI disclosure |
+| [11 References](11_references.md) | Sources, pricing documentation and AI assistance |
+| [12 Athena validation](12_athena_validation.md) | Six executed queries, screenshots, result tables and interpretation |
 
 The original November documentation and [technical appendix](appendix/README.md) remain available for historical context. The earlier analysis was based on a different 115-advertisement cohort and should not be confused with the final scheduled two-source results.
 

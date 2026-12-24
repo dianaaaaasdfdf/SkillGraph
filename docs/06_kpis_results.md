@@ -20,6 +20,10 @@ In the formulas, N is the number of unique relevant advertisements in the select
 
 I developed the coverage and workshop KPIs for this project. They are calculated from collected data, rather than taken from an established education standard. The [ESCO skills framework](https://esco.ec.europa.eu/en/about-esco/what-esco) provides the consistent skill vocabulary, and the two job-board APIs provide the underlying demand information. The course evidence supplies the other side of the comparison. More details are included in [the references](11_references.md).
 
+## Checking the results in Athena
+
+After the automatic run, I ran SQL queries to verify the fact table, skill demand, curriculum alignment and combinations. The [six queries and actual console results](12_athena_validation.md) provide a second way to inspect the saved snapshot. The additional all-skill coverage check gave 172/323 (53.25%) for Arbeitnow and 510/1,084 (47.05%) for EuroJobs. This should not be confused with the technology-specific KPI in the table above, which uses 109/229 for Arbeitnow.
+
 ## 1. Which skills are employers mentioning?
 
 | Canonical skill | Arbeitnow (N=54) | EuroJobs (N=300) | Documented in curated evidence? |

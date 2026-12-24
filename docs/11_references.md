@@ -35,6 +35,6 @@ AI helped me with:
 - Analysing the KPI results and comparing different workshop combinations.
 - Preparing software tests, structuring the GitHub documentation and explaining the results.
 
-I tested the updated pipeline in my AWS learner lab, checked the scheduled executions and exported the actual results used in this project. The final job-market analysis uses real job advertisements, course evidence and the ESCO reference. I did not use AI to generate a synthetic analytical dataset.
+I tested the updated pipeline in my AWS learner lab, checked the scheduled executions and exported the actual results used in this project. After the final execution, I used AI to help draft six validation queries, ran them myself in Athena and used the returned results to check the analysis. I saved the actual screenshots and four original CSV exports. Two small result tables were transcribed from their screenshots. The final job-market analysis uses real job advertisements, course evidence and the ESCO reference. I did not use AI to generate a synthetic analytical dataset.
 
 The workshop topics and teaching-hour budgets are hypothetical scenarios defined for the decision model. Small fictional examples were also used in the software unit tests, but these were not included in the live data or KPI calculations.
