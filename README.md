@@ -125,6 +125,10 @@ All 15 unit tests and the result consistency checks passed when the final versio
 
 The AWS setup and execution instructions are explained in the [implementation section](docs/04_implementation.md).
 
+## AI assistance
+
+I used AI to help develop and debug the pipeline, interpret the AWS and SQL outputs, prepare tests and organise the project documentation. I ran the pipeline in my AWS lab and used the actual exported results for the analysis. No synthetic job advertisements or course records were used in the reported KPIs. See [AI assistance and references](docs/11_references.md#ai-assistance) for more details.
+
 ## Conclusion
 
 The main achievement of SkillGraph is that it connects data collection with the business decision itself. Rather than only listing popular tools, it also compares them with available curriculum evidence and evaluates how different workshop options may address the identified review areas.

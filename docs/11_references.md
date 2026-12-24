@@ -22,8 +22,19 @@
 - Official AWS pricing references: [09_costs.md](09_costs.md)
 - pypdf: https://pypdf.readthedocs.io/ . Vendored package with its original license under `src/pypdf/LICENSE`.
 
-## AI-assisted development and synthetic data
+## AI assistance
 
-No generated or synthetic job advertisements, course syllabuses or ESCO records were used to calculate the actual final results. The primary/secondary feeds came from real live APIs; course evidence originated from actual course material and project-curated metadata. The project's 21 workshop portfolios derive from six hypothesized workshop modules and assumed durations, explicitly labelled decision scenarios rather than real education programmes.
+I used AI to help develop the pipeline, understand AWS errors and analyse the results during implementation. I ran the scripts and queries in AWS, shared the console outputs with AI and used its suggestions to update the project.
 
-GenAI assisted implementation, debugging, test fixture examples, documentation and visual presentation development. Synthetic records are restricted to software unit tests (small invented identifiers, titles, tags and approval hashes in `tests/`); they never enter the AWS analytical dataset or the reported KPIs. The exact test inputs are in those Python files. No synthetic analytical dataset generation prompt is applicable.
+AI helped me with:
+
+- Planning the AWS architecture and adding the EventBridge scheduler.
+- Drafting and refining Python and SQL code for job collection, data cleaning, skill matching, syllabus extraction and Athena integration.
+- Troubleshooting deployment, source access and execution errors.
+- Reviewing the skills extracted from job advertisements and identifying tags that still needed to be mapped.
+- Analysing the KPI results and comparing different workshop combinations.
+- Preparing software tests, structuring the GitHub documentation and explaining the results.
+
+I tested the updated pipeline in my AWS learner lab, checked the scheduled executions and exported the actual results used in this project. The final job-market analysis uses real job advertisements, course evidence and the ESCO reference. I did not use AI to generate a synthetic analytical dataset.
+
+The workshop topics and teaching-hour budgets are hypothetical scenarios defined for the decision model. Small fictional examples were also used in the software unit tests, but these were not included in the live data or KPI calculations.
