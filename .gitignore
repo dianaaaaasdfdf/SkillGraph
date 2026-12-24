@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.aws/
+*.pem
+*.ppk
+*.key
+private/
+registered_documents/
+SkillGraph_*Evidence.zip
+SkillGraph_Latest_Report.json
+SkillGraph_Run_Evidence.json

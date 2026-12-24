@@ -1,0 +1,963 @@
+source,cohort,a,b,both,jaccard_pct
+Arbeitnow,All data roles,Python,SQL,30,60.0
+Arbeitnow,All data roles,SQL,dbt,15,40.54
+Arbeitnow,All data roles,Python,dbt,13,28.89
+Arbeitnow,All data roles,Power BI,SQL,11,29.73
+Arbeitnow,All data roles,Databricks,Python,10,22.73
+Arbeitnow,All data roles,Git,Python,10,23.26
+Arbeitnow,All data roles,PyTorch,Python,10,23.26
+Arbeitnow,All data roles,AWS,Python,9,20.45
+Arbeitnow,All data roles,Apache Spark,Python,9,20.93
+Arbeitnow,All data roles,Databricks,SQL,9,23.08
+Arbeitnow,All data roles,Power BI,Python,9,20.0
+Arbeitnow,All data roles,Airflow,Python,8,18.6
+Arbeitnow,All data roles,Git,SQL,8,20.51
+Arbeitnow,All data roles,Google Cloud,Python,8,18.6
+Arbeitnow,All data roles,SQL,Snowflake,8,21.62
+Arbeitnow,All data roles,AWS,SQL,7,17.5
+Arbeitnow,All data roles,Airflow,SQL,7,18.42
+Arbeitnow,All data roles,Airflow,dbt,7,43.75
+Arbeitnow,All data roles,Apache Spark,Databricks,7,53.85
+Arbeitnow,All data roles,Databricks,dbt,7,36.84
+Arbeitnow,All data roles,Python,Snowflake,7,15.91
+Arbeitnow,All data roles,Python,Tableau,7,16.28
+Arbeitnow,All data roles,SQL,Tableau,7,18.92
+Arbeitnow,All data roles,AWS,Google Cloud,6,50.0
+Arbeitnow,All data roles,AWS,dbt,6,31.58
+Arbeitnow,All data roles,Apache Spark,Git,6,46.15
+Arbeitnow,All data roles,Apache Spark,SQL,6,15.0
+Arbeitnow,All data roles,Azure,Python,6,13.95
+Arbeitnow,All data roles,Databricks,Git,6,40.0
+Arbeitnow,All data roles,Git,dbt,6,31.58
+Arbeitnow,All data roles,Google Cloud,SQL,6,15.38
+Arbeitnow,All data roles,Looker,Python,6,13.64
+Arbeitnow,All data roles,Looker,SQL,6,15.79
+Arbeitnow,All data roles,PyTorch,TensorFlow,6,60.0
+Arbeitnow,All data roles,Python,TensorFlow,6,13.95
+Arbeitnow,All data roles,AWS,Airflow,5,38.46
+Arbeitnow,All data roles,AWS,Databricks,5,31.25
+Arbeitnow,All data roles,Airflow,Google Cloud,5,45.45
+Arbeitnow,All data roles,Apache Spark,dbt,5,26.32
+Arbeitnow,All data roles,Azure,Databricks,5,41.67
+Arbeitnow,All data roles,BigQuery,SQL,5,13.51
+Arbeitnow,All data roles,Git,Power BI,5,31.25
+Arbeitnow,All data roles,Google Cloud,dbt,5,27.78
+Arbeitnow,All data roles,Power BI,Snowflake,5,35.71
+Arbeitnow,All data roles,Power BI,dbt,5,23.81
+Arbeitnow,All data roles,Snowflake,dbt,5,27.78
+Arbeitnow,All data roles,Tableau,dbt,5,29.41
+Arbeitnow,All data roles,AWS,Apache Spark,4,26.67
+Arbeitnow,All data roles,AWS,PyTorch,4,25.0
+Arbeitnow,All data roles,Airflow,Apache Spark,4,30.77
+Arbeitnow,All data roles,Airflow,Snowflake,4,33.33
+Arbeitnow,All data roles,Airflow,Tableau,4,36.36
+Arbeitnow,All data roles,Apache Spark,Azure,4,36.36
+Arbeitnow,All data roles,Apache Spark,Power BI,4,25.0
+Arbeitnow,All data roles,Azure,SQL,4,10.26
+Arbeitnow,All data roles,BigQuery,Python,4,9.09
+Arbeitnow,All data roles,Docker,Python,4,9.3
+Arbeitnow,All data roles,Looker,dbt,4,22.22
+Arbeitnow,All data roles,PostgreSQL,Python,4,9.3
+Arbeitnow,All data roles,Power BI,Tableau,4,28.57
+Arbeitnow,All data roles,AWS,Azure,3,23.08
+Arbeitnow,All data roles,AWS,Snowflake,3,20.0
+Arbeitnow,All data roles,AWS,Tableau,3,21.43
+Arbeitnow,All data roles,AWS,TensorFlow,3,23.08
+Arbeitnow,All data roles,Airflow,BigQuery,3,30.0
+Arbeitnow,All data roles,Airflow,Looker,3,25.0
+Arbeitnow,All data roles,Airflow,PostgreSQL,3,33.33
+Arbeitnow,All data roles,Apache Spark,Google Cloud,3,21.43
+Arbeitnow,All data roles,Apache Spark,PyTorch,3,18.75
+Arbeitnow,All data roles,Apache Spark,Tableau,3,23.08
+Arbeitnow,All data roles,Apache Spark,TensorFlow,3,25.0
+Arbeitnow,All data roles,Azure,Git,3,23.08
+Arbeitnow,All data roles,Azure,dbt,3,16.67
+Arbeitnow,All data roles,BigQuery,dbt,3,17.65
+Arbeitnow,All data roles,Databricks,Google Cloud,3,18.75
+Arbeitnow,All data roles,Databricks,Power BI,3,15.79
+Arbeitnow,All data roles,Databricks,PyTorch,3,16.67
+Arbeitnow,All data roles,Databricks,TensorFlow,3,21.43
+Arbeitnow,All data roles,Docker,Git,3,27.27
+Arbeitnow,All data roles,Docker,Google Cloud,3,33.33
+Arbeitnow,All data roles,Git,Tableau,3,21.43
+Arbeitnow,All data roles,Google Cloud,PyTorch,3,20.0
+Arbeitnow,All data roles,Google Cloud,Tableau,3,25.0
+Arbeitnow,All data roles,Kubernetes,Python,3,6.67
+Arbeitnow,All data roles,Looker,Power BI,3,20.0
+Arbeitnow,All data roles,Looker,Snowflake,3,25.0
+Arbeitnow,All data roles,Looker,Tableau,3,27.27
+Arbeitnow,All data roles,PostgreSQL,SQL,3,7.89
+Arbeitnow,All data roles,PostgreSQL,dbt,3,18.75
+Arbeitnow,All data roles,PyTorch,SQL,3,6.82
+Arbeitnow,All data roles,SQL,TensorFlow,3,7.5
+Arbeitnow,All data roles,Snowflake,Tableau,3,25.0
+Arbeitnow,All data roles,AWS,Docker,2,16.67
+Arbeitnow,All data roles,AWS,Git,2,11.11
+Arbeitnow,All data roles,AWS,Kubernetes,2,15.38
+Arbeitnow,All data roles,Airflow,Databricks,2,11.76
+Arbeitnow,All data roles,Airflow,Docker,2,20.0
+Arbeitnow,All data roles,Airflow,Git,2,12.5
+Arbeitnow,All data roles,Airflow,Kubernetes,2,18.18
+Arbeitnow,All data roles,Airflow,Power BI,2,11.76
+Arbeitnow,All data roles,Airflow,PyTorch,2,12.5
+Arbeitnow,All data roles,Airflow,TensorFlow,2,16.67
+Arbeitnow,All data roles,Apache Spark,Docker,2,18.18
+Arbeitnow,All data roles,Apache Spark,Snowflake,2,13.33
+Arbeitnow,All data roles,Azure,Google Cloud,2,16.67
+Arbeitnow,All data roles,Azure,Power BI,2,13.33
+Arbeitnow,All data roles,BigQuery,Google Cloud,2,18.18
+Arbeitnow,All data roles,BigQuery,Looker,2,20.0
+Arbeitnow,All data roles,BigQuery,Snowflake,2,18.18
+Arbeitnow,All data roles,Databricks,Docker,2,15.38
+Arbeitnow,All data roles,Databricks,Tableau,2,12.5
+Arbeitnow,All data roles,Docker,PyTorch,2,16.67
+Arbeitnow,All data roles,Docker,SQL,2,5.13
+Arbeitnow,All data roles,Docker,Tableau,2,22.22
+Arbeitnow,All data roles,Docker,TensorFlow,2,25.0
+Arbeitnow,All data roles,Docker,dbt,2,11.76
+Arbeitnow,All data roles,Git,Google Cloud,2,12.5
+Arbeitnow,All data roles,Git,PyTorch,2,11.11
+Arbeitnow,All data roles,Git,Snowflake,2,12.5
+Arbeitnow,All data roles,Git,TensorFlow,2,14.29
+Arbeitnow,All data roles,Google Cloud,Snowflake,2,14.29
+Arbeitnow,All data roles,Google Cloud,TensorFlow,2,16.67
+Arbeitnow,All data roles,Kafka,Kubernetes,2,33.33
+Arbeitnow,All data roles,Kubernetes,PostgreSQL,2,28.57
+Arbeitnow,All data roles,Looker,PostgreSQL,2,22.22
+Arbeitnow,All data roles,PostgreSQL,Snowflake,2,20.0
+Arbeitnow,All data roles,PyTorch,Tableau,2,13.33
+Arbeitnow,All data roles,PyTorch,dbt,2,8.7
+Arbeitnow,All data roles,Tableau,TensorFlow,2,18.18
+Arbeitnow,All data roles,TensorFlow,dbt,2,10.53
+Arbeitnow,All data roles,AWS,BigQuery,1,7.14
+Arbeitnow,All data roles,AWS,Looker,1,6.25
+Arbeitnow,All data roles,AWS,PostgreSQL,1,7.69
+Arbeitnow,All data roles,AWS,Power BI,1,5.0
+Arbeitnow,All data roles,Airflow,Azure,1,7.69
+Arbeitnow,All data roles,Apache Spark,Kafka,1,9.09
+Arbeitnow,All data roles,Apache Spark,Kubernetes,1,7.69
+Arbeitnow,All data roles,Apache Spark,PostgreSQL,1,8.33
+Arbeitnow,All data roles,Apache Spark,Terraform,1,11.11
+Arbeitnow,All data roles,Azure,BigQuery,1,10.0
+Arbeitnow,All data roles,Azure,Kafka,1,12.5
+Arbeitnow,All data roles,Azure,PyTorch,1,6.67
+Arbeitnow,All data roles,Azure,Snowflake,1,7.69
+Arbeitnow,All data roles,Azure,TensorFlow,1,9.09
+Arbeitnow,All data roles,Azure,Terraform,1,16.67
+Arbeitnow,All data roles,BigQuery,PostgreSQL,1,12.5
+Arbeitnow,All data roles,BigQuery,Power BI,1,6.67
+Arbeitnow,All data roles,BigQuery,Tableau,1,9.09
+Arbeitnow,All data roles,Databricks,Kafka,1,7.69
+Arbeitnow,All data roles,Databricks,Snowflake,1,5.56
+Arbeitnow,All data roles,Databricks,Terraform,1,9.09
+Arbeitnow,All data roles,Git,Kafka,1,8.33
+Arbeitnow,All data roles,Git,Looker,1,6.25
+Arbeitnow,All data roles,Git,PostgreSQL,1,7.69
+Arbeitnow,All data roles,Git,R Programming,1,10.0
+Arbeitnow,All data roles,Git,Terraform,1,10.0
+Arbeitnow,All data roles,Google Cloud,Kubernetes,1,8.33
+Arbeitnow,All data roles,Google Cloud,Looker,1,7.14
+Arbeitnow,All data roles,Google Cloud,Power BI,1,5.56
+Arbeitnow,All data roles,Kafka,Power BI,1,7.69
+Arbeitnow,All data roles,Kafka,Python,1,2.22
+Arbeitnow,All data roles,Kafka,SQL,1,2.56
+Arbeitnow,All data roles,Kafka,Terraform,1,33.33
+Arbeitnow,All data roles,Kafka,dbt,1,5.88
+Arbeitnow,All data roles,Kubernetes,Looker,1,9.09
+Arbeitnow,All data roles,Kubernetes,PyTorch,1,7.14
+Arbeitnow,All data roles,Kubernetes,SQL,1,2.44
+Arbeitnow,All data roles,Kubernetes,Snowflake,1,8.33
+Arbeitnow,All data roles,Kubernetes,dbt,1,5.26
+Arbeitnow,All data roles,PostgreSQL,Power BI,1,7.14
+Arbeitnow,All data roles,PostgreSQL,R Programming,1,25.0
+Arbeitnow,All data roles,PostgreSQL,Tableau,1,10.0
+Arbeitnow,All data roles,Power BI,Terraform,1,9.09
+Arbeitnow,All data roles,Python,R Programming,1,2.33
+Arbeitnow,All data roles,Python,Terraform,1,2.33
+Arbeitnow,All data roles,R Programming,SQL,1,2.7
+Arbeitnow,All data roles,R Programming,dbt,1,6.67
+Arbeitnow,All data roles,SQL,Terraform,1,2.7
+Arbeitnow,All data roles,Terraform,dbt,1,6.67
+Arbeitnow,Excluding senior titles,Python,SQL,16,61.54
+Arbeitnow,Excluding senior titles,Power BI,SQL,10,52.63
+Arbeitnow,Excluding senior titles,Git,Python,9,39.13
+Arbeitnow,Excluding senior titles,SQL,dbt,9,47.37
+Arbeitnow,Excluding senior titles,Power BI,Python,8,32.0
+Arbeitnow,Excluding senior titles,Python,dbt,8,33.33
+Arbeitnow,Excluding senior titles,Apache Spark,Python,7,30.43
+Arbeitnow,Excluding senior titles,Git,SQL,7,33.33
+Arbeitnow,Excluding senior titles,Python,Tableau,7,30.43
+Arbeitnow,Excluding senior titles,SQL,Tableau,7,36.84
+Arbeitnow,Excluding senior titles,Databricks,Python,6,26.09
+Arbeitnow,Excluding senior titles,Git,dbt,6,50.0
+Arbeitnow,Excluding senior titles,PyTorch,Python,6,26.09
+Arbeitnow,Excluding senior titles,Airflow,Python,5,21.74
+Arbeitnow,Excluding senior titles,Apache Spark,Databricks,5,62.5
+Arbeitnow,Excluding senior titles,Apache Spark,Git,5,45.45
+Arbeitnow,Excluding senior titles,Apache Spark,SQL,5,23.81
+Arbeitnow,Excluding senior titles,Apache Spark,dbt,5,45.45
+Arbeitnow,Excluding senior titles,Databricks,Git,5,50.0
+Arbeitnow,Excluding senior titles,Databricks,SQL,5,25.0
+Arbeitnow,Excluding senior titles,Google Cloud,Python,5,21.74
+Arbeitnow,Excluding senior titles,Power BI,dbt,5,35.71
+Arbeitnow,Excluding senior titles,Tableau,dbt,5,45.45
+Arbeitnow,Excluding senior titles,AWS,Google Cloud,4,80.0
+Arbeitnow,Excluding senior titles,AWS,Python,4,17.39
+Arbeitnow,Excluding senior titles,AWS,SQL,4,21.05
+Arbeitnow,Excluding senior titles,Airflow,Apache Spark,4,50.0
+Arbeitnow,Excluding senior titles,Airflow,SQL,4,20.0
+Arbeitnow,Excluding senior titles,Airflow,Tableau,4,50.0
+Arbeitnow,Excluding senior titles,Airflow,dbt,4,40.0
+Arbeitnow,Excluding senior titles,Azure,Databricks,4,66.67
+Arbeitnow,Excluding senior titles,Azure,Python,4,17.39
+Arbeitnow,Excluding senior titles,Databricks,dbt,4,36.36
+Arbeitnow,Excluding senior titles,Docker,Python,4,17.39
+Arbeitnow,Excluding senior titles,Git,Power BI,4,26.67
+Arbeitnow,Excluding senior titles,Google Cloud,SQL,4,20.0
+Arbeitnow,Excluding senior titles,Power BI,Snowflake,4,40.0
+Arbeitnow,Excluding senior titles,Power BI,Tableau,4,30.77
+Arbeitnow,Excluding senior titles,PyTorch,TensorFlow,4,66.67
+Arbeitnow,Excluding senior titles,Python,TensorFlow,4,17.39
+Arbeitnow,Excluding senior titles,SQL,Snowflake,4,21.05
+Arbeitnow,Excluding senior titles,AWS,Airflow,3,50.0
+Arbeitnow,Excluding senior titles,AWS,Apache Spark,3,37.5
+Arbeitnow,Excluding senior titles,AWS,Databricks,3,42.86
+Arbeitnow,Excluding senior titles,AWS,Tableau,3,37.5
+Arbeitnow,Excluding senior titles,AWS,dbt,3,30.0
+Arbeitnow,Excluding senior titles,Airflow,Google Cloud,3,42.86
+Arbeitnow,Excluding senior titles,Apache Spark,Azure,3,37.5
+Arbeitnow,Excluding senior titles,Apache Spark,Google Cloud,3,33.33
+Arbeitnow,Excluding senior titles,Apache Spark,Power BI,3,21.43
+Arbeitnow,Excluding senior titles,Apache Spark,Tableau,3,27.27
+Arbeitnow,Excluding senior titles,Azure,Git,3,30.0
+Arbeitnow,Excluding senior titles,Azure,SQL,3,15.0
+Arbeitnow,Excluding senior titles,Databricks,Google Cloud,3,37.5
+Arbeitnow,Excluding senior titles,Docker,Git,3,30.0
+Arbeitnow,Excluding senior titles,Docker,Google Cloud,3,50.0
+Arbeitnow,Excluding senior titles,Git,Tableau,3,23.08
+Arbeitnow,Excluding senior titles,Google Cloud,Tableau,3,33.33
+Arbeitnow,Excluding senior titles,Google Cloud,dbt,3,27.27
+Arbeitnow,Excluding senior titles,Looker,Power BI,3,30.0
+Arbeitnow,Excluding senior titles,Looker,Python,3,13.04
+Arbeitnow,Excluding senior titles,Looker,SQL,3,15.79
+Arbeitnow,Excluding senior titles,Looker,Tableau,3,42.86
+Arbeitnow,Excluding senior titles,PostgreSQL,Python,3,13.04
+Arbeitnow,Excluding senior titles,PyTorch,SQL,3,13.64
+Arbeitnow,Excluding senior titles,Python,Snowflake,3,12.5
+Arbeitnow,Excluding senior titles,SQL,TensorFlow,3,15.0
+Arbeitnow,Excluding senior titles,Snowflake,Tableau,3,37.5
+Arbeitnow,Excluding senior titles,Snowflake,dbt,3,30.0
+Arbeitnow,Excluding senior titles,AWS,Docker,2,33.33
+Arbeitnow,Excluding senior titles,AWS,Git,2,18.18
+Arbeitnow,Excluding senior titles,AWS,PyTorch,2,25.0
+Arbeitnow,Excluding senior titles,AWS,TensorFlow,2,33.33
+Arbeitnow,Excluding senior titles,Airflow,Databricks,2,22.22
+Arbeitnow,Excluding senior titles,Airflow,Docker,2,28.57
+Arbeitnow,Excluding senior titles,Airflow,Git,2,16.67
+Arbeitnow,Excluding senior titles,Airflow,PostgreSQL,2,33.33
+Arbeitnow,Excluding senior titles,Airflow,Power BI,2,15.38
+Arbeitnow,Excluding senior titles,Airflow,PyTorch,2,22.22
+Arbeitnow,Excluding senior titles,Airflow,Snowflake,2,28.57
+Arbeitnow,Excluding senior titles,Airflow,TensorFlow,2,28.57
+Arbeitnow,Excluding senior titles,Apache Spark,Docker,2,22.22
+Arbeitnow,Excluding senior titles,Apache Spark,PyTorch,2,18.18
+Arbeitnow,Excluding senior titles,Apache Spark,TensorFlow,2,22.22
+Arbeitnow,Excluding senior titles,Azure,Power BI,2,16.67
+Arbeitnow,Excluding senior titles,Azure,dbt,2,18.18
+Arbeitnow,Excluding senior titles,Databricks,Docker,2,25.0
+Arbeitnow,Excluding senior titles,Databricks,Power BI,2,14.29
+Arbeitnow,Excluding senior titles,Databricks,PyTorch,2,20.0
+Arbeitnow,Excluding senior titles,Databricks,Tableau,2,18.18
+Arbeitnow,Excluding senior titles,Databricks,TensorFlow,2,25.0
+Arbeitnow,Excluding senior titles,Docker,PyTorch,2,25.0
+Arbeitnow,Excluding senior titles,Docker,SQL,2,9.52
+Arbeitnow,Excluding senior titles,Docker,Tableau,2,22.22
+Arbeitnow,Excluding senior titles,Docker,TensorFlow,2,33.33
+Arbeitnow,Excluding senior titles,Docker,dbt,2,18.18
+Arbeitnow,Excluding senior titles,Git,Google Cloud,2,16.67
+Arbeitnow,Excluding senior titles,Git,PyTorch,2,15.38
+Arbeitnow,Excluding senior titles,Git,TensorFlow,2,18.18
+Arbeitnow,Excluding senior titles,Google Cloud,PyTorch,2,22.22
+Arbeitnow,Excluding senior titles,Google Cloud,TensorFlow,2,28.57
+Arbeitnow,Excluding senior titles,Looker,Snowflake,2,40.0
+Arbeitnow,Excluding senior titles,Looker,dbt,2,20.0
+Arbeitnow,Excluding senior titles,PostgreSQL,SQL,2,10.0
+Arbeitnow,Excluding senior titles,PostgreSQL,dbt,2,20.0
+Arbeitnow,Excluding senior titles,PyTorch,Tableau,2,18.18
+Arbeitnow,Excluding senior titles,PyTorch,dbt,2,15.38
+Arbeitnow,Excluding senior titles,Tableau,TensorFlow,2,22.22
+Arbeitnow,Excluding senior titles,TensorFlow,dbt,2,18.18
+Arbeitnow,Excluding senior titles,AWS,Azure,1,14.29
+Arbeitnow,Excluding senior titles,AWS,Power BI,1,7.69
+Arbeitnow,Excluding senior titles,AWS,Snowflake,1,14.29
+Arbeitnow,Excluding senior titles,Airflow,BigQuery,1,20.0
+Arbeitnow,Excluding senior titles,Airflow,Kubernetes,1,20.0
+Arbeitnow,Excluding senior titles,Airflow,Looker,1,14.29
+Arbeitnow,Excluding senior titles,Apache Spark,Kafka,1,14.29
+Arbeitnow,Excluding senior titles,Apache Spark,Kubernetes,1,14.29
+Arbeitnow,Excluding senior titles,Apache Spark,PostgreSQL,1,11.11
+Arbeitnow,Excluding senior titles,Apache Spark,Snowflake,1,10.0
+Arbeitnow,Excluding senior titles,Apache Spark,Terraform,1,14.29
+Arbeitnow,Excluding senior titles,Azure,Google Cloud,1,12.5
+Arbeitnow,Excluding senior titles,Azure,Kafka,1,25.0
+Arbeitnow,Excluding senior titles,Azure,Terraform,1,25.0
+Arbeitnow,Excluding senior titles,BigQuery,Looker,1,33.33
+Arbeitnow,Excluding senior titles,BigQuery,PostgreSQL,1,33.33
+Arbeitnow,Excluding senior titles,BigQuery,Power BI,1,10.0
+Arbeitnow,Excluding senior titles,BigQuery,Python,1,4.35
+Arbeitnow,Excluding senior titles,BigQuery,SQL,1,5.26
+Arbeitnow,Excluding senior titles,BigQuery,Snowflake,1,25.0
+Arbeitnow,Excluding senior titles,BigQuery,Tableau,1,14.29
+Arbeitnow,Excluding senior titles,BigQuery,dbt,1,11.11
+Arbeitnow,Excluding senior titles,Databricks,Kafka,1,16.67
+Arbeitnow,Excluding senior titles,Databricks,Terraform,1,16.67
+Arbeitnow,Excluding senior titles,Git,Kafka,1,11.11
+Arbeitnow,Excluding senior titles,Git,Looker,1,9.09
+Arbeitnow,Excluding senior titles,Git,PostgreSQL,1,9.09
+Arbeitnow,Excluding senior titles,Git,R Programming,1,11.11
+Arbeitnow,Excluding senior titles,Git,Snowflake,1,8.33
+Arbeitnow,Excluding senior titles,Git,Terraform,1,11.11
+Arbeitnow,Excluding senior titles,Google Cloud,Power BI,1,7.14
+Arbeitnow,Excluding senior titles,Google Cloud,Snowflake,1,12.5
+Arbeitnow,Excluding senior titles,Kafka,Power BI,1,10.0
+Arbeitnow,Excluding senior titles,Kafka,Python,1,4.35
+Arbeitnow,Excluding senior titles,Kafka,SQL,1,5.26
+Arbeitnow,Excluding senior titles,Kafka,Terraform,1,100.0
+Arbeitnow,Excluding senior titles,Kafka,dbt,1,11.11
+Arbeitnow,Excluding senior titles,Kubernetes,PostgreSQL,1,33.33
+Arbeitnow,Excluding senior titles,Kubernetes,Python,1,4.35
+Arbeitnow,Excluding senior titles,Looker,PostgreSQL,1,20.0
+Arbeitnow,Excluding senior titles,PostgreSQL,Power BI,1,8.33
+Arbeitnow,Excluding senior titles,PostgreSQL,R Programming,1,33.33
+Arbeitnow,Excluding senior titles,PostgreSQL,Snowflake,1,16.67
+Arbeitnow,Excluding senior titles,PostgreSQL,Tableau,1,11.11
+Arbeitnow,Excluding senior titles,Power BI,Terraform,1,10.0
+Arbeitnow,Excluding senior titles,Python,R Programming,1,4.35
+Arbeitnow,Excluding senior titles,Python,Terraform,1,4.35
+Arbeitnow,Excluding senior titles,R Programming,SQL,1,5.26
+Arbeitnow,Excluding senior titles,R Programming,dbt,1,11.11
+Arbeitnow,Excluding senior titles,SQL,Terraform,1,5.26
+Arbeitnow,Excluding senior titles,Terraform,dbt,1,11.11
+Arbeitnow,Explicit entry-level,Python,SQL,5,83.33
+Arbeitnow,Explicit entry-level,Python,Tableau,4,80.0
+Arbeitnow,Explicit entry-level,SQL,Tableau,4,66.67
+Arbeitnow,Explicit entry-level,Power BI,SQL,3,50.0
+Arbeitnow,Explicit entry-level,AWS,Airflow,2,100.0
+Arbeitnow,Explicit entry-level,AWS,Apache Spark,2,100.0
+Arbeitnow,Explicit entry-level,AWS,Databricks,2,100.0
+Arbeitnow,Explicit entry-level,AWS,Docker,2,100.0
+Arbeitnow,Explicit entry-level,AWS,Git,2,100.0
+Arbeitnow,Explicit entry-level,AWS,Google Cloud,2,100.0
+Arbeitnow,Explicit entry-level,AWS,PyTorch,2,100.0
+Arbeitnow,Explicit entry-level,AWS,Python,2,40.0
+Arbeitnow,Explicit entry-level,AWS,SQL,2,33.33
+Arbeitnow,Explicit entry-level,AWS,Tableau,2,50.0
+Arbeitnow,Explicit entry-level,AWS,TensorFlow,2,100.0
+Arbeitnow,Explicit entry-level,AWS,dbt,2,100.0
+Arbeitnow,Explicit entry-level,Airflow,Apache Spark,2,100.0
+Arbeitnow,Explicit entry-level,Airflow,Databricks,2,100.0
+Arbeitnow,Explicit entry-level,Airflow,Docker,2,100.0
+Arbeitnow,Explicit entry-level,Airflow,Git,2,100.0
+Arbeitnow,Explicit entry-level,Airflow,Google Cloud,2,100.0
+Arbeitnow,Explicit entry-level,Airflow,PyTorch,2,100.0
+Arbeitnow,Explicit entry-level,Airflow,Python,2,40.0
+Arbeitnow,Explicit entry-level,Airflow,SQL,2,33.33
+Arbeitnow,Explicit entry-level,Airflow,Tableau,2,50.0
+Arbeitnow,Explicit entry-level,Airflow,TensorFlow,2,100.0
+Arbeitnow,Explicit entry-level,Airflow,dbt,2,100.0
+Arbeitnow,Explicit entry-level,Apache Spark,Databricks,2,100.0
+Arbeitnow,Explicit entry-level,Apache Spark,Docker,2,100.0
+Arbeitnow,Explicit entry-level,Apache Spark,Git,2,100.0
+Arbeitnow,Explicit entry-level,Apache Spark,Google Cloud,2,100.0
+Arbeitnow,Explicit entry-level,Apache Spark,PyTorch,2,100.0
+Arbeitnow,Explicit entry-level,Apache Spark,Python,2,40.0
+Arbeitnow,Explicit entry-level,Apache Spark,SQL,2,33.33
+Arbeitnow,Explicit entry-level,Apache Spark,Tableau,2,50.0
+Arbeitnow,Explicit entry-level,Apache Spark,TensorFlow,2,100.0
+Arbeitnow,Explicit entry-level,Apache Spark,dbt,2,100.0
+Arbeitnow,Explicit entry-level,Databricks,Docker,2,100.0
+Arbeitnow,Explicit entry-level,Databricks,Git,2,100.0
+Arbeitnow,Explicit entry-level,Databricks,Google Cloud,2,100.0
+Arbeitnow,Explicit entry-level,Databricks,PyTorch,2,100.0
+Arbeitnow,Explicit entry-level,Databricks,Python,2,40.0
+Arbeitnow,Explicit entry-level,Databricks,SQL,2,33.33
+Arbeitnow,Explicit entry-level,Databricks,Tableau,2,50.0
+Arbeitnow,Explicit entry-level,Databricks,TensorFlow,2,100.0
+Arbeitnow,Explicit entry-level,Databricks,dbt,2,100.0
+Arbeitnow,Explicit entry-level,Docker,Git,2,100.0
+Arbeitnow,Explicit entry-level,Docker,Google Cloud,2,100.0
+Arbeitnow,Explicit entry-level,Docker,PyTorch,2,100.0
+Arbeitnow,Explicit entry-level,Docker,Python,2,40.0
+Arbeitnow,Explicit entry-level,Docker,SQL,2,33.33
+Arbeitnow,Explicit entry-level,Docker,Tableau,2,50.0
+Arbeitnow,Explicit entry-level,Docker,TensorFlow,2,100.0
+Arbeitnow,Explicit entry-level,Docker,dbt,2,100.0
+Arbeitnow,Explicit entry-level,Git,Google Cloud,2,100.0
+Arbeitnow,Explicit entry-level,Git,PyTorch,2,100.0
+Arbeitnow,Explicit entry-level,Git,Python,2,40.0
+Arbeitnow,Explicit entry-level,Git,SQL,2,33.33
+Arbeitnow,Explicit entry-level,Git,Tableau,2,50.0
+Arbeitnow,Explicit entry-level,Git,TensorFlow,2,100.0
+Arbeitnow,Explicit entry-level,Git,dbt,2,100.0
+Arbeitnow,Explicit entry-level,Google Cloud,PyTorch,2,100.0
+Arbeitnow,Explicit entry-level,Google Cloud,Python,2,40.0
+Arbeitnow,Explicit entry-level,Google Cloud,SQL,2,33.33
+Arbeitnow,Explicit entry-level,Google Cloud,Tableau,2,50.0
+Arbeitnow,Explicit entry-level,Google Cloud,TensorFlow,2,100.0
+Arbeitnow,Explicit entry-level,Google Cloud,dbt,2,100.0
+Arbeitnow,Explicit entry-level,Power BI,Python,2,33.33
+Arbeitnow,Explicit entry-level,PyTorch,Python,2,40.0
+Arbeitnow,Explicit entry-level,PyTorch,SQL,2,33.33
+Arbeitnow,Explicit entry-level,PyTorch,Tableau,2,50.0
+Arbeitnow,Explicit entry-level,PyTorch,TensorFlow,2,100.0
+Arbeitnow,Explicit entry-level,PyTorch,dbt,2,100.0
+Arbeitnow,Explicit entry-level,Python,TensorFlow,2,40.0
+Arbeitnow,Explicit entry-level,Python,dbt,2,40.0
+Arbeitnow,Explicit entry-level,SQL,TensorFlow,2,33.33
+Arbeitnow,Explicit entry-level,SQL,dbt,2,33.33
+Arbeitnow,Explicit entry-level,Tableau,TensorFlow,2,50.0
+Arbeitnow,Explicit entry-level,Tableau,dbt,2,50.0
+Arbeitnow,Explicit entry-level,TensorFlow,dbt,2,100.0
+Arbeitnow,Explicit entry-level,Looker,Power BI,1,33.33
+Arbeitnow,Explicit entry-level,Looker,Python,1,20.0
+Arbeitnow,Explicit entry-level,Looker,SQL,1,16.67
+Arbeitnow,Explicit entry-level,Looker,Tableau,1,25.0
+Arbeitnow,Explicit entry-level,Power BI,Tableau,1,16.67
+Arbeitnow,EU location cue,Python,SQL,14,58.33
+Arbeitnow,EU location cue,Power BI,SQL,8,44.44
+Arbeitnow,EU location cue,Git,Python,7,35.0
+Arbeitnow,EU location cue,PyTorch,Python,7,35.0
+Arbeitnow,EU location cue,SQL,dbt,7,38.89
+Arbeitnow,EU location cue,Git,SQL,6,31.58
+Arbeitnow,EU location cue,Power BI,Python,6,27.27
+Arbeitnow,EU location cue,PyTorch,TensorFlow,6,85.71
+Arbeitnow,EU location cue,Python,TensorFlow,6,30.0
+Arbeitnow,EU location cue,Apache Spark,Databricks,5,83.33
+Arbeitnow,EU location cue,Apache Spark,Python,5,25.0
+Arbeitnow,EU location cue,Databricks,Python,5,23.81
+Arbeitnow,EU location cue,Databricks,SQL,5,26.32
+Arbeitnow,EU location cue,Python,Tableau,5,25.0
+Arbeitnow,EU location cue,Python,dbt,5,22.73
+Arbeitnow,EU location cue,SQL,Tableau,5,27.78
+Arbeitnow,EU location cue,AWS,Databricks,4,66.67
+Arbeitnow,EU location cue,Apache Spark,Git,4,50.0
+Arbeitnow,EU location cue,Apache Spark,SQL,4,21.05
+Arbeitnow,EU location cue,Databricks,Git,4,44.44
+Arbeitnow,EU location cue,Databricks,dbt,4,44.44
+Arbeitnow,EU location cue,Git,dbt,4,40.0
+Arbeitnow,EU location cue,AWS,Apache Spark,3,50.0
+Arbeitnow,EU location cue,AWS,PyTorch,3,37.5
+Arbeitnow,EU location cue,AWS,Python,3,14.29
+Arbeitnow,EU location cue,AWS,SQL,3,15.79
+Arbeitnow,EU location cue,AWS,TensorFlow,3,42.86
+Arbeitnow,EU location cue,AWS,dbt,3,37.5
+Arbeitnow,EU location cue,Airflow,Python,3,15.0
+Arbeitnow,EU location cue,Airflow,SQL,3,16.67
+Arbeitnow,EU location cue,Airflow,Tableau,3,60.0
+Arbeitnow,EU location cue,Airflow,dbt,3,42.86
+Arbeitnow,EU location cue,Apache Spark,PyTorch,3,33.33
+Arbeitnow,EU location cue,Apache Spark,TensorFlow,3,37.5
+Arbeitnow,EU location cue,Apache Spark,dbt,3,33.33
+Arbeitnow,EU location cue,Databricks,PyTorch,3,30.0
+Arbeitnow,EU location cue,Databricks,TensorFlow,3,33.33
+Arbeitnow,EU location cue,Docker,Git,3,42.86
+Arbeitnow,EU location cue,Docker,Python,3,15.0
+Arbeitnow,EU location cue,Git,Power BI,3,25.0
+Arbeitnow,EU location cue,Power BI,Snowflake,3,37.5
+Arbeitnow,EU location cue,PyTorch,SQL,3,13.64
+Arbeitnow,EU location cue,SQL,Snowflake,3,16.67
+Arbeitnow,EU location cue,SQL,TensorFlow,3,14.29
+Arbeitnow,EU location cue,Tableau,dbt,3,33.33
+Arbeitnow,EU location cue,AWS,Airflow,2,40.0
+Arbeitnow,EU location cue,AWS,Docker,2,40.0
+Arbeitnow,EU location cue,AWS,Git,2,22.22
+Arbeitnow,EU location cue,AWS,Google Cloud,2,50.0
+Arbeitnow,EU location cue,AWS,Tableau,2,28.57
+Arbeitnow,EU location cue,Airflow,Apache Spark,2,33.33
+Arbeitnow,EU location cue,Airflow,Databricks,2,28.57
+Arbeitnow,EU location cue,Airflow,Docker,2,50.0
+Arbeitnow,EU location cue,Airflow,Git,2,25.0
+Arbeitnow,EU location cue,Airflow,Google Cloud,2,66.67
+Arbeitnow,EU location cue,Airflow,PyTorch,2,25.0
+Arbeitnow,EU location cue,Airflow,TensorFlow,2,28.57
+Arbeitnow,EU location cue,Apache Spark,Azure,2,40.0
+Arbeitnow,EU location cue,Apache Spark,Docker,2,33.33
+Arbeitnow,EU location cue,Apache Spark,Google Cloud,2,40.0
+Arbeitnow,EU location cue,Apache Spark,Power BI,2,18.18
+Arbeitnow,EU location cue,Apache Spark,Tableau,2,25.0
+Arbeitnow,EU location cue,Azure,Databricks,2,33.33
+Arbeitnow,EU location cue,Azure,Python,2,10.0
+Arbeitnow,EU location cue,BigQuery,Python,2,10.0
+Arbeitnow,EU location cue,BigQuery,SQL,2,11.11
+Arbeitnow,EU location cue,Databricks,Docker,2,28.57
+Arbeitnow,EU location cue,Databricks,Google Cloud,2,33.33
+Arbeitnow,EU location cue,Databricks,Power BI,2,16.67
+Arbeitnow,EU location cue,Databricks,Tableau,2,22.22
+Arbeitnow,EU location cue,Docker,Google Cloud,2,66.67
+Arbeitnow,EU location cue,Docker,PyTorch,2,25.0
+Arbeitnow,EU location cue,Docker,SQL,2,10.53
+Arbeitnow,EU location cue,Docker,Tableau,2,33.33
+Arbeitnow,EU location cue,Docker,TensorFlow,2,28.57
+Arbeitnow,EU location cue,Docker,dbt,2,25.0
+Arbeitnow,EU location cue,Git,Google Cloud,2,28.57
+Arbeitnow,EU location cue,Git,PyTorch,2,16.67
+Arbeitnow,EU location cue,Git,Tableau,2,20.0
+Arbeitnow,EU location cue,Git,TensorFlow,2,18.18
+Arbeitnow,EU location cue,Google Cloud,PyTorch,2,28.57
+Arbeitnow,EU location cue,Google Cloud,Python,2,10.0
+Arbeitnow,EU location cue,Google Cloud,SQL,2,11.11
+Arbeitnow,EU location cue,Google Cloud,Tableau,2,40.0
+Arbeitnow,EU location cue,Google Cloud,TensorFlow,2,33.33
+Arbeitnow,EU location cue,Google Cloud,dbt,2,28.57
+Arbeitnow,EU location cue,Looker,Power BI,2,25.0
+Arbeitnow,EU location cue,Looker,Python,2,10.0
+Arbeitnow,EU location cue,Looker,SQL,2,11.11
+Arbeitnow,EU location cue,Looker,Tableau,2,40.0
+Arbeitnow,EU location cue,PostgreSQL,Python,2,10.0
+Arbeitnow,EU location cue,PostgreSQL,SQL,2,11.11
+Arbeitnow,EU location cue,PostgreSQL,dbt,2,28.57
+Arbeitnow,EU location cue,Power BI,Tableau,2,18.18
+Arbeitnow,EU location cue,Power BI,dbt,2,15.38
+Arbeitnow,EU location cue,PyTorch,Tableau,2,20.0
+Arbeitnow,EU location cue,PyTorch,dbt,2,16.67
+Arbeitnow,EU location cue,Python,Snowflake,2,9.52
+Arbeitnow,EU location cue,Tableau,TensorFlow,2,22.22
+Arbeitnow,EU location cue,TensorFlow,dbt,2,18.18
+Arbeitnow,EU location cue,AWS,Azure,1,20.0
+Arbeitnow,EU location cue,Airflow,BigQuery,1,25.0
+Arbeitnow,EU location cue,Airflow,Looker,1,25.0
+Arbeitnow,EU location cue,Airflow,PostgreSQL,1,25.0
+Arbeitnow,EU location cue,Airflow,Power BI,1,10.0
+Arbeitnow,EU location cue,Airflow,Snowflake,1,20.0
+Arbeitnow,EU location cue,Apache Spark,Snowflake,1,14.29
+Arbeitnow,EU location cue,Azure,Git,1,12.5
+Arbeitnow,EU location cue,Azure,Power BI,1,11.11
+Arbeitnow,EU location cue,Azure,PyTorch,1,12.5
+Arbeitnow,EU location cue,Azure,SQL,1,5.26
+Arbeitnow,EU location cue,Azure,TensorFlow,1,14.29
+Arbeitnow,EU location cue,Azure,dbt,1,12.5
+Arbeitnow,EU location cue,BigQuery,Looker,1,33.33
+Arbeitnow,EU location cue,BigQuery,PostgreSQL,1,33.33
+Arbeitnow,EU location cue,BigQuery,Power BI,1,11.11
+Arbeitnow,EU location cue,BigQuery,Snowflake,1,25.0
+Arbeitnow,EU location cue,BigQuery,Tableau,1,16.67
+Arbeitnow,EU location cue,BigQuery,dbt,1,12.5
+Arbeitnow,EU location cue,Databricks,Snowflake,1,12.5
+Arbeitnow,EU location cue,Git,PostgreSQL,1,12.5
+Arbeitnow,EU location cue,Git,R Programming,1,14.29
+Arbeitnow,EU location cue,Git,Snowflake,1,11.11
+Arbeitnow,EU location cue,Looker,PostgreSQL,1,33.33
+Arbeitnow,EU location cue,Looker,Snowflake,1,25.0
+Arbeitnow,EU location cue,Looker,dbt,1,12.5
+Arbeitnow,EU location cue,PostgreSQL,Power BI,1,11.11
+Arbeitnow,EU location cue,PostgreSQL,R Programming,1,50.0
+Arbeitnow,EU location cue,PostgreSQL,Snowflake,1,25.0
+Arbeitnow,EU location cue,PostgreSQL,Tableau,1,16.67
+Arbeitnow,EU location cue,Python,R Programming,1,5.0
+Arbeitnow,EU location cue,R Programming,SQL,1,5.56
+Arbeitnow,EU location cue,R Programming,dbt,1,14.29
+Arbeitnow,EU location cue,Snowflake,Tableau,1,14.29
+Arbeitnow,EU location cue,Snowflake,dbt,1,11.11
+EuroJobs.ai,All data roles,Python,SQL,182,70.82
+EuroJobs.ai,All data roles,AWS,Python,69,30.26
+EuroJobs.ai,All data roles,AWS,SQL,68,31.48
+EuroJobs.ai,All data roles,Azure,Python,63,27.16
+EuroJobs.ai,All data roles,Azure,SQL,62,28.18
+EuroJobs.ai,All data roles,Databricks,SQL,61,27.85
+EuroJobs.ai,All data roles,Apache Spark,Python,60,26.09
+EuroJobs.ai,All data roles,SQL,dbt,60,27.78
+EuroJobs.ai,All data roles,Apache Spark,SQL,58,26.48
+EuroJobs.ai,All data roles,Databricks,Python,57,24.15
+EuroJobs.ai,All data roles,Python,dbt,55,23.5
+EuroJobs.ai,All data roles,Google Cloud,Python,49,21.4
+EuroJobs.ai,All data roles,Google Cloud,SQL,45,20.45
+EuroJobs.ai,All data roles,Apache Spark,Databricks,42,47.19
+EuroJobs.ai,All data roles,AWS,Azure,38,37.25
+EuroJobs.ai,All data roles,Azure,Databricks,38,38.78
+EuroJobs.ai,All data roles,Airflow,Python,34,14.78
+EuroJobs.ai,All data roles,Apache Spark,Azure,34,34.34
+EuroJobs.ai,All data roles,AWS,Databricks,33,31.43
+EuroJobs.ai,All data roles,Airflow,SQL,33,15.14
+EuroJobs.ai,All data roles,Python,Snowflake,33,14.41
+EuroJobs.ai,All data roles,Python,Terraform,33,14.47
+EuroJobs.ai,All data roles,SQL,Snowflake,33,15.28
+EuroJobs.ai,All data roles,Azure,Google Cloud,32,35.96
+EuroJobs.ai,All data roles,AWS,Google Cloud,31,33.7
+EuroJobs.ai,All data roles,SQL,Terraform,31,14.29
+EuroJobs.ai,All data roles,AWS,Apache Spark,30,28.57
+EuroJobs.ai,All data roles,AWS,dbt,27,25.23
+EuroJobs.ai,All data roles,Airflow,dbt,26,34.67
+EuroJobs.ai,All data roles,AWS,Snowflake,25,30.49
+EuroJobs.ai,All data roles,AWS,Terraform,24,29.27
+EuroJobs.ai,All data roles,BigQuery,Python,24,10.43
+EuroJobs.ai,All data roles,BigQuery,SQL,23,10.55
+EuroJobs.ai,All data roles,Databricks,dbt,23,21.5
+EuroJobs.ai,All data roles,Google Cloud,dbt,23,25.0
+EuroJobs.ai,All data roles,Snowflake,dbt,23,30.26
+EuroJobs.ai,All data roles,Databricks,Google Cloud,22,22.68
+EuroJobs.ai,All data roles,Docker,Python,22,9.73
+EuroJobs.ai,All data roles,Terraform,dbt,22,28.95
+EuroJobs.ai,All data roles,Kafka,Python,21,9.25
+EuroJobs.ai,All data roles,Apache Spark,Google Cloud,20,20.83
+EuroJobs.ai,All data roles,PyTorch,Python,20,8.85
+EuroJobs.ai,All data roles,Python,TensorFlow,20,8.85
+EuroJobs.ai,All data roles,AWS,Airflow,19,21.11
+EuroJobs.ai,All data roles,Azure,Terraform,19,22.35
+EuroJobs.ai,All data roles,Azure,dbt,19,16.81
+EuroJobs.ai,All data roles,Kubernetes,Python,19,8.41
+EuroJobs.ai,All data roles,Airflow,Google Cloud,18,25.0
+EuroJobs.ai,All data roles,Google Cloud,Terraform,18,26.09
+EuroJobs.ai,All data roles,PyTorch,TensorFlow,18,81.82
+EuroJobs.ai,All data roles,Airflow,Apache Spark,17,20.0
+EuroJobs.ai,All data roles,BigQuery,Google Cloud,17,26.98
+EuroJobs.ai,All data roles,Kafka,SQL,17,7.8
+EuroJobs.ai,All data roles,Apache Spark,Terraform,16,19.28
+EuroJobs.ai,All data roles,Apache Spark,dbt,16,14.41
+EuroJobs.ai,All data roles,Databricks,Snowflake,16,18.39
+EuroJobs.ai,All data roles,Kafka,Terraform,16,39.02
+EuroJobs.ai,All data roles,Azure,Kafka,15,19.74
+EuroJobs.ai,All data roles,Azure,Snowflake,15,16.67
+EuroJobs.ai,All data roles,Docker,Google Cloud,15,25.42
+EuroJobs.ai,All data roles,PyTorch,SQL,15,6.88
+EuroJobs.ai,All data roles,SQL,TensorFlow,15,6.88
+EuroJobs.ai,All data roles,Airflow,Snowflake,14,23.33
+EuroJobs.ai,All data roles,Airflow,Terraform,14,23.73
+EuroJobs.ai,All data roles,BigQuery,dbt,14,18.18
+EuroJobs.ai,All data roles,AWS,Kafka,13,16.25
+EuroJobs.ai,All data roles,Airflow,Azure,13,13.83
+EuroJobs.ai,All data roles,Airflow,BigQuery,13,24.53
+EuroJobs.ai,All data roles,Apache Spark,Kafka,13,17.81
+EuroJobs.ai,All data roles,Databricks,Terraform,13,14.61
+EuroJobs.ai,All data roles,Kafka,dbt,13,18.06
+EuroJobs.ai,All data roles,Snowflake,Terraform,13,22.41
+EuroJobs.ai,All data roles,Airflow,Databricks,12,12.9
+EuroJobs.ai,All data roles,Docker,SQL,12,5.38
+EuroJobs.ai,All data roles,Kubernetes,SQL,12,5.45
+EuroJobs.ai,All data roles,Python,Scala,12,5.31
+EuroJobs.ai,All data roles,Airflow,Kafka,11,22.45
+EuroJobs.ai,All data roles,Apache Spark,Scala,11,16.92
+EuroJobs.ai,All data roles,Google Cloud,Kafka,11,17.46
+EuroJobs.ai,All data roles,Google Cloud,Snowflake,11,14.29
+EuroJobs.ai,All data roles,Airflow,Docker,10,20.0
+EuroJobs.ai,All data roles,Azure,Kubernetes,10,12.82
+EuroJobs.ai,All data roles,Azure,Scala,10,14.08
+EuroJobs.ai,All data roles,Databricks,Kafka,10,12.66
+EuroJobs.ai,All data roles,Docker,Kubernetes,10,32.26
+EuroJobs.ai,All data roles,AWS,Docker,9,10.71
+EuroJobs.ai,All data roles,Airflow,Kubernetes,9,18.75
+EuroJobs.ai,All data roles,Apache Spark,Kubernetes,9,12.16
+EuroJobs.ai,All data roles,BigQuery,Terraform,9,16.67
+EuroJobs.ai,All data roles,Databricks,Scala,9,12.86
+EuroJobs.ai,All data roles,Google Cloud,Kubernetes,9,14.52
+EuroJobs.ai,All data roles,Kafka,Kubernetes,9,28.12
+EuroJobs.ai,All data roles,Kafka,Scala,9,36.0
+EuroJobs.ai,All data roles,Kubernetes,Terraform,9,20.0
+EuroJobs.ai,All data roles,SQL,Scala,9,4.17
+EuroJobs.ai,All data roles,AWS,PyTorch,8,9.64
+EuroJobs.ai,All data roles,Apache Spark,Snowflake,8,8.7
+EuroJobs.ai,All data roles,Azure,Docker,8,9.64
+EuroJobs.ai,All data roles,Kafka,Snowflake,8,16.0
+EuroJobs.ai,All data roles,AWS,BigQuery,7,7.61
+EuroJobs.ai,All data roles,AWS,TensorFlow,7,8.33
+EuroJobs.ai,All data roles,Apache Spark,Docker,7,8.86
+EuroJobs.ai,All data roles,Apache Spark,TensorFlow,7,9.09
+EuroJobs.ai,All data roles,Databricks,Kubernetes,7,8.86
+EuroJobs.ai,All data roles,Google Cloud,Scala,7,12.28
+EuroJobs.ai,All data roles,PostgreSQL,SQL,7,3.29
+EuroJobs.ai,All data roles,AWS,Kubernetes,6,7.14
+EuroJobs.ai,All data roles,AWS,Scala,6,7.79
+EuroJobs.ai,All data roles,Apache Spark,BigQuery,6,6.98
+EuroJobs.ai,All data roles,Apache Spark,PyTorch,6,7.69
+EuroJobs.ai,All data roles,BigQuery,Docker,6,13.64
+EuroJobs.ai,All data roles,BigQuery,Snowflake,6,10.34
+EuroJobs.ai,All data roles,Docker,Terraform,6,11.76
+EuroJobs.ai,All data roles,Google Cloud,PyTorch,6,9.09
+EuroJobs.ai,All data roles,Google Cloud,TensorFlow,6,9.09
+EuroJobs.ai,All data roles,Scala,Terraform,6,14.63
+EuroJobs.ai,All data roles,Airflow,Scala,5,11.11
+EuroJobs.ai,All data roles,BigQuery,Kafka,5,11.11
+EuroJobs.ai,All data roles,BigQuery,Kubernetes,5,11.9
+EuroJobs.ai,All data roles,Databricks,Docker,5,5.95
+EuroJobs.ai,All data roles,Databricks,PyTorch,5,6.1
+EuroJobs.ai,All data roles,Docker,Kafka,5,12.82
+EuroJobs.ai,All data roles,Docker,PyTorch,5,13.51
+EuroJobs.ai,All data roles,Docker,TensorFlow,5,13.51
+EuroJobs.ai,All data roles,Docker,dbt,5,6.25
+EuroJobs.ai,All data roles,Airflow,TensorFlow,4,7.41
+EuroJobs.ai,All data roles,Azure,BigQuery,4,4.3
+EuroJobs.ai,All data roles,Azure,PyTorch,4,4.71
+EuroJobs.ai,All data roles,Azure,TensorFlow,4,4.71
+EuroJobs.ai,All data roles,BigQuery,Databricks,4,4.4
+EuroJobs.ai,All data roles,Databricks,TensorFlow,4,4.82
+EuroJobs.ai,All data roles,Kubernetes,Scala,4,14.81
+EuroJobs.ai,All data roles,Kubernetes,Snowflake,4,7.84
+EuroJobs.ai,All data roles,Kubernetes,dbt,4,5.13
+EuroJobs.ai,All data roles,Scala,dbt,4,5.63
+EuroJobs.ai,All data roles,Airflow,PyTorch,3,5.45
+EuroJobs.ai,All data roles,Docker,Scala,3,9.68
+EuroJobs.ai,All data roles,PostgreSQL,Python,3,1.3
+EuroJobs.ai,All data roles,PyTorch,dbt,3,3.75
+EuroJobs.ai,All data roles,AWS,PostgreSQL,2,2.63
+EuroJobs.ai,All data roles,BigQuery,Scala,2,5.26
+EuroJobs.ai,All data roles,Kubernetes,PyTorch,2,5.41
+EuroJobs.ai,All data roles,Kubernetes,TensorFlow,2,5.41
+EuroJobs.ai,All data roles,Scala,Snowflake,2,4.35
+EuroJobs.ai,All data roles,TensorFlow,dbt,2,2.47
+EuroJobs.ai,All data roles,BigQuery,PyTorch,1,2.13
+EuroJobs.ai,All data roles,BigQuery,TensorFlow,1,2.13
+EuroJobs.ai,All data roles,Docker,Snowflake,1,1.75
+EuroJobs.ai,All data roles,PostgreSQL,Snowflake,1,2.38
+EuroJobs.ai,All data roles,PostgreSQL,Terraform,1,2.44
+EuroJobs.ai,All data roles,PostgreSQL,dbt,1,1.45
+EuroJobs.ai,All data roles,PyTorch,Terraform,1,1.85
+EuroJobs.ai,All data roles,Scala,TensorFlow,1,3.23
+EuroJobs.ai,All data roles,TensorFlow,Terraform,1,1.85
+EuroJobs.ai,Explicit early career,Python,SQL,14,70.0
+EuroJobs.ai,Explicit early career,Google Cloud,Python,7,43.75
+EuroJobs.ai,Explicit early career,Google Cloud,SQL,7,38.89
+EuroJobs.ai,Explicit early career,AWS,Databricks,6,100.0
+EuroJobs.ai,Explicit early career,AWS,Python,6,37.5
+EuroJobs.ai,Explicit early career,AWS,SQL,6,33.33
+EuroJobs.ai,Explicit early career,Databricks,Python,6,37.5
+EuroJobs.ai,Explicit early career,Databricks,SQL,6,33.33
+EuroJobs.ai,Explicit early career,AWS,Google Cloud,5,62.5
+EuroJobs.ai,Explicit early career,Azure,Python,5,31.25
+EuroJobs.ai,Explicit early career,Azure,SQL,5,27.78
+EuroJobs.ai,Explicit early career,Databricks,Google Cloud,5,62.5
+EuroJobs.ai,Explicit early career,Google Cloud,dbt,5,71.43
+EuroJobs.ai,Explicit early career,Python,dbt,5,31.25
+EuroJobs.ai,Explicit early career,SQL,dbt,5,27.78
+EuroJobs.ai,Explicit early career,AWS,Apache Spark,4,66.67
+EuroJobs.ai,Explicit early career,AWS,Azure,4,57.14
+EuroJobs.ai,Explicit early career,AWS,dbt,4,57.14
+EuroJobs.ai,Explicit early career,Airflow,Google Cloud,4,57.14
+EuroJobs.ai,Explicit early career,Airflow,Python,4,25.0
+EuroJobs.ai,Explicit early career,Airflow,SQL,4,22.22
+EuroJobs.ai,Explicit early career,Apache Spark,Databricks,4,66.67
+EuroJobs.ai,Explicit early career,Apache Spark,Google Cloud,4,57.14
+EuroJobs.ai,Explicit early career,Apache Spark,Python,4,25.0
+EuroJobs.ai,Explicit early career,Apache Spark,SQL,4,22.22
+EuroJobs.ai,Explicit early career,Azure,Databricks,4,57.14
+EuroJobs.ai,Explicit early career,Azure,Google Cloud,4,50.0
+EuroJobs.ai,Explicit early career,Databricks,dbt,4,57.14
+EuroJobs.ai,Explicit early career,AWS,Airflow,3,42.86
+EuroJobs.ai,Explicit early career,Airflow,Apache Spark,3,60.0
+EuroJobs.ai,Explicit early career,Airflow,Databricks,3,42.86
+EuroJobs.ai,Explicit early career,Apache Spark,dbt,3,50.0
+EuroJobs.ai,Explicit early career,AWS,Docker,2,33.33
+EuroJobs.ai,Explicit early career,AWS,PyTorch,2,33.33
+EuroJobs.ai,Explicit early career,AWS,Snowflake,2,33.33
+EuroJobs.ai,Explicit early career,AWS,TensorFlow,2,33.33
+EuroJobs.ai,Explicit early career,Airflow,Azure,2,28.57
+EuroJobs.ai,Explicit early career,Airflow,Docker,2,50.0
+EuroJobs.ai,Explicit early career,Airflow,PyTorch,2,50.0
+EuroJobs.ai,Explicit early career,Airflow,TensorFlow,2,50.0
+EuroJobs.ai,Explicit early career,Airflow,dbt,2,28.57
+EuroJobs.ai,Explicit early career,Apache Spark,Azure,2,28.57
+EuroJobs.ai,Explicit early career,Apache Spark,Docker,2,50.0
+EuroJobs.ai,Explicit early career,Apache Spark,PyTorch,2,50.0
+EuroJobs.ai,Explicit early career,Apache Spark,TensorFlow,2,50.0
+EuroJobs.ai,Explicit early career,Azure,Snowflake,2,40.0
+EuroJobs.ai,Explicit early career,Azure,dbt,2,25.0
+EuroJobs.ai,Explicit early career,BigQuery,Google Cloud,2,28.57
+EuroJobs.ai,Explicit early career,BigQuery,Python,2,12.5
+EuroJobs.ai,Explicit early career,BigQuery,SQL,2,11.11
+EuroJobs.ai,Explicit early career,Databricks,Docker,2,33.33
+EuroJobs.ai,Explicit early career,Databricks,PyTorch,2,33.33
+EuroJobs.ai,Explicit early career,Databricks,Snowflake,2,33.33
+EuroJobs.ai,Explicit early career,Databricks,TensorFlow,2,33.33
+EuroJobs.ai,Explicit early career,Docker,Google Cloud,2,28.57
+EuroJobs.ai,Explicit early career,Docker,PyTorch,2,100.0
+EuroJobs.ai,Explicit early career,Docker,Python,2,12.5
+EuroJobs.ai,Explicit early career,Docker,SQL,2,11.11
+EuroJobs.ai,Explicit early career,Docker,TensorFlow,2,100.0
+EuroJobs.ai,Explicit early career,Docker,dbt,2,40.0
+EuroJobs.ai,Explicit early career,Google Cloud,PyTorch,2,28.57
+EuroJobs.ai,Explicit early career,Google Cloud,Snowflake,2,28.57
+EuroJobs.ai,Explicit early career,Google Cloud,TensorFlow,2,28.57
+EuroJobs.ai,Explicit early career,PostgreSQL,SQL,2,11.11
+EuroJobs.ai,Explicit early career,PyTorch,Python,2,12.5
+EuroJobs.ai,Explicit early career,PyTorch,SQL,2,11.11
+EuroJobs.ai,Explicit early career,PyTorch,TensorFlow,2,100.0
+EuroJobs.ai,Explicit early career,PyTorch,dbt,2,40.0
+EuroJobs.ai,Explicit early career,Python,Snowflake,2,12.5
+EuroJobs.ai,Explicit early career,Python,TensorFlow,2,12.5
+EuroJobs.ai,Explicit early career,SQL,Snowflake,2,11.11
+EuroJobs.ai,Explicit early career,SQL,TensorFlow,2,11.11
+EuroJobs.ai,Explicit early career,TensorFlow,dbt,2,40.0
+EuroJobs.ai,Explicit early career,AWS,Kafka,1,16.67
+EuroJobs.ai,Explicit early career,AWS,Kubernetes,1,16.67
+EuroJobs.ai,Explicit early career,AWS,Terraform,1,16.67
+EuroJobs.ai,Explicit early career,Airflow,BigQuery,1,20.0
+EuroJobs.ai,Explicit early career,Airflow,Snowflake,1,20.0
+EuroJobs.ai,Explicit early career,Apache Spark,Snowflake,1,20.0
+EuroJobs.ai,Explicit early career,Apache Spark,Terraform,1,25.0
+EuroJobs.ai,Explicit early career,Azure,BigQuery,1,16.67
+EuroJobs.ai,Explicit early career,Azure,Kafka,1,20.0
+EuroJobs.ai,Explicit early career,Azure,Kubernetes,1,20.0
+EuroJobs.ai,Explicit early career,Azure,Terraform,1,20.0
+EuroJobs.ai,Explicit early career,BigQuery,dbt,1,16.67
+EuroJobs.ai,Explicit early career,Databricks,Kafka,1,16.67
+EuroJobs.ai,Explicit early career,Databricks,Kubernetes,1,16.67
+EuroJobs.ai,Explicit early career,Databricks,Terraform,1,16.67
+EuroJobs.ai,Explicit early career,Google Cloud,Kafka,1,14.29
+EuroJobs.ai,Explicit early career,Google Cloud,Terraform,1,14.29
+EuroJobs.ai,Explicit early career,Kafka,Python,1,6.25
+EuroJobs.ai,Explicit early career,Kafka,SQL,1,5.56
+EuroJobs.ai,Explicit early career,Kafka,Snowflake,1,50.0
+EuroJobs.ai,Explicit early career,Kafka,dbt,1,20.0
+EuroJobs.ai,Explicit early career,Kubernetes,Python,1,6.25
+EuroJobs.ai,Explicit early career,Kubernetes,SQL,1,5.56
+EuroJobs.ai,Explicit early career,PostgreSQL,Python,1,5.88
+EuroJobs.ai,Explicit early career,Python,Terraform,1,6.25
+EuroJobs.ai,Explicit early career,SQL,Terraform,1,5.56
+EuroJobs.ai,Explicit early career,Snowflake,dbt,1,16.67
+EuroJobs.ai,Explicit early career,Terraform,dbt,1,20.0
+EuroJobs.ai,EU country code,Python,SQL,129,68.62
+EuroJobs.ai,EU country code,AWS,Python,50,31.06
+EuroJobs.ai,EU country code,AWS,SQL,48,30.38
+EuroJobs.ai,EU country code,Azure,Python,47,28.31
+EuroJobs.ai,EU country code,Apache Spark,Python,46,28.05
+EuroJobs.ai,EU country code,Azure,SQL,46,28.4
+EuroJobs.ai,EU country code,Databricks,SQL,45,28.12
+EuroJobs.ai,EU country code,SQL,dbt,44,27.85
+EuroJobs.ai,EU country code,Apache Spark,SQL,43,26.54
+EuroJobs.ai,EU country code,Databricks,Python,41,24.26
+EuroJobs.ai,EU country code,Google Cloud,Python,40,24.39
+EuroJobs.ai,EU country code,Python,dbt,38,22.49
+EuroJobs.ai,EU country code,Google Cloud,SQL,36,22.09
+EuroJobs.ai,EU country code,Apache Spark,Databricks,32,48.48
+EuroJobs.ai,EU country code,AWS,Azure,29,39.73
+EuroJobs.ai,EU country code,Airflow,Python,28,16.97
+EuroJobs.ai,EU country code,Airflow,SQL,27,16.77
+EuroJobs.ai,EU country code,Azure,Databricks,27,36.49
+EuroJobs.ai,EU country code,Apache Spark,Azure,26,34.67
+EuroJobs.ai,EU country code,Azure,Google Cloud,25,35.71
+EuroJobs.ai,EU country code,SQL,Snowflake,25,15.82
+EuroJobs.ai,EU country code,AWS,Google Cloud,24,34.78
+EuroJobs.ai,EU country code,Python,Snowflake,24,14.63
+EuroJobs.ai,EU country code,AWS,Apache Spark,23,30.26
+EuroJobs.ai,EU country code,Airflow,dbt,22,39.29
+EuroJobs.ai,EU country code,Python,Terraform,22,13.66
+EuroJobs.ai,EU country code,AWS,Databricks,21,26.92
+EuroJobs.ai,EU country code,Docker,Python,21,13.04
+EuroJobs.ai,EU country code,BigQuery,Python,20,12.12
+EuroJobs.ai,EU country code,AWS,dbt,19,24.68
+EuroJobs.ai,EU country code,BigQuery,SQL,19,11.8
+EuroJobs.ai,EU country code,SQL,Terraform,19,11.95
+EuroJobs.ai,EU country code,Kafka,Python,18,11.18
+EuroJobs.ai,EU country code,Snowflake,dbt,18,32.73
+EuroJobs.ai,EU country code,AWS,Snowflake,17,28.33
+EuroJobs.ai,EU country code,Databricks,dbt,17,21.79
+EuroJobs.ai,EU country code,Google Cloud,dbt,17,23.61
+EuroJobs.ai,EU country code,PyTorch,Python,17,10.56
+EuroJobs.ai,EU country code,AWS,Airflow,16,24.24
+EuroJobs.ai,EU country code,AWS,Terraform,16,28.57
+EuroJobs.ai,EU country code,Databricks,Google Cloud,16,21.05
+EuroJobs.ai,EU country code,Apache Spark,Google Cloud,15,19.48
+EuroJobs.ai,EU country code,BigQuery,Google Cloud,15,28.85
+EuroJobs.ai,EU country code,Kubernetes,Python,15,9.32
+EuroJobs.ai,EU country code,PyTorch,TensorFlow,15,88.24
+EuroJobs.ai,EU country code,Python,TensorFlow,15,9.32
+EuroJobs.ai,EU country code,Airflow,Apache Spark,14,20.9
+EuroJobs.ai,EU country code,Airflow,Google Cloud,14,22.95
+EuroJobs.ai,EU country code,Azure,dbt,14,16.67
+EuroJobs.ai,EU country code,Docker,Google Cloud,14,28.0
+EuroJobs.ai,EU country code,Kafka,SQL,14,8.75
+EuroJobs.ai,EU country code,Terraform,dbt,14,25.93
+EuroJobs.ai,EU country code,Azure,Kafka,13,22.81
+EuroJobs.ai,EU country code,Kafka,Terraform,13,48.15
+EuroJobs.ai,EU country code,PyTorch,SQL,13,8.12
+EuroJobs.ai,EU country code,Airflow,Snowflake,12,25.53
+EuroJobs.ai,EU country code,Apache Spark,Kafka,12,21.82
+EuroJobs.ai,EU country code,Apache Spark,dbt,12,14.46
+EuroJobs.ai,EU country code,Azure,Snowflake,12,17.91
+EuroJobs.ai,EU country code,Airflow,Azure,11,15.07
+EuroJobs.ai,EU country code,Airflow,BigQuery,11,24.44
+EuroJobs.ai,EU country code,Apache Spark,Terraform,11,18.33
+EuroJobs.ai,EU country code,BigQuery,dbt,11,18.64
+EuroJobs.ai,EU country code,Databricks,Snowflake,11,16.92
+EuroJobs.ai,EU country code,Docker,SQL,11,6.63
+EuroJobs.ai,EU country code,Google Cloud,Terraform,11,20.37
+EuroJobs.ai,EU country code,Kafka,dbt,11,20.75
+EuroJobs.ai,EU country code,SQL,TensorFlow,11,6.88
+EuroJobs.ai,EU country code,AWS,Kafka,10,17.24
+EuroJobs.ai,EU country code,Airflow,Databricks,10,14.08
+EuroJobs.ai,EU country code,Airflow,Terraform,10,22.73
+EuroJobs.ai,EU country code,Azure,Terraform,10,15.62
+EuroJobs.ai,EU country code,Python,Scala,10,6.21
+EuroJobs.ai,EU country code,Airflow,Docker,9,20.45
+EuroJobs.ai,EU country code,Apache Spark,Scala,9,18.0
+EuroJobs.ai,EU country code,Azure,Scala,9,16.98
+EuroJobs.ai,EU country code,Databricks,Kafka,9,15.52
+EuroJobs.ai,EU country code,Docker,Kubernetes,9,33.33
+EuroJobs.ai,EU country code,Google Cloud,Kafka,9,17.31
+EuroJobs.ai,EU country code,Snowflake,Terraform,9,22.5
+EuroJobs.ai,EU country code,AWS,Docker,8,12.7
+EuroJobs.ai,EU country code,AWS,PyTorch,8,13.56
+EuroJobs.ai,EU country code,Airflow,Kafka,8,19.05
+EuroJobs.ai,EU country code,BigQuery,Terraform,8,21.05
+EuroJobs.ai,EU country code,Databricks,Scala,8,15.69
+EuroJobs.ai,EU country code,Google Cloud,Snowflake,8,12.9
+EuroJobs.ai,EU country code,Kafka,Scala,8,40.0
+EuroJobs.ai,EU country code,Kubernetes,SQL,8,4.91
+EuroJobs.ai,EU country code,AWS,TensorFlow,7,12.07
+EuroJobs.ai,EU country code,Airflow,Kubernetes,7,17.5
+EuroJobs.ai,EU country code,Apache Spark,Kubernetes,7,12.28
+EuroJobs.ai,EU country code,Azure,Docker,7,10.61
+EuroJobs.ai,EU country code,Databricks,Terraform,7,10.94
+EuroJobs.ai,EU country code,Google Cloud,Kubernetes,7,13.73
+EuroJobs.ai,EU country code,Kafka,Kubernetes,7,26.92
+EuroJobs.ai,EU country code,Kubernetes,Terraform,7,23.33
+EuroJobs.ai,EU country code,SQL,Scala,7,4.4
+EuroJobs.ai,EU country code,AWS,BigQuery,6,8.82
+EuroJobs.ai,EU country code,Apache Spark,Docker,6,9.38
+EuroJobs.ai,EU country code,Apache Spark,PyTorch,6,10.0
+EuroJobs.ai,EU country code,Apache Spark,Snowflake,6,8.57
+EuroJobs.ai,EU country code,Apache Spark,TensorFlow,6,10.34
+EuroJobs.ai,EU country code,Azure,Kubernetes,6,9.84
+EuroJobs.ai,EU country code,Google Cloud,PyTorch,6,11.11
+EuroJobs.ai,EU country code,Google Cloud,Scala,6,12.77
+EuroJobs.ai,EU country code,Google Cloud,TensorFlow,6,11.54
+EuroJobs.ai,EU country code,Kafka,Snowflake,6,15.38
+EuroJobs.ai,EU country code,AWS,Scala,5,9.09
+EuroJobs.ai,EU country code,BigQuery,Docker,5,12.5
+EuroJobs.ai,EU country code,BigQuery,Snowflake,5,10.87
+EuroJobs.ai,EU country code,Databricks,PyTorch,5,8.2
+EuroJobs.ai,EU country code,Docker,PyTorch,5,15.15
+EuroJobs.ai,EU country code,Docker,TensorFlow,5,16.13
+EuroJobs.ai,EU country code,Docker,Terraform,5,13.16
+EuroJobs.ai,EU country code,Docker,dbt,5,8.06
+EuroJobs.ai,EU country code,Scala,Terraform,5,18.52
+EuroJobs.ai,EU country code,Apache Spark,BigQuery,4,5.8
+EuroJobs.ai,EU country code,BigQuery,Kafka,4,10.53
+EuroJobs.ai,EU country code,BigQuery,Kubernetes,4,11.43
+EuroJobs.ai,EU country code,Databricks,Docker,4,6.06
+EuroJobs.ai,EU country code,Databricks,Kubernetes,4,6.67
+EuroJobs.ai,EU country code,Databricks,TensorFlow,4,6.67
+EuroJobs.ai,EU country code,Docker,Kafka,4,11.43
+EuroJobs.ai,EU country code,PostgreSQL,SQL,4,2.56
+EuroJobs.ai,EU country code,Scala,dbt,4,7.69
+EuroJobs.ai,EU country code,AWS,Kubernetes,3,4.84
+EuroJobs.ai,EU country code,Airflow,PyTorch,3,6.52
+EuroJobs.ai,EU country code,Airflow,Scala,3,7.69
+EuroJobs.ai,EU country code,Airflow,TensorFlow,3,6.82
+EuroJobs.ai,EU country code,Azure,BigQuery,3,4.11
+EuroJobs.ai,EU country code,Azure,PyTorch,3,4.55
+EuroJobs.ai,EU country code,Azure,TensorFlow,3,4.69
+EuroJobs.ai,EU country code,Kubernetes,Scala,3,13.64
+EuroJobs.ai,EU country code,Kubernetes,dbt,3,5.17
+EuroJobs.ai,EU country code,PyTorch,dbt,3,5.0
+EuroJobs.ai,EU country code,BigQuery,Databricks,2,2.82
+EuroJobs.ai,EU country code,Docker,Scala,2,6.9
+EuroJobs.ai,EU country code,Kubernetes,PyTorch,2,6.67
+EuroJobs.ai,EU country code,Kubernetes,Snowflake,2,5.0
+EuroJobs.ai,EU country code,Kubernetes,TensorFlow,2,7.14
+EuroJobs.ai,EU country code,PostgreSQL,Python,2,1.23
+EuroJobs.ai,EU country code,TensorFlow,dbt,2,3.39
+EuroJobs.ai,EU country code,BigQuery,PyTorch,1,2.5
+EuroJobs.ai,EU country code,BigQuery,Scala,1,3.03
+EuroJobs.ai,EU country code,BigQuery,TensorFlow,1,2.63
+EuroJobs.ai,EU country code,PyTorch,Terraform,1,2.63
+EuroJobs.ai,EU country code,Scala,Snowflake,1,2.78
+EuroJobs.ai,EU country code,TensorFlow,Terraform,1,2.78

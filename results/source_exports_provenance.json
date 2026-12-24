@@ -1,0 +1,18 @@
+{
+  "export_date": "2026-12-24",
+  "source_release": "v4-multisource-dashboard",
+  "source_archive": "SkillGraph_Final_Evidence.zip",
+  "original_sha256": {
+    "SkillGraph_Dashboard.html": "d7846067e7b571aa38a6e3bc422b669f225900674259f51cce2dd63de844e99c",
+    "SkillGraph_Latest_Report.json": "b70556c0a9941dd10fa8d0932fe9c17e515083551159776d47cad7f962a06f85",
+    "SkillGraph_Run_Evidence.json": "8364a291ae76b5e5ad49bb9b9399a99fbf0913397b7becd1decb417f8355ceae"
+  },
+  "redacted_keys": [
+    "batch",
+    "dashboard_key",
+    "delivery",
+    "previous_batch",
+    "query"
+  ],
+  "notes": "Original private export remains separately preserved. HTML copied without editing. JSON aggregates retain actual data; CSVs derived without changing values. No raw job descriptions or original course documents included."
+}

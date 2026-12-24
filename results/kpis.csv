@@ -1,0 +1,8 @@
+source,cohort,candidate_ads,detection_pct,technology_links,documented_technology_links,documented_technology_pct,technology_review_pct
+Arbeitnow,All data roles,54,100.0,229,109,47.6,52.4
+Arbeitnow,Excluding senior titles,27,100.0,137,64,46.72,53.28
+Arbeitnow,Explicit entry-level,6,100.0,39,20,51.28,48.72
+Arbeitnow,EU location cue,25,100.0,113,56,49.56,50.44
+EuroJobs.ai,All data roles,300,87.67,1084,510,47.05,52.95
+EuroJobs.ai,Explicit early career,26,76.92,86,40,46.51,53.49
+EuroJobs.ai,EU country code,212,90.57,811,367,45.25,54.75

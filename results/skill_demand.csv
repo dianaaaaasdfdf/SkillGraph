@@ -1,0 +1,172 @@
+source,cohort,skill,ads,demand_pct,technology,documented,evidence_courses
+Arbeitnow,All data roles,Python,43,79.63,True,True,1
+Arbeitnow,All data roles,SQL,37,68.52,True,True,1
+Arbeitnow,All data roles,Data Engineering,18,33.33,False,False,0
+Arbeitnow,All data roles,Machine Learning,16,29.63,False,True,1
+Arbeitnow,All data roles,Data Pipelines,15,27.78,False,True,1
+Arbeitnow,All data roles,dbt,15,27.78,True,False,0
+Arbeitnow,All data roles,Databricks,11,20.37,True,False,0
+Arbeitnow,All data roles,Power BI,11,20.37,True,True,2
+Arbeitnow,All data roles,Time Series Forecasting,11,20.37,False,True,1
+Arbeitnow,All data roles,AWS,10,18.52,True,True,1
+Arbeitnow,All data roles,Data Modeling,10,18.52,False,True,2
+Arbeitnow,All data roles,Git,10,18.52,True,False,0
+Arbeitnow,All data roles,PyTorch,10,18.52,True,False,0
+Arbeitnow,All data roles,Apache Spark,9,16.67,True,False,0
+Arbeitnow,All data roles,Airflow,8,14.81,True,False,0
+Arbeitnow,All data roles,ETL or ELT,8,14.81,False,False,0
+Arbeitnow,All data roles,Google Cloud,8,14.81,True,False,0
+Arbeitnow,All data roles,Snowflake,8,14.81,True,False,0
+Arbeitnow,All data roles,Looker,7,12.96,True,False,0
+Arbeitnow,All data roles,Tableau,7,12.96,True,True,1
+Arbeitnow,All data roles,Azure,6,11.11,True,False,0
+Arbeitnow,All data roles,Data Visualization,6,11.11,False,True,1
+Arbeitnow,All data roles,TensorFlow,6,11.11,True,False,0
+Arbeitnow,All data roles,BigQuery,5,9.26,True,False,0
+Arbeitnow,All data roles,Data Warehousing,5,9.26,False,True,1
+Arbeitnow,All data roles,Kubernetes,5,9.26,True,False,0
+Arbeitnow,All data roles,Deep Learning,4,7.41,False,False,0
+Arbeitnow,All data roles,Docker,4,7.41,True,False,0
+Arbeitnow,All data roles,PostgreSQL,4,7.41,True,False,0
+Arbeitnow,All data roles,Kafka,3,5.56,True,False,0
+Arbeitnow,All data roles,Natural Language Processing,1,1.85,False,False,0
+Arbeitnow,All data roles,R Programming,1,1.85,True,True,3
+Arbeitnow,All data roles,Terraform,1,1.85,True,False,0
+Arbeitnow,Excluding senior titles,Python,23,85.19,True,True,1
+Arbeitnow,Excluding senior titles,SQL,19,70.37,True,True,1
+Arbeitnow,Excluding senior titles,Power BI,10,37.04,True,True,2
+Arbeitnow,Excluding senior titles,Data Engineering,9,33.33,False,False,0
+Arbeitnow,Excluding senior titles,Git,9,33.33,True,False,0
+Arbeitnow,Excluding senior titles,dbt,9,33.33,True,False,0
+Arbeitnow,Excluding senior titles,Machine Learning,8,29.63,False,True,1
+Arbeitnow,Excluding senior titles,Apache Spark,7,25.93,True,False,0
+Arbeitnow,Excluding senior titles,Tableau,7,25.93,True,True,1
+Arbeitnow,Excluding senior titles,Time Series Forecasting,7,25.93,False,True,1
+Arbeitnow,Excluding senior titles,Data Visualization,6,22.22,False,True,1
+Arbeitnow,Excluding senior titles,Databricks,6,22.22,True,False,0
+Arbeitnow,Excluding senior titles,PyTorch,6,22.22,True,False,0
+Arbeitnow,Excluding senior titles,Airflow,5,18.52,True,False,0
+Arbeitnow,Excluding senior titles,Data Modeling,5,18.52,False,True,2
+Arbeitnow,Excluding senior titles,ETL or ELT,5,18.52,False,False,0
+Arbeitnow,Excluding senior titles,Google Cloud,5,18.52,True,False,0
+Arbeitnow,Excluding senior titles,AWS,4,14.81,True,True,1
+Arbeitnow,Excluding senior titles,Azure,4,14.81,True,False,0
+Arbeitnow,Excluding senior titles,Data Pipelines,4,14.81,False,True,1
+Arbeitnow,Excluding senior titles,Docker,4,14.81,True,False,0
+Arbeitnow,Excluding senior titles,Snowflake,4,14.81,True,False,0
+Arbeitnow,Excluding senior titles,TensorFlow,4,14.81,True,False,0
+Arbeitnow,Excluding senior titles,Looker,3,11.11,True,False,0
+Arbeitnow,Excluding senior titles,PostgreSQL,3,11.11,True,False,0
+Arbeitnow,Excluding senior titles,Deep Learning,2,7.41,False,False,0
+Arbeitnow,Excluding senior titles,BigQuery,1,3.7,True,False,0
+Arbeitnow,Excluding senior titles,Data Warehousing,1,3.7,False,True,1
+Arbeitnow,Excluding senior titles,Kafka,1,3.7,True,False,0
+Arbeitnow,Excluding senior titles,Kubernetes,1,3.7,True,False,0
+Arbeitnow,Excluding senior titles,Natural Language Processing,1,3.7,False,False,0
+Arbeitnow,Excluding senior titles,R Programming,1,3.7,True,True,3
+Arbeitnow,Excluding senior titles,Terraform,1,3.7,True,False,0
+Arbeitnow,Explicit entry-level,SQL,6,100.0,True,True,1
+Arbeitnow,Explicit entry-level,Python,5,83.33,True,True,1
+Arbeitnow,Explicit entry-level,Data Visualization,4,66.67,False,True,1
+Arbeitnow,Explicit entry-level,Tableau,4,66.67,True,True,1
+Arbeitnow,Explicit entry-level,Power BI,3,50.0,True,True,2
+Arbeitnow,Explicit entry-level,AWS,2,33.33,True,True,1
+Arbeitnow,Explicit entry-level,Airflow,2,33.33,True,False,0
+Arbeitnow,Explicit entry-level,Apache Spark,2,33.33,True,False,0
+Arbeitnow,Explicit entry-level,Databricks,2,33.33,True,False,0
+Arbeitnow,Explicit entry-level,Docker,2,33.33,True,False,0
+Arbeitnow,Explicit entry-level,Git,2,33.33,True,False,0
+Arbeitnow,Explicit entry-level,Google Cloud,2,33.33,True,False,0
+Arbeitnow,Explicit entry-level,Machine Learning,2,33.33,False,True,1
+Arbeitnow,Explicit entry-level,PyTorch,2,33.33,True,False,0
+Arbeitnow,Explicit entry-level,TensorFlow,2,33.33,True,False,0
+Arbeitnow,Explicit entry-level,Time Series Forecasting,2,33.33,False,True,1
+Arbeitnow,Explicit entry-level,dbt,2,33.33,True,False,0
+Arbeitnow,Explicit entry-level,ETL or ELT,1,16.67,False,False,0
+Arbeitnow,Explicit entry-level,Looker,1,16.67,True,False,0
+Arbeitnow,EU location cue,Python,20,80.0,True,True,1
+Arbeitnow,EU location cue,SQL,18,72.0,True,True,1
+Arbeitnow,EU location cue,Machine Learning,9,36.0,False,True,1
+Arbeitnow,EU location cue,Power BI,8,32.0,True,True,2
+Arbeitnow,EU location cue,Git,7,28.0,True,False,0
+Arbeitnow,EU location cue,PyTorch,7,28.0,True,False,0
+Arbeitnow,EU location cue,dbt,7,28.0,True,False,0
+Arbeitnow,EU location cue,Data Engineering,6,24.0,False,False,0
+Arbeitnow,EU location cue,Data Pipelines,6,24.0,False,True,1
+Arbeitnow,EU location cue,Data Visualization,6,24.0,False,True,1
+Arbeitnow,EU location cue,Databricks,6,24.0,True,False,0
+Arbeitnow,EU location cue,TensorFlow,6,24.0,True,False,0
+Arbeitnow,EU location cue,Time Series Forecasting,6,24.0,False,True,1
+Arbeitnow,EU location cue,Apache Spark,5,20.0,True,False,0
+Arbeitnow,EU location cue,Data Modeling,5,20.0,False,True,2
+Arbeitnow,EU location cue,ETL or ELT,5,20.0,False,False,0
+Arbeitnow,EU location cue,Tableau,5,20.0,True,True,1
+Arbeitnow,EU location cue,AWS,4,16.0,True,True,1
+Arbeitnow,EU location cue,Airflow,3,12.0,True,False,0
+Arbeitnow,EU location cue,Docker,3,12.0,True,False,0
+Arbeitnow,EU location cue,Snowflake,3,12.0,True,False,0
+Arbeitnow,EU location cue,Azure,2,8.0,True,False,0
+Arbeitnow,EU location cue,BigQuery,2,8.0,True,False,0
+Arbeitnow,EU location cue,Deep Learning,2,8.0,False,False,0
+Arbeitnow,EU location cue,Google Cloud,2,8.0,True,False,0
+Arbeitnow,EU location cue,Looker,2,8.0,True,False,0
+Arbeitnow,EU location cue,PostgreSQL,2,8.0,True,False,0
+Arbeitnow,EU location cue,Data Warehousing,1,4.0,False,True,1
+Arbeitnow,EU location cue,Natural Language Processing,1,4.0,False,False,0
+Arbeitnow,EU location cue,R Programming,1,4.0,True,True,3
+EuroJobs.ai,All data roles,Python,226,75.33,True,True,1
+EuroJobs.ai,All data roles,SQL,213,71.0,True,True,1
+EuroJobs.ai,All data roles,AWS,71,23.67,True,True,1
+EuroJobs.ai,All data roles,Azure,69,23.0,True,False,0
+EuroJobs.ai,All data roles,Databricks,67,22.33,True,False,0
+EuroJobs.ai,All data roles,Apache Spark,64,21.33,True,False,0
+EuroJobs.ai,All data roles,dbt,63,21.0,True,False,0
+EuroJobs.ai,All data roles,Google Cloud,52,17.33,True,False,0
+EuroJobs.ai,All data roles,Airflow,38,12.67,True,False,0
+EuroJobs.ai,All data roles,Snowflake,36,12.0,True,False,0
+EuroJobs.ai,All data roles,Terraform,35,11.67,True,False,0
+EuroJobs.ai,All data roles,BigQuery,28,9.33,True,False,0
+EuroJobs.ai,All data roles,Docker,22,7.33,True,False,0
+EuroJobs.ai,All data roles,Kafka,22,7.33,True,False,0
+EuroJobs.ai,All data roles,PyTorch,20,6.67,True,False,0
+EuroJobs.ai,All data roles,TensorFlow,20,6.67,True,False,0
+EuroJobs.ai,All data roles,Kubernetes,19,6.33,True,False,0
+EuroJobs.ai,All data roles,Scala,12,4.0,True,False,0
+EuroJobs.ai,All data roles,PostgreSQL,7,2.33,True,False,0
+EuroJobs.ai,Explicit early career,SQL,18,69.23,True,True,1
+EuroJobs.ai,Explicit early career,Python,16,61.54,True,True,1
+EuroJobs.ai,Explicit early career,Google Cloud,7,26.92,True,False,0
+EuroJobs.ai,Explicit early career,AWS,6,23.08,True,True,1
+EuroJobs.ai,Explicit early career,Databricks,6,23.08,True,False,0
+EuroJobs.ai,Explicit early career,Azure,5,19.23,True,False,0
+EuroJobs.ai,Explicit early career,dbt,5,19.23,True,False,0
+EuroJobs.ai,Explicit early career,Airflow,4,15.38,True,False,0
+EuroJobs.ai,Explicit early career,Apache Spark,4,15.38,True,False,0
+EuroJobs.ai,Explicit early career,BigQuery,2,7.69,True,False,0
+EuroJobs.ai,Explicit early career,Docker,2,7.69,True,False,0
+EuroJobs.ai,Explicit early career,PostgreSQL,2,7.69,True,False,0
+EuroJobs.ai,Explicit early career,PyTorch,2,7.69,True,False,0
+EuroJobs.ai,Explicit early career,Snowflake,2,7.69,True,False,0
+EuroJobs.ai,Explicit early career,TensorFlow,2,7.69,True,False,0
+EuroJobs.ai,Explicit early career,Kafka,1,3.85,True,False,0
+EuroJobs.ai,Explicit early career,Kubernetes,1,3.85,True,False,0
+EuroJobs.ai,Explicit early career,Terraform,1,3.85,True,False,0
+EuroJobs.ai,EU country code,Python,161,75.94,True,True,1
+EuroJobs.ai,EU country code,SQL,156,73.58,True,True,1
+EuroJobs.ai,EU country code,Azure,52,24.53,True,False,0
+EuroJobs.ai,EU country code,AWS,50,23.58,True,True,1
+EuroJobs.ai,EU country code,Apache Spark,49,23.11,True,False,0
+EuroJobs.ai,EU country code,Databricks,49,23.11,True,False,0
+EuroJobs.ai,EU country code,dbt,46,21.7,True,False,0
+EuroJobs.ai,EU country code,Google Cloud,43,20.28,True,False,0
+EuroJobs.ai,EU country code,Airflow,32,15.09,True,False,0
+EuroJobs.ai,EU country code,Snowflake,27,12.74,True,False,0
+EuroJobs.ai,EU country code,BigQuery,24,11.32,True,False,0
+EuroJobs.ai,EU country code,Terraform,22,10.38,True,False,0
+EuroJobs.ai,EU country code,Docker,21,9.91,True,False,0
+EuroJobs.ai,EU country code,Kafka,18,8.49,True,False,0
+EuroJobs.ai,EU country code,PyTorch,17,8.02,True,False,0
+EuroJobs.ai,EU country code,Kubernetes,15,7.08,True,False,0
+EuroJobs.ai,EU country code,TensorFlow,15,7.08,True,False,0
+EuroJobs.ai,EU country code,Scala,10,4.72,True,False,0
+EuroJobs.ai,EU country code,PostgreSQL,4,1.89,True,False,0

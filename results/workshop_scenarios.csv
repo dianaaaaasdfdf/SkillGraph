@@ -1,0 +1,85 @@
+source,cohort,budget,objective,best_single_jobs,net_jobs_vs_best_single,workshops,hours,links,jobs,count,reach_pct,ads_per_hour
+Arbeitnow,All data roles,5,jobs,20,0,Analytics Engineering,4,33,20,1,37.04,5.0
+Arbeitnow,All data roles,5,links,20,0,Analytics Engineering,4,33,20,1,37.04,5.0
+Arbeitnow,All data roles,6,jobs,20,3,Cloud Data Warehouses + Streaming Technologies,6,33,23,2,42.59,3.83
+Arbeitnow,All data roles,6,links,20,3,Cloud Data Warehouses + Streaming Technologies,6,33,23,2,42.59,3.83
+Arbeitnow,All data roles,7,jobs,20,9,Cloud Data Warehouses + ML Development Tools,7,45,29,2,53.7,4.14
+Arbeitnow,All data roles,7,links,20,7,Analytics Engineering + Cloud Data Warehouses,7,54,27,2,50.0,3.86
+Arbeitnow,All data roles,8,jobs,20,9,Analytics Engineering + ML Development Tools,8,47,29,2,53.7,3.62
+Arbeitnow,All data roles,8,links,20,7,Analytics Engineering + Cloud Data Warehouses,7,54,27,2,50.0,3.86
+Arbeitnow,All data roles,9,jobs,20,9,Analytics Engineering + ML Development Tools,8,47,29,2,53.7,3.62
+Arbeitnow,All data roles,9,links,20,2,Lakehouse Engineering + Analytics Engineering,9,59,22,2,40.74,2.44
+Arbeitnow,All data roles,12,jobs,20,9,Analytics Engineering + ML Development Tools,8,47,29,2,53.7,3.62
+Arbeitnow,All data roles,12,links,20,2,Lakehouse Engineering + Analytics Engineering,9,59,22,2,40.74,2.44
+Arbeitnow,Excluding senior titles,5,jobs,14,0,ML Development Tools,4,19,14,1,51.85,3.5
+Arbeitnow,Excluding senior titles,5,links,14,-1,Analytics Engineering,4,23,13,1,48.15,3.25
+Arbeitnow,Excluding senior titles,6,jobs,14,0,ML Development Tools,4,19,14,1,51.85,3.5
+Arbeitnow,Excluding senior titles,6,links,14,-1,Analytics Engineering,4,23,13,1,48.15,3.25
+Arbeitnow,Excluding senior titles,7,jobs,14,4,Cloud Data Warehouses + ML Development Tools,7,29,18,2,66.67,2.57
+Arbeitnow,Excluding senior titles,7,links,14,2,Analytics Engineering + Cloud Data Warehouses,7,33,16,2,59.26,2.29
+Arbeitnow,Excluding senior titles,8,jobs,14,4,Analytics Engineering + ML Development Tools,8,33,18,2,66.67,2.25
+Arbeitnow,Excluding senior titles,8,links,14,4,Analytics Engineering + ML Development Tools,8,33,18,2,66.67,2.25
+Arbeitnow,Excluding senior titles,9,jobs,14,4,Analytics Engineering + ML Development Tools,8,33,18,2,66.67,2.25
+Arbeitnow,Excluding senior titles,9,links,14,0,Lakehouse Engineering + Analytics Engineering,9,40,14,2,51.85,1.56
+Arbeitnow,Excluding senior titles,12,jobs,14,4,Analytics Engineering + ML Development Tools,8,33,18,2,66.67,2.25
+Arbeitnow,Excluding senior titles,12,links,14,0,Lakehouse Engineering + Analytics Engineering,9,40,14,2,51.85,1.56
+Arbeitnow,Explicit entry-level,5,jobs,2,0,Analytics Engineering,4,6,2,1,33.33,0.5
+Arbeitnow,Explicit entry-level,5,links,2,0,Analytics Engineering,4,6,2,1,33.33,0.5
+Arbeitnow,Explicit entry-level,6,jobs,2,0,Analytics Engineering,4,6,2,1,33.33,0.5
+Arbeitnow,Explicit entry-level,6,links,2,0,Analytics Engineering,4,6,2,1,33.33,0.5
+Arbeitnow,Explicit entry-level,7,jobs,2,0,Analytics Engineering + Cloud Data Warehouses,7,8,2,2,33.33,0.29
+Arbeitnow,Explicit entry-level,7,links,2,0,Analytics Engineering + Cloud Data Warehouses,7,8,2,2,33.33,0.29
+Arbeitnow,Explicit entry-level,8,jobs,2,0,Analytics Engineering + ML Development Tools,8,10,2,2,33.33,0.25
+Arbeitnow,Explicit entry-level,8,links,2,0,Analytics Engineering + ML Development Tools,8,10,2,2,33.33,0.25
+Arbeitnow,Explicit entry-level,9,jobs,2,0,Analytics Engineering + ML Development Tools,8,10,2,2,33.33,0.25
+Arbeitnow,Explicit entry-level,9,links,2,0,Analytics Engineering + ML Development Tools,8,10,2,2,33.33,0.25
+Arbeitnow,Explicit entry-level,12,jobs,2,0,Analytics Engineering + ML Development Tools,8,10,2,2,33.33,0.25
+Arbeitnow,Explicit entry-level,12,links,2,0,Analytics Engineering + ML Development Tools,8,10,2,2,33.33,0.25
+Arbeitnow,EU location cue,5,jobs,12,0,ML Development Tools,4,17,12,1,48.0,3.0
+Arbeitnow,EU location cue,5,links,12,0,ML Development Tools,4,17,12,1,48.0,3.0
+Arbeitnow,EU location cue,6,jobs,12,0,ML Development Tools,4,17,12,1,48.0,3.0
+Arbeitnow,EU location cue,6,links,12,0,ML Development Tools,4,17,12,1,48.0,3.0
+Arbeitnow,EU location cue,7,jobs,12,3,Cloud Data Warehouses + ML Development Tools,7,24,15,2,60.0,2.14
+Arbeitnow,EU location cue,7,links,12,3,Cloud Data Warehouses + ML Development Tools,7,24,15,2,60.0,2.14
+Arbeitnow,EU location cue,8,jobs,12,3,Analytics Engineering + ML Development Tools,8,27,15,2,60.0,1.88
+Arbeitnow,EU location cue,8,links,12,3,Analytics Engineering + ML Development Tools,8,27,15,2,60.0,1.88
+Arbeitnow,EU location cue,9,jobs,12,3,Analytics Engineering + ML Development Tools,8,27,15,2,60.0,1.88
+Arbeitnow,EU location cue,9,links,12,1,Lakehouse Engineering + ML Development Tools,9,30,13,2,52.0,1.44
+Arbeitnow,EU location cue,12,jobs,12,3,Analytics Engineering + ML Development Tools,8,27,15,2,60.0,1.88
+Arbeitnow,EU location cue,12,links,12,1,Lakehouse Engineering + ML Development Tools,9,30,13,2,52.0,1.44
+EuroJobs.ai,All data roles,5,jobs,112,0,Lakehouse Engineering,5,200,112,1,37.33,22.4
+EuroJobs.ai,All data roles,5,links,112,0,Lakehouse Engineering,5,200,112,1,37.33,22.4
+EuroJobs.ai,All data roles,6,jobs,112,13,Cloud Data Warehouses + Streaming Technologies,6,214,125,2,41.67,20.83
+EuroJobs.ai,All data roles,6,links,112,13,Cloud Data Warehouses + Streaming Technologies,6,214,125,2,41.67,20.83
+EuroJobs.ai,All data roles,7,jobs,112,13,Cloud Data Warehouses + Streaming Technologies,6,214,125,2,41.67,20.83
+EuroJobs.ai,All data roles,7,links,112,-6,Analytics Engineering + Cloud Data Warehouses,7,217,106,2,35.33,15.14
+EuroJobs.ai,All data roles,8,jobs,112,33,Lakehouse Engineering + Cloud Data Warehouses,8,316,145,2,48.33,18.12
+EuroJobs.ai,All data roles,8,links,112,33,Lakehouse Engineering + Cloud Data Warehouses,8,316,145,2,48.33,18.12
+EuroJobs.ai,All data roles,9,jobs,112,35,Lakehouse Engineering + Analytics Engineering,9,301,147,2,49.0,16.33
+EuroJobs.ai,All data roles,9,links,112,33,Lakehouse Engineering + Cloud Data Warehouses,8,316,145,2,48.33,18.12
+EuroJobs.ai,All data roles,12,jobs,112,35,Lakehouse Engineering + Analytics Engineering,9,301,147,2,49.0,16.33
+EuroJobs.ai,All data roles,12,links,112,33,Lakehouse Engineering + Cloud Data Warehouses,8,316,145,2,48.33,18.12
+EuroJobs.ai,Explicit early career,5,jobs,7,0,Lakehouse Engineering,5,15,7,1,26.92,1.4
+EuroJobs.ai,Explicit early career,5,links,7,0,Lakehouse Engineering,5,15,7,1,26.92,1.4
+EuroJobs.ai,Explicit early career,6,jobs,7,1,Platform Engineering + Cloud Data Warehouses,6,15,8,2,30.77,1.33
+EuroJobs.ai,Explicit early career,6,links,7,0,Cloud Data Warehouses + Streaming Technologies,6,16,7,2,26.92,1.17
+EuroJobs.ai,Explicit early career,7,jobs,7,1,Platform Engineering + Cloud Data Warehouses,6,15,8,2,30.77,1.33
+EuroJobs.ai,Explicit early career,7,links,7,0,Analytics Engineering + Cloud Data Warehouses,7,20,7,2,26.92,1.0
+EuroJobs.ai,Explicit early career,8,jobs,7,1,Lakehouse Engineering + Cloud Data Warehouses,8,26,8,2,30.77,1.0
+EuroJobs.ai,Explicit early career,8,links,7,1,Lakehouse Engineering + Cloud Data Warehouses,8,26,8,2,30.77,1.0
+EuroJobs.ai,Explicit early career,9,jobs,7,1,Lakehouse Engineering + Cloud Data Warehouses,8,26,8,2,30.77,1.0
+EuroJobs.ai,Explicit early career,9,links,7,1,Lakehouse Engineering + Cloud Data Warehouses,8,26,8,2,30.77,1.0
+EuroJobs.ai,Explicit early career,12,jobs,7,1,Lakehouse Engineering + Cloud Data Warehouses,8,26,8,2,30.77,1.0
+EuroJobs.ai,Explicit early career,12,links,7,1,Lakehouse Engineering + Cloud Data Warehouses,8,26,8,2,30.77,1.0
+EuroJobs.ai,EU country code,5,jobs,85,0,Lakehouse Engineering,5,150,85,1,40.09,17.0
+EuroJobs.ai,EU country code,5,links,85,0,Lakehouse Engineering,5,150,85,1,40.09,17.0
+EuroJobs.ai,EU country code,6,jobs,85,12,Cloud Data Warehouses + Streaming Technologies,6,171,97,2,45.75,16.17
+EuroJobs.ai,EU country code,6,links,85,12,Cloud Data Warehouses + Streaming Technologies,6,171,97,2,45.75,16.17
+EuroJobs.ai,EU country code,7,jobs,85,12,Cloud Data Warehouses + Streaming Technologies,6,171,97,2,45.75,16.17
+EuroJobs.ai,EU country code,7,links,85,-2,Analytics Engineering + Cloud Data Warehouses,7,172,83,2,39.15,11.86
+EuroJobs.ai,EU country code,8,jobs,85,27,Lakehouse Engineering + Cloud Data Warehouses,8,244,112,2,52.83,14.0
+EuroJobs.ai,EU country code,8,links,85,27,Lakehouse Engineering + Cloud Data Warehouses,8,244,112,2,52.83,14.0
+EuroJobs.ai,EU country code,9,jobs,85,27,Lakehouse Engineering + Cloud Data Warehouses,8,244,112,2,52.83,14.0
+EuroJobs.ai,EU country code,9,links,85,27,Lakehouse Engineering + Cloud Data Warehouses,8,244,112,2,52.83,14.0
+EuroJobs.ai,EU country code,12,jobs,85,27,Lakehouse Engineering + Cloud Data Warehouses,8,244,112,2,52.83,14.0
+EuroJobs.ai,EU country code,12,links,85,27,Lakehouse Engineering + Cloud Data Warehouses,8,244,112,2,52.83,14.0

@@ -1,9 +1,5 @@
 # Athena SQL
 
-The queries in this directory were developed and run in Amazon Athena (Trino/Presto SQL). Some historical scripts include a **CREATE VIEW** followed by an analysis **SELECT**; Athena's console runs **one statement at a time**. Use [`00_execution_order.md`](00_execution_order.md) to choose which block to run.
+The first two files reproduce the DDL and join executed in `src/pipeline.py`. The latter two are additional diagnostic queries for a reviewer, not claimed as executed. Replace `<BATCH>` with the actual AWS Lambda batch identifier from your private S3 run folder. Use Glue Data Catalog database `skillgraph_db`. The table stores one record per source/job/skill or course/skill association, not one row per job advertisement. Filtering by batch is mandatory because the partition is injected. The difference between `job` and `secondary_job` preserves the two acquisition methods; never use their union as a market denominator.
 
-For a fresh account, verify the Glue table names before executing any views. Set the Athena query-result bucket, and edit hardcoded bucket/table references as described in the [reproducibility guide](../docs/10_reproducibility.md).
-
-Do not rerun `CREATE TABLE AS SELECT` into an S3 path already used by a previous snapshot. Use a unique table name **and empty S3 prefix** for each new dated snapshot.
-
-The dated results under [`results/`](../results/) are the verified 29 November 2026 cohort. Re-running these queries on current API data will produce different job counts and possibly a different optimal plan.
+The two actual SELECTs each scanned 240,150 bytes in the final run. The same partition contains both sources and courses, so the two queries scan that partition independently. The Python handler verifies that the SQL anti-join returns exactly the same unique unmatched pairs as its own set calculation; missing rows or duplicate rows cause a failure or a secondary analysis-failed status.
