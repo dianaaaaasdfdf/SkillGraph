@@ -5,8 +5,8 @@
 
 These two files are an **official European Commission ESCO-derived reference** used in SkillGraph.
 
-- `skills_en.csv` — original supplied English skills CSV; the preparation script expects its original header names.
-- `SkillGraph_esco_reference.jsonl` — generated and deduplicated skill-concept reference used by the extraction Lambda; **13,939 concept URIs**.
+- `skills_en.csv` - original English skills CSV; the preparation script expects its original header names.
+- `SkillGraph_esco_reference.jsonl` - generated and deduplicated skill-concept reference used by the extraction Lambda; **13,939 concept URIs**.
 
 The import manifest is in `../manifests/SkillGraph_esco_import_manifest.json`. Recreate the JSONL locally with:
 

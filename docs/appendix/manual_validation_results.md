@@ -1,11 +1,11 @@
-# Manual review findings
+# Preliminary skill review findings
 
 > **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../05_quality.md).
 
 
 **Cohort:** 29 November 2026 · **Population:** 115 candidate advertisements, 680 distinct job–skill links.  
-**Sample:** 30 links from the supplied Athena CSV, ten per predeclared stratum.  
-**Review level:** Assistant inspection of the exported `matched_text` and short `evidence_snippet` only. **Not yet independently verified against all 30 complete job descriptions.**
+**Sample:** 30 links from the exported Athena CSV, ten per predeclared stratum.  
+**Review method:** AI-assisted preliminary review of `matched_text` and short `evidence_snippet` only. No independent human verification of all 30 full advertisements has been completed.
 
 ## Summary
 
@@ -24,7 +24,7 @@ In the sampled **Senior Data Scientist** posting (London), the extractor matched
 
 ### Mention of a tool ≠ explicit recruitment requirement
 
-The assistant's provisional contextual labels for the **29 likely valid mentions** were:
+The provisional contextual labels for the **29 likely valid mentions** were:
 
 | Context visible in excerpt | Count |
 |---|---:|
@@ -39,13 +39,13 @@ These labels establish a major limitation of the current KPI: **it measures job 
 
 ## Files and confirmation protocol
 
-- [`assistant_prelabelled_30_20261129.csv`](../../results/manual_review/assistant_prelabelled_30_20261129.csv): all 30 source excerpts with assistant-proposed labels, contexts and explanations. This file is a reproducible **review aid**, not independent human evidence.
+- [`provisional_labels_30_20261129.csv`](../../results/manual_review/provisional_labels_30_20261129.csv): all 30 source excerpts with AI-assisted suggested labels, contexts and explanations. This file is a reproducible **review aid**, not independent human evidence.
 - [`manual_review_115jobs_for_confirmation.csv`](../../results/manual_review/manual_review_115jobs_for_confirmation.csv): same records, with blank `mention_label`, `mention_context`, `review_note` fields for independent adjudication. Suggested labels are included in separate columns so they can be accepted or corrected.
-- [`assistant_preview_summary.json`](../../results/manual_review/assistant_preview_summary.json): machine-readable counts, source checksum, cohort, denominator and verification status.
+- [`provisional_review_summary.json`](../../results/manual_review/provisional_review_summary.json): machine-readable counts, source checksum, cohort, denominator and verification status.
 - [`sql/17_manual_review_stratified_30.sql`](../../sql/17_manual_review_stratified_30.sql): sampling query.
-- [`src/quality/summarize_manual_review.py`](../../src/quality/summarize_manual_review.py): accepts **independently completed** labelling fields and computes sample-level diagnostics. Do not run it on the assistant's suggestions as though they were independently confirmed.
+- [`src/quality/summarize_manual_review.py`](../../src/quality/summarize_manual_review.py): accepts **independently completed** labelling fields and computes sample-level diagnostics. The suggested labels are not independently confirmed and must not be used as if they were.
 
-To finalize the manual audit, a reviewer should inspect each corresponding full job posting where possible, confirm/correct the proposed labels in the blank fields, and run the summarizer on the completed confirmation CSV. For context-sensitive cases, the full advertisement is especially important. **Never present 29/30 as confirmed extraction precision until this step is complete.**
+To finalize the manual audit, a reviewer should inspect each corresponding full job posting where possible, confirm/correct the proposed labels in the blank fields, and run the summarizer on the completed confirmation CSV. For context-sensitive cases, the full advertisement is especially important. Until this step is completed, 29/30 is a provisional review count, not confirmed precision.
 
 ## Additional tests still useful
 
@@ -53,4 +53,4 @@ Inspect the **three candidate advertisements without detected dictionary skills*
 
 ## Interpretation for the project
 
-The source-data integrity tests passed (112 linked jobs, zero orphan links, zero duplicated job–skill pairs). The current excerpt sample adds evidence of one semantic false positive and substantial variation in the context of valid skill mentions. Together, these support a **credible, transparent data-quality discussion**, but not a validated claim that every one of the 680 relationships represents a hiring requirement.
+The source-data integrity tests passed (112 linked jobs, zero orphan links, zero duplicated job–skill pairs). The current excerpt sample adds evidence of one semantic false positive and substantial variation in the context of valid skill mentions. These checks help identify possible rule errors, but they do not establish that all 680 relationships represent hiring requirements.

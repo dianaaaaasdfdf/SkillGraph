@@ -7,7 +7,7 @@
 
 The **deployed Standard Step Functions workflow** completed a live, two-Lambda run on 29 November 2026 with both `IngestJobs` and `ExtractSkills` succeeding. The ingestion Lambda stored a final master containing **3,026 jobs** and identified **115 preliminary data-role candidates**. The extractor returned **680 distinct job–skill relationships for 112 candidate jobs** and **18 course–skill evidence links**. These outputs agree with subsequent Athena reconciliation for the 115-job cohort: no job–skill orphans or duplicate pairs were reported.
 
-The evidence in this page is based on the **project author's exported Step Functions execution JSON and screenshots**, not a direct download from their AWS account. Public evidence files omit AWS account identifiers, Lambda request IDs, and unrelated HTTP headers.
+This page records the Step Functions execution JSON and screenshots from my November AWS lab. The public evidence files were prepared from the recorded results, with AWS account identifiers, Lambda request IDs and unrelated HTTP headers removed.
 
 ## Workflow evidence and timing
 
@@ -24,7 +24,7 @@ The evidence in this page is based on the **project author's exported Step Funct
 
 The service-integration results show successful AWS Lambda invocations and successful *application-level* results in **this execution**. The deployed state machine still lacks a general business-status Choice guard, so other future returned error payloads would require specific handling.
 
-## Ingestion stage — API → raw/clean S3
+## Ingestion stage - API → raw/clean S3
 
 | Recorded metric | Value |
 |---|---:|
@@ -44,7 +44,7 @@ Verification: `150 + 665 + 649 = 1,464`. An **updated** record means the stored 
 - Raw S3 snapshot: `raw/jobs/batch_20261129T144720007190Z.json`
 - Evidence: [`step_functions_ingestion_payload_20261129.json`](../../results/final_run/step_functions_ingestion_payload_20261129.json)
 
-## Extraction stage — analytical candidates → curated job/course skills
+## Extraction stage - analytical candidates → curated job/course skills
 
 | Recorded metric | Value |
 |---|---:|
@@ -85,7 +85,7 @@ The 12-hour illustrative `MAX_LINKS` plan selected Lakehouse Engineering + Analy
 - The submitted evidence does not yet include query-execution IDs for the two CTAS statements, measured bucket bytes, detailed Glue crawler runtime or a labelled skill-precision audit.
 - Both Parquet snapshots were created manually; the deployed Step Functions workflow does **not** automatically refresh Athena snapshots.
 
-See [`workflow_execution_summary_20261129.json`](../../results/final_run/workflow_execution_summary_20261129.json) for the full recorded run metadata, and [15 — Run evidence](run_evidence.md) for the earlier test history.
+See [`workflow_execution_summary_20261129.json`](../../results/final_run/workflow_execution_summary_20261129.json) for the full recorded run metadata, and [15 - Run evidence](run_evidence.md) for the earlier test history.
 
 ## Measured Lambda resource usage
 

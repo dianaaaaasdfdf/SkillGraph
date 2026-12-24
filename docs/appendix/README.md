@@ -14,6 +14,6 @@ These supplementary files preserve implementation-level evidence without making 
 - [Reproducibility checks](validation_protocol.md)
 - [Manual review: protocol](manual_validation_method.md)
 - [Manual review: provisional findings](manual_validation_results.md)
-- [Assignment requirement traceability](rubric_alignment.md)
+- [November implementation and requirements](rubric_alignment.md)
 
-The latest verified cohort is **115 candidate jobs (29 November 2026)**. Earlier 106-job results used during development must not be mixed with final KPI denominators.
+The final November cohort contains **115 candidate jobs (29 November 2026)**. Earlier 106-job results used during development must not be mixed with final KPI denominators.

@@ -7,7 +7,7 @@
 
 The final AWS execution of 29 November 2026 yielded **115 title-filtered candidate advertisements**, **112 jobs with at least one detected dictionary skill**, and **680 unique job–skill links**. Our automated integrity check found zero orphan or duplicate job–skill pairs. Those checks establish that the data can be joined correctly; they do **not** establish that every skill mention is semantically correct or required by an employer.
 
-**Status: SAMPLE EXPORTED; ASSISTANT PREVIEW ANNOTATIONS PREPARED; HUMAN CONFIRMATION PENDING.** No new extraction precision or recall number is claimed here. The previously identified false positive in the phrase *“spark new ideas”* led to a narrower Spark rule. That historical example is evidence of an error found and corrected; it is **not** a newly audited record from the final cohort.
+I exported the sample. Preliminary labels were suggested with AI assistance. Independent human confirmation is still pending. No new extraction precision or recall number is claimed here. The previously identified false positive in the phrase *“spark new ideas”* led to a narrower Spark rule. That historical example is evidence of an error found and corrected; it is **not** a newly audited record from the final cohort.
 
 ## 25.2 Study design: 30 extracted links, plus unmatched jobs
 
@@ -25,7 +25,7 @@ Separately run [`sql/18_jobs_without_detected_skills.sql`](../../sql/18_jobs_wit
 
 ## 25.3 Manual labelling instructions
 
-The 30-row Athena sample has been exported. Confirm or correct the provisional assistant labels against the full postings where possible, then complete the blank independent review fields in the [annotation template](../../results/manual_review/manual_review_115jobs_template.csv). You may paste the Athena output into that template or add the review columns to the exported CSV. **Do not publish full job descriptions** in a public GitHub repository; preserve a short excerpt and the non-sensitive audit fields, subject to the job board's terms.
+The 30-row Athena sample has been exported. Confirm or correct the provisional labels against the full postings where possible, then complete the blank independent review fields in the [annotation template](../../results/manual_review/manual_review_115jobs_template.csv). You may paste the Athena output into that template or add the review columns to the exported CSV. **Do not publish full job descriptions** in a public GitHub repository; preserve a short excerpt and the non-sensitive audit fields, subject to the job board's terms.
 
 For every sampled link, check the `matched_text` and `evidence_snippet`, and open the original posting when the excerpt is insufficient. Assign:
 
@@ -65,7 +65,7 @@ The project-level **97.4% detection coverage** stays separate from these manual 
 
 If the audit finds a clear new false-positive pattern, describe the rule and the possible effect on ranking/optimization. **Do not silently change the frozen 29 November dataset.** Any rule change requires a new run, data-quality comparison and a **new dated snapshot**. Otherwise, preserve the original 115-job results and present the audit as a limitation or robustness check.
 
-We should not finalize the quality subsection as 'validated extraction accuracy' until a completed annotated sample and its calculations are available. A blank template or unrun SQL is not validation evidence.
+Extraction accuracy cannot be reported until the independent review is completed and its results are calculated.
 
 ## 25.6 Reproduction checklist
 
@@ -78,4 +78,4 @@ We should not finalize the quality subsection as 'validated extraction accuracy'
 
 ## 25.7 Recorded sample review (29 November 2026)
 
-See [Chapter 26](manual_validation_results.md). The supplied CSV contained 30 distinct job–skill links split equally among the three design strata. The excerpt-only assistant preview identified one clear false positive for figurative “deep learning,” and made 29 provisional true-mention suggestions. It is **not** a completed independent human audit or a population precision measurement. The two CSV files in `results/manual_review/` preserve the audit trail and provide a confirmation template.
+See [Preliminary review findings](manual_validation_results.md). The exported CSV contained 30 distinct job–skill links split equally among the three design strata. The AI-assisted excerpt review identified one clear false positive for figurative “deep learning,” and made 29 provisional true-mention suggestions. It is **not** a completed independent human audit or a population precision measurement. The two CSV files in `results/manual_review/` preserve the audit trail and provide a confirmation template.

@@ -19,7 +19,7 @@
     "candidate_jobs": 115,
     "query_execution_id": null,
     "creation_timestamp_utc": null,
-    "verification_source": "Athena query result shared by project author"
+    "verification_source": "Recorded Athena query result"
   },
   "optimization_snapshot": {
     "table": "skillgraph_db.sg_optimization_snapshot_20261129_final",
@@ -29,7 +29,7 @@
     "objectives": 2,
     "query_execution_id": null,
     "creation_timestamp_utc": null,
-    "verification_source": "Athena query result confirmed by project author"
+    "verification_source": "Recorded Athena validation result"
   },
   "scheduler_status": "Disabled (not automatically running)",
   "limitations": [

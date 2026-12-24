@@ -1,4 +1,4 @@
-# 11. References and use of GenAI
+# 11. References and AI assistance
 
 ## Data sources and methods
 
@@ -29,7 +29,9 @@ I used AI to understand AWS errors and analyse the results during implementation
 AI helped me with:
 
 - Planning the AWS architecture and adding the EventBridge scheduler.
+- Drafting and refining Python pipeline code and SQL queries, including the six manual Athena validation queries.
 - Troubleshooting deployment, source access and execution errors.
 - Preparing software tests, structuring the GitHub documentation and explaining the results.
+- Suggesting preliminary labels for the November 30-link excerpt sample. These were AI-assisted suggestions; no independent human confirmation is recorded.
 
 The workshop topics and teaching-hour budgets are hypothetical scenarios defined for the decision model. Small fictional examples were also used in the software unit tests, but these were not included in the live data or KPI calculations.

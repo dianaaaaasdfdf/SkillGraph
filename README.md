@@ -134,7 +134,7 @@ The AWS setup and execution instructions are explained in the [implementation se
 
 ## AI assistance
 
-I used AI to help develop and debug the pipeline, interpret the AWS and SQL outputs, prepare tests and organise the project documentation. I ran the pipeline in my AWS lab and used the actual exported results for the analysis. No synthetic job advertisements or course records were used in the reported KPIs. See [AI assistance and references](docs/11_references.md#ai-assistance) for more details.
+[Details of AI assistance during the project](docs/11_references.md#ai-assistance).
 
 ## Conclusion
 

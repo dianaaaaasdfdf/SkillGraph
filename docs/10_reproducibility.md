@@ -1,4 +1,4 @@
-# 10 — Reproducibility and testing guide
+# 10 - Reproducibility and testing guide
 
 > **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](04_implementation.md).
 
@@ -104,7 +104,7 @@ Use the documented deployed two-step Step Functions configuration in [`workflows
 
 After verifying the current patched functions, the state-machine output and failure path, configure EventBridge Scheduler if suitable. The original schedule `skillgraph-daily-pipeline` was created but disabled. Monitor Lambda and Step Functions logs; optionally configure a CloudWatch alarm for `ExecutionsFailed`.
 
-## H. What an examiner should be able to inspect
+## H. Available reproduction evidence
 
 - Raw API batch with a timestamp, and corresponding run report.
 - Two source scripts and example invocation inputs.

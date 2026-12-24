@@ -13,4 +13,4 @@ The latest extractor reads the course evidence from S3 at:
 
 A separate original syllabus manifest is stored under `data/manifests/`. Not all classes are guaranteed to have equally detailed sources; see the `source_quality` and `include_for_coverage` fields before interpreting missing evidence.
 
-The complete ESCO reference (13,939 unique concepts) is **not bundled** in this smaller repository draft; use the official European Commission download with `src/reference_prep/SkillGraph_prepare_esco.py` and document the actual release details.
+The ESCO reference (13,939 unique concepts) is stored separately under `data/esco/` and `reference/`. To prepare it from the official European Commission download, use `src/reference_prep/SkillGraph_prepare_esco.py`. The release version is not independently verified.

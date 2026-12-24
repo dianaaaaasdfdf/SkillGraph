@@ -3,7 +3,7 @@
 > **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../03_architecture.md).
 
 
-**Evidence:** the state-machine JSON exported by the project author from AWS Step Functions, uploaded on 29 November 2026 as `skillgraph-workflow.asl.json`. A GitHub-safe version with the AWS account ID redacted is retained at [`workflows/state_machine_deployed_REDACTED.asl.json`](../../workflows/state_machine_deployed_REDACTED.asl.json).
+**Evidence:** the state-machine JSON I exported from AWS Step Functions on 29 November 2026 as `skillgraph-workflow.asl.json`. A GitHub-safe version with the AWS account ID redacted is retained at [`workflows/state_machine_deployed_REDACTED.asl.json`](../../workflows/state_machine_deployed_REDACTED.asl.json).
 
 ## What AWS is actually running
 
@@ -49,7 +49,7 @@ Do not start the workflow with `{}`: `$.ingestion_event` is required and a missi
 4. **Overlap:** An atomic S3 lock protects concurrent **live ingestion writes**, not the entire two-Lambda workflow. A concurrent extraction step could overwrite the `latest` curated objects. The Scheduler remains **disabled**; unattended overlapping workflows have not been validated.
 5. **Manual analytics refresh:** The deployed Step Functions workflow **does not run Glue crawlers, Athena queries, or Parquet CTAS statements**. The two final Parquet snapshots were created manually in Athena after validation.
 6. **No automatic retry:** This is acceptable for a tested coursework prototype because blind retries could interact with ingestion side effects or a stale lock. Production scheduling would require a documented recovery and retry policy.
-7. **Audit status:** The exported ASL has been reviewed; both tasks were green on 29 November and the complete workflow output was supplied. `IngestJobs.Payload` returned HTTP-style `statusCode=200` and body `status=success`; `ExtractSkills.Payload.status=success`. Refer to [23 — Final execution](final_execution.md). Full event-history export is optional.
+7. **Audit status:** The exported ASL has been reviewed; both tasks were green on 29 November and the complete workflow output was recorded. `IngestJobs.Payload` returned HTTP-style `statusCode=200` and body `status=success`; `ExtractSkills.Payload.status=success`. Refer to [23 - Final execution](final_execution.md). Full event-history export is optional.
 
 ## Future robustness option (not deployed)
 

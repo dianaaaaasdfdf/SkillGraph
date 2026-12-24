@@ -25,7 +25,7 @@
 - **Alternative 12h recommendation:** M1 + M4 + M5, 186 links and 73 jobs.
 - **SQL:** `sql/13_snapshot_optimization_115jobs.sql` contains one executable CTAS statement; `sql/15_verify_optimization_snapshot.sql` is the separate validation query.
 
-Both final analytical snapshots are now saved. The Athena query execution IDs and exact UTC creation timestamps must still be exported; the supplied validation totals establish table contents but do not supply those metadata.
+Both November analytical snapshots were saved. The recorded validation totals establish their contents, but the Athena query execution IDs and exact UTC creation timestamps were not preserved.
 
 ## Freeze procedure
 

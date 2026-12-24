@@ -1,9 +1,9 @@
-# 16 — Final AWS validation and evidence-freeze protocol
+# 16 - Final AWS validation and evidence-freeze protocol
 
 > **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](../05_quality.md).
 
 
-**Purpose:** finish one coherent, traceable analytical run. This checklist is designed for the last AWS Academy lab session and should be completed before replacing historical results in the README or creating the final GitHub repository.
+**Purpose:** record how I checked the November pipeline and kept its outputs tied to a single analytical snapshot.
 
 ## A. Environment and deployment
 
@@ -12,7 +12,7 @@
 3. Confirm `skillgraph-daily-pipeline` is **Disabled**. Do **not** enable it merely to prove the schedule was created.
 4. Verify `skillgraph-pipeline` includes the replay dry-run code and `LIVE_LOCK_KEY`. Confirm the configured runtime, timeout and memory. Preserve ZIP exports of the current deployed code.
 
-## B. Final live workflow execution — completed on 29 November at screenshot level
+## B. Final live workflow execution - completed on 29 November at screenshot level
 
 In Step Functions → State machines → `skillgraph-workflow` → **Start execution**, paste:
 
@@ -61,7 +61,7 @@ Check that candidate count and extractor report agree. The updated 29 November A
 
 **Preserve the actual response** under `results/final_run/` using filenames with the execution date. Record the Athena query execution IDs and UTC timestamps.
 
-## D. Freeze one coherent analytical cohort — ranking and optimization completed
+## D. Freeze one coherent analytical cohort - ranking and optimization completed
 
 1. Refresh the view using `sql/02_three_source_comparison.sql` (the view automatically reflects current source rows).
 2. The current skill-demand ranking is recorded in `results/skill_demand_ranking_115jobs_20261129.csv`. Both optimization objectives across five budgets have been rerun using `sql/11_refresh_optimization_both_objectives.sql`; the 10 resulting rows are recorded in `results/optimization_both_objectives_115jobs_20261129.csv`. Co-occurrence figures in the main report remain from the historic 106-job cohort unless recomputed.

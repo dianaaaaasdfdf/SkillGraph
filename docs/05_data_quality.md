@@ -1,4 +1,4 @@
-# 05 — Data quality, validation and evidence controls
+# 05 - Data quality, validation and evidence controls
 
 > **November 2026 project history.** This page describes the earlier version. For the final December implementation, see [the current documentation](05_quality.md).
 
@@ -39,9 +39,9 @@ For the final 29 November cohort, this was `112 / 115 × 100 = 97.4%`. A histori
 
 Take a stratified sample of at least 30 extracted job–skill links, balancing common tools, rare tools and ambiguous words. For each record, inspect the evidence snippet and, when possible, the full description; label it:
 
-- `TRUE_TECHNOLOGY_MENTION` — the named skill/tool is genuinely mentioned.
-- `NOT_RELEVANT_MENTION` — ordinary-language use or misleading context.
-- `UNCERTAIN` — insufficient context or mixed-language description.
+- `TRUE_TECHNOLOGY_MENTION` - the named skill/tool is genuinely mentioned.
+- `NOT_RELEVANT_MENTION` - ordinary-language use or misleading context.
+- `UNCERTAIN` - insufficient context or mixed-language description.
 
 Separately flag whether the mention appears in a **required**, **preferred**, or **general company-description** section. Report precision among reviewed items with counts and examples; do not call this a model-wide precision estimate unless sampling and uncertainty are appropriately handled. For recall, manually annotate job descriptions independently and compare which skills were missed. Keep the manual review CSV and annotation rules in the final repository.
 
@@ -53,7 +53,7 @@ The zero-coverage category is therefore correctly labelled `NEEDS_CURRICULUM_REV
 
 ## 5.5 Data freshness
 
-The latest 29 November workflow and frozen 115-candidate snapshots have been reconciled, while historical 106-candidate figures remain separate. The final submission should include a **run manifest** showing:
+The latest 29 November workflow and frozen 115-candidate snapshots have been reconciled, while historical 106-candidate figures remain separate. The following fields help identify the correct run. Some November query IDs are missing:
 
 - UTC ingestion run ID and raw S3 key.
 - Number of cumulative master jobs and preliminary candidates.
@@ -71,4 +71,4 @@ The candidate sample is a title-filtered set from five API pages, so demand rate
 
 ## 5.6 Final manual review package (sample exported and preliminarily reviewed)
 
-The reproducible sampling SQL, annotation rules and sample-quality calculations are detailed in [Chapter 25 — Manual Skill Audit Protocol](appendix/manual_validation_method.md). It selects 10 examples from each of three risk groups and separately checks the three final-cohort jobs with no extracted dictionary skills. **A 30-link Athena sample has now been exported and provisionally annotated using the supplied evidence snippets.** An assistant excerpt review found 29 likely valid mentions and one clear false positive: “building deep learning about what is most impactful.” Among 29 likely genuine mentions, only 8 were clearly presented as required skills and 2 as preferred skills in the short excerpts; 18 were general technology/role context and 1 was context-unclear. These are provisional labels, not independent human validation. See [Chapter 26 — Review Findings](appendix/manual_validation_results.md) and the confirmation CSV. The 97.4% figure remains detection coverage, not extraction accuracy.
+The reproducible sampling SQL, annotation rules and sample-quality calculations are detailed in [Manual review protocol](appendix/manual_validation_method.md). It selects 10 examples from each of three risk groups and separately checks the three final-cohort jobs with no extracted dictionary skills. I exported a 30-link Athena sample for a preliminary AI-assisted review of the short text excerpts. The suggested labels indicated 29 likely valid mentions and one clear false positive: “building deep learning about what is most impactful.” Among 29 likely genuine mentions, only 8 were clearly presented as required skills and 2 as preferred skills in the short excerpts; 18 were general technology/role context and 1 was context-unclear. These are provisional labels, not independent human validation. See [Preliminary review findings](appendix/manual_validation_results.md) and the confirmation CSV. The 97.4% figure remains detection coverage, not extraction accuracy.

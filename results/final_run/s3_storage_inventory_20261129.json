@@ -1,6 +1,6 @@
 {
   "measurement_date": "2026-11-29",
-  "source": "AWS CloudShell CLI, user-supplied terminal output",
+  "source": "Recorded AWS CloudShell CLI output",
   "command": "aws s3 ls s3://skillgraph-lsda-2026/ --recursive --summarize | tail -n 2",
   "bucket": "skillgraph-lsda-2026",
   "region": "us-east-1",
