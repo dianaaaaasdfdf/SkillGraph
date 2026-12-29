@@ -1,5 +1,7 @@
 # Results and execution evidence
 
+For the separate 29 December curriculum extensibility validation, see [dynamic registration results](../docs/09_dynamic_curriculum.md). The original analytical snapshot has not been overwritten.
+
 The files in this folder document the final scheduled AWS run on 24 December 2026. The HTML dashboard is the original generated file. The report and run history contain the actual aggregate results, timestamps, trigger names and status. I removed the private batch, query and scheduler delivery identifiers before sharing the JSON files.
 
 | File | What it shows |
