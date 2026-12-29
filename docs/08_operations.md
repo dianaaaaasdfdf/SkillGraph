@@ -35,6 +35,10 @@ The final multi-source workflow started at 16:59:46.086 UTC and finished at 17:0
 
 The last two scheduled tests also ran the dashboard and multi-source analysis successfully. All five executions, including the intentional failure, are recorded in [run_history.json](../results/run_history.json) and [execution_history.csv](../results/execution_history.csv). This demonstrates repeatability of the tested pipeline, rather than long-term service uptime.
 
+### Later validation (29 December 2026)
+
+Additional successful one-time scheduler tests verified the post-cleanup pipeline, dynamic course registration and hash-bound human approval. See [the separate 29 December validation](09_dynamic_curriculum.md). These do not demonstrate consecutive daily runs.
+
 ### Failure handling
 
 I intentionally raised a ValueError at the beginning of a test execution to check how failures are handled. The workflow returned FAILED and wrote `failure.json` with the error type. I confirmed that the earlier successful run was still available because each execution has its own S3 folder and the handler avoids overwriting existing objects.
