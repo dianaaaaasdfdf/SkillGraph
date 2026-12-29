@@ -4,19 +4,22 @@
 
 ```mermaid
 flowchart LR
-   A[Arbeitnow JSON] --> L[Lambda Python 3.12]
-   B[EuroJobs.ai JSON] --> L
-   C[Public course pages] --> L
-   D[S3 curriculum and ESCO] --> L
-   S[EventBridge Scheduler] --> W[Step Functions Standard]
-   W --> L
-   W --> M[CloudWatch alarms]
-   L --> R[S3 raw and reference snapshots]
-   L --> F[S3 batch facts]
-   F --> G[Glue Data Catalog]
-   G --> Q[Athena SQL]
-   Q --> L
-   L --> H[S3 HTML and JSON results]
+    S["EventBridge<br/>Daily 09:00 Europe/Berlin"] --> W["Step Functions<br/>RunPilot"]
+    W --> L["Lambda · Python 3.12<br/>Ingest · validate · match · optimize"]
+    W -. "execution metrics" .-> M["CloudWatch alarms"]
+    A["Arbeitnow API"] --> L
+    B["EuroJobs.ai API"] --> L
+    C["Corvinus public course pages"] --> L
+    D["Private S3<br/>Syllabuses, registry, ESCO, curated evidence"] --> L
+    V["Curriculum reviewer"] -->|Version-specific approval| D
+    L -->|Separate batch| F["S3 JSONL facts and raw snapshots"]
+    G["Glue Data Catalog<br/>Schema and partition projection"] -. "metadata" .-> Q["Athena SQL"]
+    F -->|Query data| Q
+    Q -->|Reconciled results| L
+    L --> H["S3 HTML dashboard and JSON report"]
+    H -->|Snapshot export / manual import| P["Power BI Desktop"]
+    H --> U["Programme director and career services"]
+    P --> U
 ```
 
 I deployed the final workflow and Lambda function under the name `skillgraph-pilot-v4` in the us-east-1 region. The Standard Step Functions workflow contains one Task called `RunPilot`, with a 615-second timeout. The Lambda function has 1,024 MB of memory and a 600-second timeout. The stages in the diagram all run sequentially inside this function. EventBridge passes the scheduler name, scheduled timestamp and execution ID to the workflow.
@@ -39,7 +42,7 @@ I chose a serverless architecture because the pipeline needs to run periodically
 2. Lambda collects the Arbeitnow JSON pages and stores the original API responses.
 3. It validates the records, removes duplicates and identifies relevant job titles.
 4. It reads the course evidence and ESCO reference, records their hashes and stores a copy for the run.
-5. It checks the public syllabus pages, processes available registered course files from S3 and checks the review inbox. Approvals must match the document hash.
+5. It checks the public syllabus pages, processes available registered course files from S3, discovers new private S3 registrations and checks the review inbox. Approvals must match the document hash.
 6. It matches keywords in the primary job descriptions and course evidence, then collects EuroJobs records and maps the skill tags separately.
 7. It stores the combined skill records as JSONL in a partition specific to the Lambda request ID. Athena runs the join separately for each job source, and Python checks the resulting unmatched pairs.
 8. It calculates the KPIs, skill combinations, job-group comparisons, changes between snapshots and workshop options. The results are saved as HTML and JSON.
@@ -70,11 +73,13 @@ clean/courses/skill_evidence/SkillGraph_course_skill_evidence_v2_verified.jsonl
 clean/esco/reference/SkillGraph_esco_reference.jsonl
 skillgraph_pilot_v4/
   syllabus-documents/         private registered source files
+  course-registry/            dynamic registration metadata (29 Dec update)
   document-versions/         course code/hash/format
   inbox/                     optional course-code.txt materials for screening
   approved/                  version-bound human approvals
   runs/<batch>/
     start.json, raw.json, syllabus.jsonl, esco.jsonl
+    course_registry.json       registry and validation errors (29 Dec update)
     sources.json, approved.json, review.json, quality.json
     job_matches.json, course_matches.json
     eurojobs_raw.json, eurojobs_normalized.json, eurojobs_skill_links.json
