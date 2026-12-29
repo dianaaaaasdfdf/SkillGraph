@@ -15,6 +15,7 @@ This is the documentation index for the final December 2026 version.
 | [09 Costs](09_costs.md) | Measured performance, estimated operating costs and scalability |
 | [10 Limitations](10_limitations_rubric.md) | Future development and project requirements |
 | [11 References](11_references.md) | Sources, pricing documentation and AI assistance |
+| [Dynamic curriculum extension](09_dynamic_curriculum.md) | December 29 live validation, onboarding and human approval |
 | [12 Athena validation](12_athena_validation.md) | Six executed queries, screenshots, result tables and interpretation |
 
 The full project overview is in the [main README](../README.md).
