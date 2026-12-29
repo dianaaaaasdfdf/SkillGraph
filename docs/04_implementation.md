@@ -10,7 +10,9 @@ I started SkillGraph in November 2026 to explore how university course content a
 4. Calculated job demand, documented curriculum coverage, skill combinations, role and seniority segments, and workshop options. The pipeline generates an HTML dashboard and JSON report.
 5. Tested the workflow manually, used three one-time scheduler triggers, enabled the daily schedule and deliberately triggered a failure to check that successful reports remain intact. Multi-day operation has not been observed.
 
-The `src/` folder contains the pipeline, and the repository includes the exported results and offline validation tests. The checksums in `src/CODE_SHA256.txt` identify the exact [deployed Python source](https://github.com/dianaaaaasdfdf/SkillGraph/tree/29b85ba4198399191521fce297c47d37357d44aa/src) used to produce the recorded AWS evidence. The code was subsequently reformatted for readability without changing its parsed Python structure. All 15 unit tests and the result consistency checks passed after formatting. The formatted files have not been redeployed to AWS.
+The `src/` folder contains the pipeline, and the repository includes the exported results and offline validation tests. The checksums in `src/CODE_SHA256.txt` identify the exact [deployed Python source](https://github.com/dianaaaaasdfdf/SkillGraph/tree/29b85ba4198399191521fce297c47d37357d44aa/src) used to produce the recorded AWS evidence. The code was subsequently reformatted for readability without changing its parsed Python structure. All 15 unit tests and the result consistency checks passed after formatting. That statement describes the December 24 snapshot. On 29 December, the dynamic-registration update to `sources.py` was deployed and verified separately. See [dynamic curriculum registration](09_dynamic_curriculum.md) for the updated source, tests and live results.
+
+The 29 December update enables adding new authorized syllabus documents and registering them in S3 without redeploying Lambda for each new subject.
 
 ## Main Python files
 
