@@ -32,6 +32,10 @@ The pipeline uses two job sources, automatically checks the university's public 
 
 The final results use real source data collected on 24 December 2026. The job samples are analysed separately because the two websites supply skills in different ways.
 
+## Curriculum extensibility — 29 December 2026
+
+A separate live AWS test added a ninth curriculum document through S3 registration, without modifying code or redeploying Lambda during onboarding. A subsequent scheduled test integrated one approved course-skill link. See [dynamic curriculum registration and validation](docs/09_dynamic_curriculum.md). The analytical results below remain the original 24 December snapshot.
+
 ## Main results
 
 | Metric | Arbeitnow | EuroJobs.ai |
