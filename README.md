@@ -1,149 +1,145 @@
-# SkillGraph: Connecting university skills with the job market
+# SkillGraph | Labour-market intelligence for curriculum decisions
 
-**Large Scale Data Architecture - final project**  
-Data Science in Business, Corvinus University of Budapest  
-December 2026
+**Large Scale Data Architecture · Final project**  
+Data Science in Business · Corvinus University of Budapest · December 2026
 
-## About the project
+[![Offline repository validation](https://github.com/dianaaaaasdfdf/SkillGraph/actions/workflows/checks.yml/badge.svg)](https://github.com/dianaaaaasdfdf/SkillGraph/actions/workflows/checks.yml)
 
-As a Data Science in Business student, I wanted to see how closely the skills we study match what employers are looking for. After reading job advertisements and course materials, I realised that comparing them manually would take a lot of time, especially as job requirements change.
+[Architecture](#architecture) · [Results](#analytical-results--24-december) · [Live validation](#live-validation--29-december) · [Power BI](powerbi/README.md) · [Implementation](docs/04_implementation.md) · [Full documentation](docs/README.md)
 
-I developed SkillGraph to make this comparison easier. It collects live job advertisements, identifies the skills mentioned, compares them with available course evidence and evaluates possible short workshops. The intended users are programme directors, course coordinators, students and career services.
+## What SkillGraph does
 
-The pipeline uses two job sources, automatically checks the university's public syllabus pages, processes available course documents and runs on a daily schedule.
+As a Data Science in Business student, I wanted to understand how university course content aligns with changing employer demand. SkillGraph turns live job advertisements and available curriculum evidence into actionable curriculum review priorities and budget-constrained workshop recommendations.
 
-## Project objectives
-
-- Collect and clean live job advertisements automatically.
-- Identify frequently mentioned skills and compare the results across two job sources.
-- Check whether those skills are documented in the selected university courses.
-- Analyse relevant job groups, including junior and internship advertisements.
-- Compare workshop combinations within a limited teaching-hour budget.
-- Run the process on a schedule and keep the results of each execution.
-
-## Data used in the final version
-
-| Source | Purpose |
+| Decision | How SkillGraph supports it |
 |---|---|
-| Arbeitnow | Job descriptions and skill extraction |
-| EuroJobs.ai | Additional job advertisements, provider skill tags, country and seniority information |
-| Corvinus University | Available course documents and selected course skill evidence |
-| European Commission ESCO | A reference vocabulary containing 13,939 skill concepts |
+| Which skills are employers requesting? | Demand rates, source comparisons and explicit early-career cohorts |
+| Which skills should the programme review? | Matches between job-skill links and documented course evidence |
+| Which skills tend to appear together? | Co-occurrence counts and Jaccard similarity |
+| Which short workshops should be prioritized? | Exhaustive comparison of feasible single- and two-workshop portfolios under a teaching-hour budget |
 
-The final results use real source data collected on 24 December 2026. The job samples are analysed separately because the two websites supply skills in different ways.
+The intended users are programme directors, course coordinators, students and career services.
 
-## Curriculum extensibility — 29 December 2026
+## Analytical results — 24 December
 
-A separate live AWS test added a ninth curriculum document through S3 registration, without modifying code or redeploying Lambda during onboarding. A subsequent scheduled test integrated one approved course-skill link. See [dynamic curriculum registration and validation](docs/09_dynamic_curriculum.md). The analytical results below remain the original 24 December snapshot.
-
-## Main results
+These are the **recorded analytical snapshot**, not continuously refreshed market statistics.
 
 | Metric | Arbeitnow | EuroJobs.ai |
 |---|---:|---:|
-| Retrieved records | 1,500 | 300 |
-| Unique source records | 1,500 | 300 |
-| Relevant advertisements after title filtering | 54 | 300 |
-| Advertisements with at least one identified skill | 54 (100%) | 263 (87.67%) |
+| Retrieved / unique records | 1,500 / 1,500 | 300 / 300 |
+| Relevant advertisements | 54 | 300 |
+| Ads with at least one identified skill | 54 (100%) | 263 (87.67%) |
 | All job-skill links | 323 | 1,084 |
-| Technology links with documented course evidence | 109 / 229 (47.60%) | 510 / 1,084 (47.05%) |
+| Documented technology links | 109 / 229 (47.60%) | 510 / 1,084 (47.05%) |
 | Technology links requiring further review | 52.40% | 52.95% |
-| Explicit junior, internship or entry-level indicators | 6 | 26 |
-| Best workshop reach (12-hour limit, maximum two workshops) | 29 / 54 (53.70%) | 147 / 300 (49.00%) |
+| Explicit early-career indicators | 6 | 26 |
+| Best workshop reach, 12-hour budget, max 2 workshops | 29 / 54 (53.70%) | 147 / 300 (49.00%) |
 
-Python and SQL were among the most frequently mentioned skills in both samples. Several technologies, including dbt, Databricks and Apache Spark, also appeared regularly but did not have a documented match in the selected course evidence. I would therefore recommend reviewing whether these tools are already covered in more detail and considering them for supplementary workshops.
+**Decision implication:** review technologies such as dbt, Databricks and Apache Spark with curriculum owners. For the 26 explicit early-career EuroJobs advertisements, an eight-hour Lakehouse Engineering + Cloud Data Warehouses portfolio reaches **8 advertisements (30.77%)**; the six-hour scenario reaches the same number with different portfolio characteristics.
 
-These percentages refer to documented technology matches, not the percentage of the programme covered. They do not measure employability. My additional Athena query covering all recognized skills found 172/323 (53.25%) for Arbeitnow and 510/1,084 (47.05%) for EuroJobs; it uses a different scope from the technology-only KPI.
+The coverage percentages describe documented links, not the percentage of the curriculum taught or student competency. No documented match is a review signal, not proof of absence. Workshop reach means ads with at least one addressed skill, not job eligibility. The sources use different extraction methods and are not pooled. See [KPI definitions and denominators](docs/06_kpis_results.md) and [optimization](docs/07_decision.md). The separate all-recognized-skill Athena comparison yielded 172/323 (53.25%) for Arbeitnow and 510/1,084 (47.05%) for EuroJobs; it is not the technology-only KPI.
 
-## Pipeline architecture
+## Architecture
 
 ```mermaid
-flowchart TD
-    S[EventBridge Scheduler] --> W[Step Functions Standard]
-    W --> L[AWS Lambda - RunPilot]
-    A[Arbeitnow API] --> L
-    B[EuroJobs.ai API] --> L
-    C[Public Corvinus pages] --> L
-    D[S3 authorised course files and curated evidence] --> L
-    E[S3 ESCO reference] --> L
-    L --> F[S3 versioned run snapshots and facts]
-    F --> G[Glue Data Catalog]
-    G --> Q[Athena SQL anti-joins]
-    Q --> L
-    L --> H[S3 dashboard and KPI report]
-    W --> M[CloudWatch alarms]
+flowchart LR
+    S["EventBridge<br/>Daily 09:00 Europe/Berlin"] --> W["Step Functions<br/>RunPilot"]
+    W --> L["Lambda · Python 3.12<br/>Ingest · validate · match · optimize"]
+    W -. "execution metrics" .-> M["CloudWatch alarms"]
+    A["Arbeitnow API"] --> L
+    B["EuroJobs.ai API"] --> L
+    C["Corvinus public course pages"] --> L
+    D["Private S3<br/>Syllabuses, registry, ESCO, curated evidence"] --> L
+    V["Curriculum reviewer"] -->|Version-specific approval| D
+    L -->|Separate batch| F["S3 JSONL facts and raw snapshots"]
+    G["Glue Data Catalog<br/>Schema and partition projection"] -. "metadata" .-> Q["Athena SQL"]
+    F -->|Query data| Q
+    Q -->|Reconciled results| L
+    L --> H["S3 HTML dashboard and JSON report"]
+    H -->|Snapshot export / manual import| P["Power BI Desktop"]
+    H --> U["Programme director and career services"]
+    P --> U
 ```
 
-EventBridge starts the Step Functions workflow, which invokes one Lambda function. The function collects and processes the data, stores it in S3, runs Athena SQL and generates the report. The diagram shows the main processing stages, all of which run inside the same Lambda task.
+The deployed AWS workflow has **one Lambda task** orchestrated by Step Functions. The processing stages are internal Python logic, not separate Lambda functions. Glue supplies the external table metadata; Athena queries S3 facts. Power BI uses the recorded CSV snapshot and does not have scheduled Power BI Service refresh.
 
-I tested three successful automatic scheduler triggers and one intentional failure. The daily schedule was enabled for 09:00 Europe/Berlin. The final scheduled workflow completed in approximately 62 seconds. These tests demonstrate that the pipeline can run without manually starting it; continuous multi-day operation was not tested in the learner lab.
-
-## Documentation
-
-1. [Business problem and stakeholders](docs/01_business_case.md)
-2. [Data sources and collection](docs/02_sources.md)
-3. [AWS architecture and data model](docs/03_architecture.md)
-4. [Implementation and reproduction](docs/04_implementation.md)
-5. [Data cleaning and quality checks](docs/05_quality.md)
-6. [KPIs, findings and interpretation](docs/06_kpis_results.md)
-7. [Workshop optimization and recommendations](docs/07_decision.md)
-8. [Scheduler, monitoring and execution evidence](docs/08_operations.md)
-9. [AWS costs and scalability](docs/09_costs.md)
-10. [Limitations, future work and assessment requirements](docs/10_limitations_rubric.md)
-11. [References and AI assistance](docs/11_references.md)
-12. [Athena SQL analysis and screenshots](docs/12_athena_validation.md)
-
-## Power BI report
-
-I also built an interactive Power BI report from the saved AWS and Athena data. It includes four pages: labour-market overview, curriculum alignment, skill relationships and workshop optimization. [Download the PBIX report and see the model and refresh notes](powerbi/README.md). Power BI uses the recorded CSV snapshot; its refresh is not scheduled in Power BI Service.
-
-## Results and evidence
-
-After the final scheduled run, I also ran six SQL queries in Athena to check the counts, compare job demand, identify curriculum review priorities, find skill combinations and reproduce the workshop rankings. The SQL, actual console screenshots and downloadable result tables are included in [my Athena analysis](docs/12_athena_validation.md). These are separate checks of the same saved batch, not extra scheduled workflow stages.
-
-- [HTML dashboard](results/dashboard.html) - download the file and open it in a browser to view the dashboard.
-- [Final report](results/final_report.json) and [execution history](results/execution_history.csv).
-- [KPI results](results/kpis.csv), [skill comparison](results/cross_source_demand.csv), [skill combinations](results/technology_cooccurrence.csv) and [workshop scenarios](results/workshop_scenarios.csv).
-- [Scheduler configuration](results/scheduler_console_evidence.md), [run history](results/run_history.json) and [data export provenance](results/source_exports_provenance.json).
-- [SQL queries](sql/README.md), [Python source files](src/) and [reference datasets](reference/README.md).
-
-## Repository structure
-
-| Folder | Contents |
+| Source | Collection frequency and method |
 |---|---|
-| [docs/](docs/README.md) | Twelve chapters: business case, implementation, results and validation |
-| [architecture/](architecture/README.md) | AWS pipeline diagram |
-| [src/](src/README.md) | Python pipeline, deployment, analysis and reporting |
-| [reference/](reference/README.md) | ESCO and course evidence used by the pipeline |
-| [sql/](sql/README.md) | Deployed SQL and six manual Athena validation queries |
-| [results/](results/README.md) | Report, dashboard, CSVs and execution history |
-| [powerbi/](powerbi/README.md) | Interactive Power BI report and data model notes |
-| [evidence/](evidence/README.md) | Athena console screenshots |
-| [tests/](tests/README.md) | Software tests and result checks |
-| [.github/workflows/](.github/workflows/) | Automated repository checks |
+| [Arbeitnow](docs/02_sources.md) | Daily schedule configured; up to 5 API pages per run; description-based skill rules |
+| [EuroJobs.ai](docs/02_sources.md) | Daily schedule configured; 3 targeted searches, up to 100 ads each; mapped provider tags |
+| Corvinus curriculum | 9 public subject pages checked per run; private registered documents parsed and hash-versioned |
+| ESCO | Pinned English vocabulary (13,939 concepts) read from S3 each run; not independently refreshed daily |
 
-All implementation and analytical results here refer to the December 2026 project.
+Public detailed syllabus retrieval returned **zero verified PDFs** in the tested runs. Private authorised syllabus, introduction and course-requirement documents provide a fallback; no authentication is bypassed. [Data sources and quality](docs/02_sources.md) · [AWS services and data model](docs/03_architecture.md)
 
-## Running the offline checks
+## Live validation — 29 December
 
-The following commands can be run from the repository root without AWS credentials:
+The later tests extend the software without replacing the 24 December analytical snapshot.
+
+| Test stage | Private course documents processed | Newly approved course-skill links | Outcome |
+|---|---:|---:|---|
+| Post-cleanup run | 8 | 0 | Success |
+| Dynamic-registration upgrade | 8 | 0 | Success |
+| New course uploaded and registered | 9 | 0 | Success |
+| Reviewed skill approved | 9 | 1 | Success |
+
+The new subject, **Machine Learning in Practice I**, was registered through private S3 configuration, processed and reviewed without changing Python or redeploying Lambda during onboarding. Machine Learning was approved; a Python mention in recommended literature was withheld.
+
+```mermaid
+flowchart LR
+    A["Syllabus + course JSON"] --> B["S3 registration"]
+    B --> C["Validate document and extract skills"]
+    C --> D["Human review"]
+    D --> E["SHA-256-bound approval"]
+    E --> F["Next run integrates approved evidence"]
+```
+
+The workflow passed manual and one-time scheduled tests, including a deliberate failure on 24 December. A daily 09:00 Europe/Berlin schedule was enabled; consecutive daily operation was **not verified**. The original 24 December scheduled execution took about 62 seconds. See [validation and onboarding instructions](docs/09_dynamic_curriculum.md) and [operations evidence](docs/08_operations.md).
+
+## Explore the deliverables
+
+| Deliverable | Link |
+|---|---|
+| Interactive Power BI report | [PBIX and model / refresh notes](powerbi/README.md) |
+| Original generated HTML dashboard | [Download and open locally](results/dashboard.html) |
+| AWS report and exported results | [Final report](results/final_report.json) · [KPI CSV](results/kpis.csv) · [Cross-source demand](results/cross_source_demand.csv) · [Workshop scenarios](results/workshop_scenarios.csv) |
+| SQL validation | [Six Athena queries, result tables and screenshots](docs/12_athena_validation.md) |
+| Automation and failure isolation | [Execution history](results/execution_history.csv) · [Run history](results/run_history.json) · [Scheduler configuration](results/scheduler_console_evidence.md) |
+| Final requirements and limitations | [Assessment evidence matrix](docs/10_limitations_rubric.md) |
+
+## Reproduce the offline tests
+
+From the repository root, using Python 3.12:
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 python tests/validate_evidence.py
 ```
 
-All 15 unit tests and the result consistency checks passed when the final version was prepared. The unit tests use small fictional examples to test the software, while the actual business results come from live data.
+There are **23 offline unit tests** (15 original and 8 dynamic-registration tests). They use fictional test fixtures; the analytical outputs use real recorded job data. The separate evidence validator checks the original exported results. These commands do not require AWS credentials. [Test documentation](tests/README.md) · [GitHub Actions](https://github.com/dianaaaaasdfdf/SkillGraph/actions)
 
-The AWS setup and execution instructions are explained in the [implementation section](docs/04_implementation.md).
+For AWS setup, deployment and execution, follow [implementation and reproducibility](docs/04_implementation.md). For adding a new subject to an existing deployment, see [dynamic course registration](docs/09_dynamic_curriculum.md).
 
-## AI assistance
+## Navigate the repository
 
-[Details of AI assistance during the project](docs/11_references.md#ai-assistance).
+| Folder | Contents |
+|---|---|
+| [docs/](docs/README.md) | Business case, architecture, data quality, methodology, operations, costs, validation and curriculum extension |
+| [architecture/](architecture/README.md) | AWS and human-review data flow |
+| [src/](src/README.md) | Python processing, deployment, source configuration and reporting |
+| [reference/](reference/README.md) | ESCO and curated course evidence metadata |
+| [sql/](sql/README.md) | Integrated fact table, deployed SQL and six manual Athena queries |
+| [results/](results/README.md) | Original December 24 dashboard, reports, CSVs and execution history |
+| [powerbi/](powerbi/README.md) | PBIX report and model notes |
+| [evidence/](evidence/README.md) | Athena console screenshots |
+| [tests/](tests/README.md) | Offline tests and consistency validation |
 
-## Conclusion
+## Limitations and future development
 
-The main achievement of SkillGraph is that it connects data collection with the business decision itself. Rather than only listing popular tools, it also compares them with available curriculum evidence and evaluates how different workshop options may address the identified review areas.
+- Course evidence is incomplete and requires human interpretation; private university documents remain outside public GitHub.
+- The samples are not a representative census of the labour market, and keyword rules were not evaluated against an independently labelled test set.
+- Multi-programme support (e.g. International Business) is a proposed extension: the AWS infrastructure is reusable, but programme-specific occupations, skills, workshops and metrics require adaptation.
+- Longer observation, a more robust source catalogue, least-privilege roles and improved failure handling would be useful next steps.
 
-The main limitation is access to complete university syllabuses. The pipeline automatically checks public pages and processes eight available authorised course documents, but some university files are unpublished or require authentication. A full Moodle integration would require permission from the university. The job-market analysis also uses limited samples and does not establish actual student competency or employment outcomes.
+[Costs and scalability](docs/09_costs.md) · [Full limitations](docs/10_limitations_rubric.md) · [References and AI assistance](docs/11_references.md)
 
-The next step would be to collect evidence over a longer period, work with course coordinators to verify more skill mappings and extend the same approach to other programmes.
