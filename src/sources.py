@@ -84,12 +84,63 @@ def registry():
     return json.loads(Path(__file__).with_name("source_registry.json").read_text())
 
 
-def extract_registered(code, body):
+def load_course_registry(s3, bucket, root):
+    """Merge validated private S3 registration records with the packaged registry.
+
+    Existing courses cannot be replaced by a registration object. New subjects
+    are private-document inputs; no new public scraping targets are introduced.
+    """
+    base = registry()
+    merged = dict(base)
+    added, errors = [], []
+    prefix = root + "course-registry/"
+    for page in s3.get_paginator("list_objects_v2").paginate(
+        Bucket=bucket, Prefix=prefix
+    ):
+        for obj in page.get("Contents", []):
+            key = obj["Key"]
+            if not key.startswith(prefix) or key == prefix:
+                continue
+            name = key[len(prefix):]
+            if not re.fullmatch(r"[A-Z0-9][A-Z0-9_-]{1,39}\.json", name):
+                errors.append(dict(key=key, error="invalid_registration_filename"))
+                continue
+            code = name[:-5]
+            if code in set(CODES) | set(merged):
+                errors.append(dict(key=key, error="registered_code_already_exists"))
+                continue
+            if len(added) >= 20:
+                errors.append(dict(key=key, error="dynamic_course_limit_20"))
+                continue
+            try:
+                if obj.get("Size", 0) > 16000:
+                    raise ValueError("registration_too_large")
+                body = s3.get_object(Bucket=bucket, Key=key)["Body"].read(16001)
+                if len(body) > 16000:
+                    raise ValueError("registration_too_large")
+                row = json.loads(body)
+                if not isinstance(row, dict) or set(row) != {"code", "course_name", "filename"}:
+                    raise ValueError("invalid_registration_fields")
+                title, filename = row["course_name"], row["filename"]
+                if row["code"] != code:
+                    raise ValueError("code_mismatch")
+                if not isinstance(title, str) or not 5 <= len(title.strip()) <= 200 or not re.search(r"[A-Za-z0-9]{3}", title):
+                    raise ValueError("invalid_course_name")
+                if not isinstance(filename, str) or filename not in {code + ext for ext in (".pdf", ".docx", ".md")}:
+                    raise ValueError("invalid_document_filename")
+                merged[code] = dict(filename=filename, course_name=title.strip(), source_type="registered_syllabus", original_sha256=None)
+                added.append(code)
+            except (ValueError, TypeError, UnicodeError) as exc:
+                errors.append(dict(key=key, error=str(exc) if isinstance(exc, ValueError) else type(exc).__name__))
+    return merged, sorted(added), errors
+
+
+def extract_registered(code, body, course_registry=None):
     from zipfile import ZipFile
     from xml.etree import ElementTree as ET
     from pypdf import PdfReader
 
-    r = registry()[code]
+    r = (course_registry if course_registry is not None else registry())[code]
     ext = Path(r["filename"]).suffix
     if len(body) > 8000000:
         raise ValueError("oversize")
@@ -120,9 +171,9 @@ def extract_registered(code, body):
     normalize = lambda v: re.sub(r"[^a-z0-9]+", " ", v.casefold()).strip()
     title = normalize(r["course_name"]).split(" project course")[0]
     if len(text) < 300 or not (
-        digest == r["original_sha256"]
+        digest == r.get("original_sha256")
         or code in text.upper()
-        or title in normalize(text)
+        or (title and title in normalize(text))
     ):
         raise ValueError("document identity not confirmed")
     hits = []
@@ -250,10 +301,16 @@ def enrich(s3, bucket, root, put, path, evidence, meta):
         else:
             row["version"] = "first_seen"
 
+    course_registry, dynamic_codes, registry_errors = load_course_registry(s3, bucket, root)
+    put(path + "course_registry.json", dict(
+        dynamic_courses=dynamic_codes, errors=registry_errors, courses=course_registry
+    ))
+    meta.update(dynamic_courses=len(dynamic_codes), registry_errors=len(registry_errors))
     rows = scan(save)
+    rows.extend(dict(code=code, status="private_document_missing", public_status="not_requested") for code in dynamic_codes)
     found = {row["code"] for row in rows if row["status"] == "review"}
     prefix = root + "syllabus-documents/"
-    names = {r["filename"]: code for code, r in registry().items()}
+    names = {r["filename"]: code for code, r in course_registry.items()}
     public_status = {row["code"]: row["status"] for row in rows}
     for page in s3.get_paginator("list_objects_v2").paginate(
         Bucket=bucket, Prefix=prefix
@@ -261,11 +318,16 @@ def enrich(s3, bucket, root, put, path, evidence, meta):
         for obj in page.get("Contents", []):
             key = obj["Key"]
             code = names.get(key[len(prefix) :])
-            if not code or code in found or obj.get("Size", 0) > 8000000:
+            if not code or code in found:
+                continue
+            if obj.get("Size", 0) > 8000000:
+                for row in rows:
+                    if row["code"] == code:
+                        row["private_document_status"] = "oversize"
                 continue
             raw = s3.get_object(Bucket=bucket, Key=key)["Body"].read()
             try:
-                item = extract_registered(code, raw)
+                item = extract_registered(code, raw, course_registry)
             except Exception:
                 for row in rows:
                     if row["code"] == code:
@@ -273,7 +335,7 @@ def enrich(s3, bucket, root, put, path, evidence, meta):
                 continue
             save(item, raw)
             item["source"] = "s3://" + bucket + "/" + key
-            item["public_status"] = public_status[code]
+            item["public_status"] = "not_requested" if code in dynamic_codes else public_status[code]
             rows = [row for row in rows if row["code"] != code] + [item]
             found.add(code)
     put(path + "sources.json", rows)
@@ -284,11 +346,20 @@ def enrich(s3, bucket, root, put, path, evidence, meta):
         sources_checked=len(rows),
         source_status=(
             "complete"
-            if len(good) == len(CODES)
+            if len(good) == len(set(CODES) | set(dynamic_codes))
             else "partial" if good else "unavailable"
         ),
     )
     approved = []
+    # Avoid adding the same canonical course-skill twice (duplicate approvals
+    # or a skill already present in the curated baseline).
+    seen_approved = {
+        (e["course_id"], rule["name"])
+        for e in evidence if str(e.get("include_for_coverage", False)).lower() == "true"
+        for rule in RULES
+        if str(e.get("skill_phrase") or "").strip().casefold()
+        in {phrase.strip().casefold() for phrase in rule["courses"]}
+    }
     for page in s3.get_paginator("list_objects_v2").paginate(
         Bucket=bucket, Prefix=root + "approved/"
     ):
@@ -304,10 +375,13 @@ def enrich(s3, bucket, root, put, path, evidence, meta):
                 ):
                     continue
                 for hit in row["hits"]:
-                    if hit["skill"] in approval["skills"]:
+                    pair = (row["code"], hit["skill"])
+                    if hit["skill"] in approval["skills"] and pair not in seen_approved:
+                        seen_approved.add(pair)
                         approved.append(
                             dict(
                                 course_id=row["code"],
+                                course_name=course_registry.get(row["code"], {}).get("course_name", ""),
                                 skill_phrase=hit["skill"],
                                 evidence_source=row["source"],
                                 evidence_page=hit["page"],
