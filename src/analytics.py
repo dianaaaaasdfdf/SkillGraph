@@ -1,12 +1,11 @@
 from collections import Counter, defaultdict
 from itertools import combinations
 from datetime import datetime, timezone
-
-
+#dictinoary of eligible ads
 def stats(jobs, job_links, course_links, scenarios):
     eligible = {x["job_id"]: x for x in jobs if x["candidate_flag"]}
-    pairs = {(x["job_id"], x["skill_name"]) for x in job_links}
-    documented = {x["skill_name"] for x in course_links}
+    pairs = {(x["job_id"], x["skill_name"]) for x in job_links}#set of unique ads-skill pairs
+    documented = {x["skill_name"] for x in course_links} #skills included in syllabus
     tech = set(
         (
             "Python SQL|Apache Spark|Databricks|AWS|Azure|dbt|Airflow|Docker|Power BI|Tableau|Git|Snowflake|BigQuery|Google Cloud|Kubernetes|PyTorch|TensorFlow|Terraform|Kafka|Hadoop|PostgreSQL|Scala|Looker|R Programming"
@@ -14,8 +13,8 @@ def stats(jobs, job_links, course_links, scenarios):
         .replace("Python SQL", "Python|SQL")
         .split("|")
     )
-    counts = Counter(s for _, s in pairs)
-    n = len(eligible)
+    counts = Counter(s for _, s in pairs) #distinct ads-skill pair for each skill
+    n = len(eligible) #all eligible ads
     pct = lambda num, den: round(100 * num / den, 2) if den else None
     rank = [
         dict(
@@ -30,18 +29,18 @@ def stats(jobs, job_links, course_links, scenarios):
         )
         for s, a in sorted(counts.items(), key=lambda p: (-p[1], p[0]))
     ]
-    all_tech = sum(counts[s] for s in tech)
-    covered = sum(counts[s] for s in tech & documented)
-    job_skills = defaultdict(set)
+    all_tech = sum(counts[s] for s in tech) #tecnhology related ads-skill
+    covered = sum(counts[s] for s in tech & documented) #both in docs and in tecnhology catalogue
+    job_skills = defaultdict(set) #skill by job id
     for job, s in pairs:
         job_skills[job].add(s)
     co = Counter(
         pair
         for skills in job_skills.values()
-        for pair in combinations(sorted(skills & tech), 2)
+        for pair in combinations(sorted(skills & tech), 2) #pairs of technology
     )
     cooccurrence = [
-        dict(a=a, b=b, both=cnt, jaccard_pct=pct(cnt, counts[a] + counts[b] - cnt))
+        dict(a=a, b=b, both=cnt, jaccard_pct=pct(cnt, counts[a] + counts[b] - cnt)) #jaccard similiarity:
         for (a, b), cnt in sorted(co.items(), key=lambda x: (-x[1], x[0]))
     ]
     loc = Counter(
@@ -73,10 +72,8 @@ def stats(jobs, job_links, course_links, scenarios):
         skill_demand=rank,
         location_labels=loc,
         cooccurrence=cooccurrence,
-        workshop_scenarios=scenarios,
-    )
-
-
+        workshop_scenarios=scenarios, )
+#compares demand shares between 2 snapshots
 def change(previous, current):
     """Compare two snapshots. A change in share is not a forecast."""
     prev = {x["skill"]: x["demand_pct"] for x in previous["skill_demand"]}
