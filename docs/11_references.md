@@ -30,7 +30,7 @@ I used ChatGPT as an assistant throughout this project. I want to be transparent
 |---|---|
 | AWS deployment (`pilot.py`) | I used AI to help write the Boto3 script that creates and updates Lambda, Step Functions, Scheduler and monitoring. These operations could also be done manually in the AWS console. I ran the commands in my Learner Lab and checked the results. |
 | Course integration (`sources.py`) | I relied on AI to draft and maintain much of this file, including the public syllabus checks, private PDF/DOCX/Markdown processing, new course registration and hash-based approval logic. I supplied available course materials and tested the workflow in AWS. |
-| GitHub and presentation | AI helped organise the repository, improve the documentation and make the technical explanation clearer. |
+| GitHub and documentation | AI helped organise the repository, improve the documentation and make the technical explanation clearer. |
 
 ### Real examples
 
