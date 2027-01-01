@@ -116,7 +116,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 python tests/validate_evidence.py
 ```
 
-There are **23 offline unit tests** (15 original and 8 dynamic-registration tests). They use fictional test fixtures; the analytical outputs use real recorded job data. The separate evidence validator checks the original exported results. These commands do not require AWS credentials. [Test documentation](tests/README.md) · [GitHub Actions](https://github.com/dianaaaaasdfdf/SkillGraph/actions)
+There are **22 offline unit tests** (14 retained original tests and 8 dynamic-registration tests). The optional TXT inbox and its dedicated test were retired on 1 January 2027; a manual AWS run subsequently succeeded. The December 24 analytical snapshot remains the presentation baseline. They use fictional test fixtures; the analytical outputs use real recorded job data. The separate evidence validator checks the original exported results. These commands do not require AWS credentials. [Test documentation](tests/README.md) · [GitHub Actions](https://github.com/dianaaaaasdfdf/SkillGraph/actions)
 
 For AWS setup, deployment and execution, follow [implementation and reproducibility](docs/04_implementation.md). For adding a new subject to an existing deployment, see [dynamic course registration](docs/09_dynamic_curriculum.md).
 

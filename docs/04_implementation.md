@@ -14,6 +14,8 @@ The `src/` folder contains the pipeline, and the repository includes the exporte
 
 The 29 December update enables adding new authorized syllabus documents and registering them in S3 without redeploying Lambda for each new subject.
 
+On 1 January 2027, the optional TXT inbox screening module was removed from the deployment and its dedicated unit test was retired. A subsequent manual execution succeeded; registered syllabus processing and approval integration remained active. The December analytical snapshot and historical checksums are unchanged.
+
 ## Main Python files
 
 | File | Responsibility |
@@ -23,7 +25,6 @@ The 29 December update enables adding new authorized syllabus documents and regi
 | `src/engine.py` | Text cleaning, role keywords, 37 skill regexes, ESCO mapping, curated course matching |
 | `src/sources.py` | Public syllabus discovery and PDF validation; private file parsing, review, hash approvals |
 | `src/source_registry.json`, `public_urls.json` | Course registration and verified public link overrides |
-| `src/syllabus.py` | Optional private TXT inbox for reviewer proposals |
 | `src/eurojobs.py` | Three secondary API calls, ID cleaning, provider alias mapping, segmentation, cross-source comparison |
 | `src/analytics.py` | Demand, documented-link coverage, co-occurrence, scenario reach, snapshot change |
 | `src/segments.py` | Primary role, seniority and geography cues |

@@ -42,7 +42,7 @@ I chose a serverless architecture because the pipeline needs to run periodically
 2. Lambda collects the Arbeitnow JSON pages and stores the original API responses.
 3. It validates the records, removes duplicates and identifies relevant job titles.
 4. It reads the course evidence and ESCO reference, records their hashes and stores a copy for the run.
-5. It checks the public syllabus pages, processes available registered course files from S3, discovers new private S3 registrations and checks the review inbox. Approvals must match the document hash.
+5. It checks the public syllabus pages, processes available registered course files from S3, discovers new private S3 registrations. Approvals must match the document hash.
 6. It matches keywords in the primary job descriptions and course evidence, then collects EuroJobs records and maps the skill tags separately.
 7. It stores the combined skill records as JSONL in a partition specific to the Lambda request ID. Athena runs the join separately for each job source, and Python checks the resulting unmatched pairs.
 8. It calculates the KPIs, skill combinations, job-group comparisons, changes between snapshots and workshop options. The results are saved as HTML and JSON.
@@ -75,18 +75,19 @@ skillgraph_pilot_v4/
   syllabus-documents/         private registered source files
   course-registry/            dynamic registration metadata (29 Dec update)
   document-versions/         course code/hash/format
-  inbox/                     optional course-code.txt materials for screening
   approved/                  version-bound human approvals
   runs/<batch>/
     start.json, raw.json, syllabus.jsonl, esco.jsonl
     course_registry.json       registry and validation errors (29 Dec update)
-    sources.json, approved.json, review.json, quality.json
+    sources.json, approved.json, quality.json
     job_matches.json, course_matches.json
     eurojobs_raw.json, eurojobs_normalized.json, eurojobs_skill_links.json
     dashboard.html, success.json OR failure.json
   facts/<batch>/rows.jsonl
   queries/                    Athena query outputs
 ```
+
+The optional TXT inbox and `review.json` were part of the December version and were retired on 1 January 2027. Historical S3 run objects are retained.
 
 The raw job descriptions, course files and text excerpts remain in private S3 storage. On GitHub I included the aggregate results, reference metadata, code, tests and the generated dashboard. I used JSON Lines (JSONL) for the final fact table because it is easy to write from Python and query with Athena. For a larger implementation I would consider Parquet and a retention policy to reduce storage and query costs.
 

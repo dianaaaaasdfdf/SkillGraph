@@ -34,6 +34,6 @@ The new registered subject was Machine Learning in Practice I. The pipeline dete
 
 ## Reproducibility and boundaries
 
-The update affects `src/sources.py` and adds eight offline tests, for 23 tests in total. The deployed update's local source SHA-256 is `7e726ac50dbebfa140e2fe150b7b8a387acb0b8ad4b9468b009ae2b73173290e`. Original December 24 checksums describe that earlier snapshot, not this new version. Run `PYTHONPATH=src python -m unittest discover -s tests -v` from the repository root.
+The update affects `src/sources.py` and adds eight offline tests, for 23 tests in the December 29 version. The optional TXT inbox and its dedicated test were removed on 1 January 2027, leaving 22 current unit tests; dynamic registrations and approval handling are unchanged. The deployed update's local source SHA-256 is `7e726ac50dbebfa140e2fe150b7b8a387acb0b8ad4b9468b009ae2b73173290e`. Original December 24 checksums describe that earlier snapshot, not this new version. Run `PYTHONPATH=src python -m unittest discover -s tests -v` from the repository root.
 
 Do not upload actual private syllabuses, private run artifacts, approval metadata or credentials to public GitHub. Programme-specific role and skill configurations would still need adaptation for a different degree; multi-programme analytics is a proposed extension.

@@ -63,21 +63,6 @@ class Tests(unittest.TestCase):
         self.assertIn(p.ROOT + "runs/abc/failure.json", saved)
         self.assertNotIn(p.ROOT + "runs/abc/success.json", saved)
 
-    def test_inbox(self):
-        fake = types.SimpleNamespace(
-            get_paginator=lambda n: types.SimpleNamespace(
-                paginate=lambda **k: [
-                    {"Contents": [{"Key": "inbox/X.txt", "Size": 15}]}
-                ]
-            ),
-            get_object=lambda **k: {"Body": io.BytesIO(b"Practice dbt")},
-        )
-        old = [dict(course_id="X")]
-        self.assertEqual(
-            p.screen(fake, "b", "inbox/", old)[0]["hits"][0]["skill"], "dbt"
-        )
-        self.assertEqual(old, [dict(course_id="X")])
-
     def test_discovery(self):
         import sources
 

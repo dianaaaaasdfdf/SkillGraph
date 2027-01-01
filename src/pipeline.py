@@ -3,7 +3,6 @@ from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from collections import Counter
 import engine
-from syllabus import screen
 from decision import optimize
 
 BUCKET = "skillgraph-lsda-2026"
@@ -165,9 +164,6 @@ def handler(event, context):
         from sources import enrich
 
         possible = enrich(s3, BUCKET, ROOT, put, path, evidence, meta)
-        proposals = screen(s3, BUCKET, ROOT + "inbox/", evidence)
-        put(path + "review.json", proposals)
-        meta["inbox_files"] = len(proposals)
         j, c, quality = engine.extract(jobs, evidence, esco)
         if not j or not c:
             raise ValueError("No matches")

@@ -122,7 +122,6 @@ def main(cmd):
                 "engine.py",
                 "pipeline.py",
                 "decision.py",
-                "syllabus.py",
                 "sources.py",
                 "public_urls.json",
                 "analytics.py",

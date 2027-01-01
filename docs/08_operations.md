@@ -61,3 +61,22 @@ Every successful run generates a new dashboard in private S3 storage. Running `p
 ## Keeping the schedule within lab limits
 
 The scheduler depends on the learner lab remaining available and having enough budget. When regular executions are no longer needed, the schedule can be disabled from the EventBridge console. The separate `python src/pilot.py stop-daily` command deletes the schedule rather than simply disabling it. The code and execution evidence should be preserved before changing the schedule. There is no guarantee of future AWS runs after the lab expires or is suspended.
+
+## January 1, 2027 regression validation
+
+The optional TXT inbox screening module was removed and the existing Lambda function upgraded without recreating the workflow or deleting prior S3 results. A manual run began at 19:26:03 UTC on 1 January and produced a success manifest and HTML dashboard. The following values are transcribed from the CloudShell output supplied during validation, not from an independent AWS query.
+
+| Metric | January 1 run |
+|---|---:|
+| Arbeitnow candidates | 58 |
+| Candidates with detected skills | 56 |
+| Primary job-skill links | 329 |
+| Private course documents | 9 |
+| Approved additions | 1 |
+| Successfully retrieved public PDFs | 0 |
+| Overall course-source status | Partial |
+| EuroJobs status | Complete |
+| EuroJobs candidates | 300 |
+| Explicit early-career EuroJobs candidates | 26 |
+
+The primary advertisement-reach recommendation was Lakehouse Engineering plus ML Development Tools (9 hours, 33 distinct ads, 55 skill links; 11 more ads than the best single workshop). Fresh API samples differ between runs, so these numbers are not a controlled comparison with December and do not replace the original analytical snapshot. This manual run does not demonstrate consecutive daily scheduling.
