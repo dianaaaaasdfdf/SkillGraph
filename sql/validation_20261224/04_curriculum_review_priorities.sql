@@ -1,5 +1,5 @@
--- Executed manually in Athena on 24 December 2026 after the scheduled multisource run.
--- Replace <BATCH> with the saved batch ID; the 54 and 300 denominators apply to this snapshot only.
+-- executed on 24 December 2026 
+-- <BATCH> represents one complete pipeline run
 WITH course_skills AS (
     SELECT DISTINCT skill
     FROM skillgraph_db.sg_pilot_v4
