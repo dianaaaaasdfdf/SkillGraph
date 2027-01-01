@@ -1,10 +1,8 @@
-"""Conservative title and location signals; no inference of work authorization."""
-
 import re
 from collections import Counter
 from analytics import stats
 from decision import optimize
-
+#2 levels and countries EU
 SENIOR = re.compile(
     r"\b(senior|sr\.?|lead|principal|staff|director|manager|head)\b", re.I
 )
@@ -16,12 +14,10 @@ EU = r"austria|österreich|belgium|belgië|bulgaria|croatia|cyprus|czechia|czech
 UK = r"united kingdom|uk|england|scotland|wales|london|bristol|manchester|edinburgh"
 CH = r"switzerland|schweiz|suisse|zürich|zurich|bern|winterthur|basel|geneva|genève|lausanne"
 OTHER = r"norway|oslo|iceland|liechtenstein|united states|usa|canada|toronto|india|australia|singapore|dubai"
-
-
+#boolean result after checking for compl location
 def has(text, pattern):
     return bool(re.search(r"(?<!\w)(?:" + pattern + r")(?!\w)", text, re.I))
-
-
+# classification
 def location_signal(text):
     text = str(text or "")
     if not text.strip() or text.strip().lower() in (
@@ -44,8 +40,7 @@ def location_signal(text):
     if not hits:
         return "Unclassified location"
     return hits[0] if len(hits) == 1 else "Mixed location cues"
-
-
+#checks for explicit senior
 def title_segment(title):
     if SENIOR.search(title) and ENTRY.search(title):
         return "Conflicting indicators"
@@ -54,8 +49,7 @@ def title_segment(title):
     if ENTRY.search(title):
         return "Explicit entry-level"
     return "Unspecified"
-
-
+#assign roles
 def role(title):
     t = title.lower()
     if re.search(r"scientist|data science", t):
@@ -67,8 +61,7 @@ def role(title):
     if re.search(r"analyst|analytics|business intelligence|bi developer", t):
         return "Analytics and BI"
     return "Other data roles"
-
-
+#4 analysis population
 def segment_analysis(jobs, links, courses):
     eligible = [j for j in jobs if j["candidate_flag"]]
     statuses = {j["job_id"]: title_segment(j["title"]) for j in eligible}
