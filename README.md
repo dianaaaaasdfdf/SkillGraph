@@ -1,4 +1,4 @@
-# SkillGraph — Connecting university courses with the job market
+# SkillGraph - Connecting university courses with the job market
 
 **Large Scale Data Architecture | Data Science in Business | Corvinus University of Budapest**
 
