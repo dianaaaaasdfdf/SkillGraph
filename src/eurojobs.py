@@ -1,5 +1,3 @@
-"""Optional EuroJobs evidence stream. Never mix provider tags with description matches."""
-
 import json, re, time
 from collections import Counter
 from urllib.parse import urlencode
@@ -12,12 +10,8 @@ QUERIES = ("data analyst", "data engineer", "data scientist")
 EU = set(
     "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
 )
-
-
 def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", str(s or "").casefold()).strip()
-
-
 ALIASES = {norm(r["name"]): r["name"] for r in RULES}
 ALIASES.update(
     {
@@ -40,8 +34,7 @@ ALIASES.update(
         "rest api": "REST APIs",
     }
 )
-
-
+#100 sample for each search terms
 def fetch_pages(fetch=None, sleep=time.sleep):
     def default(url):
         with urlopen(
@@ -55,7 +48,6 @@ def fetch_pages(fetch=None, sleep=time.sleep):
             timeout=20,
         ) as f:
             return json.load(f)
-
     fetch = fetch or default
     pages = []
     errors = []
@@ -79,9 +71,7 @@ def fetch_pages(fetch=None, sleep=time.sleep):
                 }
             )
     return pages, errors
-
-
-def prepare(pages, esco_rows):
+def prepare(pages, esco_rows): #checking for valid id and title
     seen = {}
     input_count = duplicates = invalid = 0
     for page in pages:
@@ -97,7 +87,7 @@ def prepare(pages, esco_rows):
             key = str(x["id"])
             if key in seen:
                 duplicates += 1
-                continue
+                continue #not double counting
             seen[key] = x
     uri_by_label = esco_lookup(esco_rows)
     rule_by_name = {r["name"]: r for r in RULES}
@@ -161,16 +151,13 @@ def prepare(pages, esco_rows):
             records_with_provider_tags=supplied,
             records_with_mapped_tags=len(candidates) - empty,
             canonical_skill_links=len(links),
-            unmapped_tags=dict(unmapped.most_common(30)),
+            unmapped_tags=dict(unmapped.most_common(30)), #most frequently unmapped labels example:llm
         ),
     )
-
-
-def fingerprint(row):
+def fingerprint(row): #mormalize comp name, job title, location
     fields = tuple(norm(row.get(k)) for k in ("company_name", "title", "location"))
     return fields if all(fields) else None
-
-
+#complete, partial, unavailable status for sources
 def analyse(
     primary_jobs,
     primary_stats,
