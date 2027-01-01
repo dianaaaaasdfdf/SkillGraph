@@ -1,31 +1,25 @@
-"""Public course discovery. No credentials, cookies or automated login."""
-
 import re, json, time, io, hashlib
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener, Request
 from html.parser import HTMLParser
 from pathlib import Path
 from engine import RULES
-
 CODES = ["ADIN%03dNABB" % n for n in (14, 12, 17, 10, 13, 15, 5, 3, 11)]
 BASE = "https://www.uni-corvinus.hu/subjects/"
-
-
+#only accepts HTTPS URLs belonging to the configured Corvinus domains
 def allowed(url):
     u = urlsplit(url)
     return u.scheme == "https" and u.netloc in (
         "www.uni-corvinus.hu",
         "uni-corvinus.hu",
     )
-
-
+#redirected destination is acceptable or not
 class Redirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if not allowed(newurl):
             raise ValueError("external redirect")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
-
-
+#downloads a public document or web page wit
 def fetch(url):
     if not allowed(url):
         raise ValueError("unapproved host")
@@ -37,8 +31,7 @@ def fetch(url):
         if len(data) > 8000000:
             raise ValueError("oversize")
         return data
-
-
+#html parser
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -46,7 +39,6 @@ class Links(HTMLParser):
         self.text = []
         self.attrs = []
         self.current = None
-
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "a":
@@ -54,18 +46,15 @@ class Links(HTMLParser):
         for k, v in attrs:
             if v and (k.startswith("data-") or k == "value") and ".pdf" in v.lower():
                 self.attrs.append(v)
-
     def handle_data(self, d):
         self.text.append(d)
         if self.current:
             self.current[1] += d
-
     def handle_endtag(self, tag):
         if tag == "a" and self.current:
             self.links.append(self.current)
             self.current = None
-
-
+#finds links containing the expected detailed syllabus label
 def candidates(url, html):
     parser = Links()
     parser.feed(html)
@@ -78,15 +67,12 @@ def candidates(url, html):
         urljoin(url, h) for h in links if h and not h.startswith(("#", "javascript:"))
     ]
     return list(dict.fromkeys(x for x in urls if allowed(x) and x != url))
-
-
+#9 syllabus:maps a course code to a filename, course name, source type and original file hash where available
 def registry():
     return json.loads(Path(__file__).with_name("source_registry.json").read_text())
-
-
+#reads new registration objects from storage: i added ML syllabus
 def load_course_registry(s3, bucket, root):
     """Merge validated private S3 registration records with the packaged registry.
-
     Existing courses cannot be replaced by a registration object. New subjects
     are private-document inputs; no new public scraping targets are introduced.
     """
@@ -133,24 +119,22 @@ def load_course_registry(s3, bucket, root):
             except (ValueError, TypeError, UnicodeError) as exc:
                 errors.append(dict(key=key, error=str(exc) if isinstance(exc, ValueError) else type(exc).__name__))
     return merged, sorted(added), errors
-
-
+#extracts text from course file(pdf, docx, md)
 def extract_registered(code, body, course_registry=None):
     from zipfile import ZipFile
     from xml.etree import ElementTree as ET
     from pypdf import PdfReader
-
     r = (course_registry if course_registry is not None else registry())[code]
     ext = Path(r["filename"]).suffix
     if len(body) > 8000000:
         raise ValueError("oversize")
-    if ext == ".pdf":
+    if ext == ".pdf":#page number
         doc = PdfReader(io.BytesIO(body))
         if len(doc.pages) > 100:
             raise ValueError("too many pages")
         blocks = [" ".join((p.extract_text() or "").split()) for p in doc.pages]
         kind = "page"
-    elif ext == ".docx":
+    elif ext == ".docx":#paragraph number
         ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
         with ZipFile(io.BytesIO(body)) as z:
             if z.getinfo("word/document.xml").file_size > 8000000:
@@ -161,13 +145,13 @@ def extract_registered(code, body, course_registry=None):
             for p in xml.findall(".//w:p", ns)
         ]
         kind = "paragraph"
-    elif ext == ".md":
+    elif ext == ".md":#non empty line index
         blocks = [x for x in body.decode("utf-8-sig").splitlines() if x.strip()]
         kind = "line"
     else:
         raise ValueError("format")
     text = " ".join(blocks)
-    digest = hashlib.sha256(body).hexdigest()
+    digest = hashlib.sha256(body).hexdigest() #calculates the hash
     normalize = lambda v: re.sub(r"[^a-z0-9]+", " ", v.casefold()).strip()
     title = normalize(r["course_name"]).split(" project course")[0]
     if len(text) < 300 or not (
@@ -200,11 +184,9 @@ def extract_registered(code, body, course_registry=None):
         document_type=r["source_type"],
         filename=r["filename"],
     )
-
-
+#handles publicly retrieved PDFs separately but its 0
 def extract_pdf(code, body):
     from pypdf import PdfReader
-
     if not body.startswith(b"%PDF-"):
         raise ValueError("not pdf")
     doc = PdfReader(io.BytesIO(body))
@@ -238,8 +220,7 @@ def extract_pdf(code, body):
         periods=sorted(set(re.findall(r"20[12]\d[/–-](?:20)?\d\d", text))),
         status="review",
     )
-
-
+#attempts to locate a public course syllabus its 0
 def discover(code, save=None):
     url = BASE + code + "/?lang=en"
     pins = json.loads(Path(__file__).with_name("public_urls.json").read_text())
@@ -269,16 +250,14 @@ def discover(code, save=None):
             save(out, body)
         return dict(out, source=link)
     return row
-
-
+#loops through the nine original course codes and calls discover() for each
 def scan(save=None):
     rows = []
     for code in CODES:
         rows.append(discover(code, save))
         time.sleep(1)
-    return rows
-
-
+    return row
+#creates storage key such as : document-versions/ADIN018NABB/SHA256_HASH.pdf 
 def enrich(s3, bucket, root, put, path, evidence, meta):
     def save(row, body):
         key = (
@@ -299,8 +278,9 @@ def enrich(s3, bucket, root, put, path, evidence, meta):
                 raise
             row["version"] = "seen_before"
         else:
-            row["version"] = "first_seen"
-
+            row["version"] = "first_seen" 
+    #if a course coordinator uploads a modified syllabus, even a small content change normally produces a different hash
+    #the system can distinguish the new file from the previously processed version
     course_registry, dynamic_codes, registry_errors = load_course_registry(s3, bucket, root)
     put(path + "course_registry.json", dict(
         dynamic_courses=dynamic_codes, errors=registry_errors, courses=course_registry
@@ -351,8 +331,7 @@ def enrich(s3, bucket, root, put, path, evidence, meta):
         ),
     )
     approved = []
-    # Avoid adding the same canonical course-skill twice (duplicate approvals
-    # or a skill already present in the curated baseline).
+    #avoid adding the same canonical course-skill twice (duplicate approvals or a skill already present in the curated baseline).
     seen_approved = {
         (e["course_id"], rule["name"])
         for e in evidence if str(e.get("include_for_coverage", False)).lower() == "true"
@@ -396,11 +375,9 @@ def enrich(s3, bucket, root, put, path, evidence, meta):
     evidence.extend(approved)
     meta["approved_added"] = len(approved)
     return {hit["skill"] for row in good for hit in row["hits"]}
-
-
+#allows sources.py to be executed separately for source discovery or local document testing
 if __name__ == "__main__":
     import sys
-
     if "--local" in sys.argv:
         for code, r in registry().items():
             try:
