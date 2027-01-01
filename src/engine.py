@@ -1,6 +1,5 @@
 import re, json, html
 from collections import Counter, defaultdict
-
 KEYWORDS = [
     "data analyst",
     "data engineer",
@@ -17,7 +16,6 @@ KEYWORDS = [
     "data architect",
     "data platform",
 ]
-
 
 RULES = [
     dict(
@@ -145,15 +143,13 @@ RULES = [
     dict(name="Terraform", regex=r"\bterraform\b", esco=None, courses=[]),
 ]
 
-
 def clean_html(text):
-    # Basic HTML removal: human review remains necessary for text from complex pages.
+    #basic HTML removal: human review remains necessary for text from complex pages
     text = re.sub(
         r"(?is)<(?:script|style)\b[^>]*>.*?</(?:script|style)>", " ", str(text or "")
     )
     text = re.sub(r"(?s)<[^>]*>", " ", text)
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
-
 
 def esco_lookup(esco_rows):
     by_label = defaultdict(set)
@@ -162,12 +158,11 @@ def esco_lookup(esco_rows):
         label = row.get("preferredLabel")
         if uri and label:
             by_label[label.strip().casefold()].add(uri)
-    # Ambiguous labels should NEVER be assigned to an arbitrary ESCO concept.
+    #ambiguous labels should NEVER be assigned to an arbitrary ESCO concept
     return {
         label: next(iter(uris)) for label, uris in by_label.items() if len(uris) == 1
     }
-
-
+    
 def extract(jobs, evidence, esco_rows):
     esco = esco_lookup(esco_rows)
     patterns = [(r, re.compile(r["regex"], re.IGNORECASE)) for r in RULES]
@@ -211,7 +206,6 @@ def extract(jobs, evidence, esco_rows):
             missing_jobs.append(
                 {"job_id": str(job["job_id"]), "title": str(job.get("title") or "")}
             )
-
     included = [
         e
         for e in evidence
@@ -238,7 +232,6 @@ def extract(jobs, evidence, esco_rows):
                     "mapping_status": "ESCO_MAPPED" if uri else "TECHNOLOGY_TAG",
                 }
             )
-
     report = {
         "pipeline_version": "skillgraph-rule-based-v1.1",
         "candidate_jobs": len(candidate_jobs),
@@ -261,9 +254,7 @@ def extract(jobs, evidence, esco_rows):
         "interpretation_warning": "Mentions do not establish mandatory requirements, accuracy, sample representativeness, or a curriculum gap.",
     }
     return job_matches, course_matches, report
-
-
-# Approved, exact canonical topics can also match new evidence.
+#approved exact canonical topics can also match new evidence
 for rule in RULES:
     if rule["name"] not in (
         "Python",
@@ -272,8 +263,7 @@ for rule in RULES:
         "Data Modeling",
     ):
         rule["courses"].append(rule["name"])
-
-# Allow canonical approval labels without inflating legacy evidence.
+#include standard skill names when matching approved course skills
 for rule in RULES:
     if rule["name"] not in rule["courses"]:
         rule["courses"].append(rule["name"])
