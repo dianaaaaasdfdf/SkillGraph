@@ -147,7 +147,7 @@ def handler(event, context):
             raise ValueError("Check reference shrinkage")
         from sources import enrich
         possible = enrich(s3, BUCKET, ROOT, put, path, evidence, meta)
-        j, c, quality = engine.extract(jobs, evidence, esco #skill extraction and data integration
+        j, c, quality = engine.extract(jobs, evidence, esco ) #skill extraction and data integration
         if not j or not c:
             raise ValueError("No matches")
         put(path + "quality.json", quality)
