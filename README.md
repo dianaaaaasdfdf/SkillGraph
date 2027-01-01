@@ -3,8 +3,6 @@
 **Large Scale Data Architecture · Final project**  
 Data Science in Business · Corvinus University of Budapest · December 2026
 
-[![Offline repository validation](https://github.com/dianaaaaasdfdf/SkillGraph/actions/workflows/checks.yml/badge.svg)](https://github.com/dianaaaaasdfdf/SkillGraph/actions/workflows/checks.yml)
-
 [Architecture](#architecture) · [Results](#analytical-results--24-december) · [Live validation](#live-validation--29-december) · [Power BI](powerbi/README.md) · [Implementation](docs/04_implementation.md) · [Full documentation](docs/README.md)
 
 ## What SkillGraph does
