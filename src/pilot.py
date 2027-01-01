@@ -1,32 +1,25 @@
-"""CloudShell entry point. Default command only reads AWS metadata."""
-
 import io, zipfile, sys, json, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from pipeline import BUCKET, COURSE, ESCO, DB, ROOT
-
 NAME = "skillgraph-pilot-v4"
 OLD = "skillgraph-daily-pipeline"
-
-
+#Python SDK for AWS-boto3->lets python perform aws operations programmaticaly
 def main(cmd):
     import boto3
-
     client = lambda n: boto3.client(n, region_name="us-east-1")
     s3, lam, sfn, sch = map(client, ["s3", "lambda", "stepfunctions", "scheduler"])
-    if cmd == "check":
-
+    if cmd == "check":#internal function to check all the resources
         def check(name, fn):
             try:
                 print(name, fn())
-            except Exception as e:
+            except Exception as e:#if fail or not correct it continue remaining checks
                 print(
                     name,
                     getattr(e, "response", {})
                     .get("Error", {})
                     .get("Code", type(e).__name__),
                 )
-
         def schedule():
             x = sch.get_schedule(Name=OLD)
             t = x["Target"]
@@ -42,7 +35,6 @@ def main(cmd):
                 .get("mode")
                 == "live",
             ]
-
         check("Original schedule", schedule)
         for key in [COURSE, ESCO]:
             check(key, lambda: s3.head_object(Bucket=BUCKET, Key=key)["ContentLength"])
@@ -72,9 +64,9 @@ def main(cmd):
             lambda: client("iam").get_role(RoleName="LabRole")["Role"]["RoleName"],
         )
         return
-    if cmd == "results":
+    if cmd == "results": #function to get json content in chronological order
         reports = []
-        for page in s3.get_paginator("list_objects_v2").paginate(
+        for page in s3.get_paginator("list_objects_v2").paginate( #allows the code to retrieve multiple pages of results
             Bucket=BUCKET, Prefix=ROOT + "runs/"
         ):
             for obj in page.get("Contents", []):
@@ -112,12 +104,12 @@ def main(cmd):
             if "scenarios" in r:
                 print(r["scenarios"][-2])
         return
-    account = client("sts").get_caller_identity()["Account"]
-    arn = "arn:aws:states:us-east-1:" + account + ":stateMachine:" + NAME
-    role = "arn:aws:iam::" + account + ":role/LabRole"
+    account = client("sts").get_caller_identity()["Account"] #aws account being used
+    arn = "arn:aws:states:us-east-1:" + account + ":stateMachine:" + NAME #amazon resource name and allows services to refrence one anohther
+    role = "arn:aws:iam::" + account + ":role/LabRole"#iam role
     if cmd in ("install", "upgrade"):
         buf = io.BytesIO()
-        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:#in-memory file->zip archive
             for n in [
                 "engine.py",
                 "pipeline.py",
@@ -138,14 +130,14 @@ def main(cmd):
                         "pypdf/"
                         + str(fpath.relative_to(Path(__file__).with_name("pypdf"))),
                     )
-        if cmd == "upgrade":
+        if cmd == "upgrade":#updates the existing Lambda function without creating an entirely new one
             f = lam.update_function_code(FunctionName=NAME, ZipFile=buf.getvalue())
             lam.get_waiter("function_updated_v2").wait(FunctionName=NAME)
             print(
                 "Updated existing pilot code. Prior executions and S3 results preserved."
             )
             return
-        f = lam.create_function(
+        f = lam.create_function( #creating lambda
             FunctionName=NAME,
             Runtime="python3.12",
             Role=role,
@@ -155,10 +147,10 @@ def main(cmd):
             MemorySize=1024,
         )
         lam.get_waiter("function_active_v2").wait(FunctionName=NAME)
-        definition = {
+        definition = { #creating step function
             "StartAt": "RunPilot",
             "States": {
-                "RunPilot": {
+                "RunPilot": { #one task
                     "Type": "Task",
                     "Resource": f["FunctionArn"],
                     "TimeoutSeconds": 615,
@@ -175,10 +167,10 @@ def main(cmd):
             sfn.start_execution(
                 stateMachineArn=arn,
                 input=json.dumps(
-                    {"trigger": "manual", "test_failure": cmd == "failure"}
+                    {"trigger": "manual", "test_failure": cmd == "failure"} #true or false
                 ),
             )["startDate"]
-        )
+        ) #allows to test the normal pipeline and intentionally test failure handling
     elif cmd in ("two-tests", "one-test", "daily"):
         sfn.describe_state_machine(stateMachineArn=arn)
         now = datetime.now(timezone.utc)
@@ -215,7 +207,7 @@ def main(cmd):
                 },
             )
             print(name, expr)
-    elif cmd == "multisource":
+    elif cmd == "multisource": #retrieves the latest successful multi-source report
         reports = []
         for page in s3.get_paginator("list_objects_v2").paginate(
             Bucket=BUCKET, Prefix=ROOT + "runs/"
@@ -314,10 +306,10 @@ def main(cmd):
                 indent=2,
             )
         )
-        print("Saved SkillGraph_Run_Evidence.json")
-    elif cmd == "monitor":
+        print("Saved SkillGraph_Run_Evidence.json")#execution evidence (Run reports from S3+Execution statuses from Step Functions)
+    elif cmd == "monitor":#
         cw = client("cloudwatch")
-        for metric in ("ExecutionsFailed", "ExecutionsTimedOut"):
+        for metric in ("ExecutionsFailed", "ExecutionsTimedOut"):#creates 2 alarms monitoring failed and timed-out executions
             cw.put_metric_alarm(
                 AlarmName=NAME + "-" + metric,
                 AlarmDescription="SkillGraph workflow health; view alarm state in CloudWatch.",
@@ -332,7 +324,7 @@ def main(cmd):
                 TreatMissingData="notBreaching",
             )
             print("Alarm configured:", NAME + "-" + metric)
-    elif cmd == "dashboard":
+    elif cmd == "dashboard": #downloads the latest successful HTML dashboard and JSON report to CloudShell
         reports = []
         for page in s3.get_paginator("list_objects_v2").paginate(
             Bucket=BUCKET, Prefix=ROOT + "runs/"
@@ -352,7 +344,5 @@ def main(cmd):
         sch.delete_schedule(Name=NAME + "-daily")
     else:
         raise SystemExit("Unknown command")
-
-
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "check")
