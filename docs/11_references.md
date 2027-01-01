@@ -30,8 +30,6 @@ I used ChatGPT as an assistant throughout this project. I want to be transparent
 |---|---|
 | AWS deployment (`pilot.py`) | I used AI to help write the Boto3 script that creates and updates Lambda, Step Functions, Scheduler and monitoring. These operations could also be done manually in the AWS console. I ran the commands in my Learner Lab and checked the results. |
 | Course integration (`sources.py`) | I relied on AI to draft and maintain much of this file, including the public syllabus checks, private PDF/DOCX/Markdown processing, new course registration and hash-based approval logic. I supplied available course materials and tested the workflow in AWS. |
-| Python and SQL | AI helped draft, explain and debug parts of the processing and Athena queries. I used the actual run outputs and reconciliation checks to validate the results. |
-| Interpretation | AI helped explain KPI denominators, skill co-occurrence and workshop recommendations. I reviewed the results and used the limitations to guide my interpretation. |
 | GitHub and presentation | AI helped organise the repository, improve the documentation and make the technical explanation clearer. |
 
 ### Real examples
@@ -39,7 +37,7 @@ I used ChatGPT as an assistant throughout this project. I want to be transparent
 - **Public syllabus access:** During testing, several official course pages returned HTTP 404, unavailable messages or redirected to university sign-in. AI helped me understand why a login page was not a valid PDF and implement document checks and an authorised private S3 fallback. I did not bypass authentication. The tested public retrieval still returned zero valid detailed PDFs.
 - **New course onboarding:** I wanted to add a subject without editing Lambda every time. AI helped implement S3-based course registration and approval tied to the document hash. I tested it using Machine Learning in Practice I: nine private documents were processed, and one reviewed skill was added in a later successful run.
 - **CloudShell syntax error:** I entered a Python statement directly into Bash and received a syntax error. AI explained the difference between shell commands and Python code, and guided me through checking the deployment. The later manual pipeline run succeeded.
-- **GitHub formatting:** AI helped reformat the compact deployment code for readability. We checked the Python syntax tree to confirm that the original compact and formatted versions had the same logic. The recorded December source version is kept separately for reproducibility.
+- **GitHub formatting:** AI helped reformat the compact deployment code for readability. 
 
 The examples above describe actual project troubleshooting and development; they are not claims that AI independently ran AWS or verified all source data.
 
