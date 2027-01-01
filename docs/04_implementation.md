@@ -14,23 +14,11 @@ The `src/` folder contains the pipeline, and the repository includes the exporte
 
 The 29 December update enables adding new authorized syllabus documents and registering them in S3 without redeploying Lambda for each new subject.
 
-On 1 January 2027, the optional TXT inbox screening module was removed from the deployment and its dedicated unit test was retired. A subsequent manual execution succeeded; registered syllabus processing and approval integration remained active. The December analytical snapshot and historical checksums are unchanged.
+On 1 January 2027, I upgraded the existing Lambda and confirmed that a manual run still succeeded. The original December results remain unchanged.
 
 ## Main Python files
 
-| File | Responsibility |
-|---|---|
-| `src/pilot.py` | CloudShell deployment/read-only checks; manual/failure/scheduled tests, upgrades, monitoring and exports |
-| `src/pipeline.py` | Handler, primary acquisition and validation, S3 immutable writes, SQL, orchestrated analysis |
-| `src/engine.py` | Text cleaning, role keywords, 37 skill regexes, ESCO mapping, curated course matching |
-| `src/sources.py` | Public syllabus discovery and PDF validation; private file parsing, review, hash approvals |
-| `src/source_registry.json`, `public_urls.json` | Course registration and verified public link overrides |
-| `src/eurojobs.py` | Three secondary API calls, ID cleaning, provider alias mapping, segmentation, cross-source comparison |
-| `src/analytics.py` | Demand, documented-link coverage, co-occurrence, scenario reach, snapshot change |
-| `src/segments.py` | Primary role, seniority and geography cues |
-| `src/decision.py` | Enumerate and score feasible one/two-workshop portfolios |
-| `src/reporting.py` | Generate human-readable HTML from final metrics |
-| `src/pypdf/` | Vendored PDF parser and upstream license |
+See the [Python file guide](../src/README.md) for a simple explanation of each file. I used AI to help write `pilot.py` so I could create AWS resources with commands instead of configuring each one manually. I also relied on AI to develop and maintain much of `sources.py`. I tested the deployed workflow and checked the results in my Learner Lab.
 
 ## Running the offline checks
 
@@ -127,4 +115,4 @@ Use [sql/](../sql/README.md). From the private S3 fact prefix, identify an actua
 
 ## Reviewing newly extracted course skills
 
-When a valid course document is processed, the run stores skill proposals and the SHA-256 hash of the file. A course coordinator could check the full context, confirm which skills are actually taught and provide an approval JSON file in the private S3 `approved/` folder. The JSON must contain the course `code`, current `sha256` hash and a list of confirmed `skills`. This avoids treating a prerequisite, lecturer biography or passing mention as a learning outcome. The software test checks whether approvals match the current document version. In the final live run there were zero new approvals, so I have not yet demonstrated this process with a course coordinator. 
+When a valid course document is processed, the run stores skill proposals and the SHA-256 hash of the file. A course coordinator could check the full context, confirm which skills are actually taught and provide an approval JSON file in the private S3 `approved/` folder. The JSON must contain the course `code`, current `sha256` hash and a list of confirmed `skills`. This avoids treating a prerequisite, lecturer biography or passing mention as a learning outcome. The software test checks whether approvals match the current document version. In the final live run there were zero new approvals, and the later 29 December test demonstrated the approval process with one reviewed skill, but I have not yet tested it with a course coordinator. 

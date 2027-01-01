@@ -1,23 +1,27 @@
-# SkillGraph documentation
+# Project guide
 
-This is the documentation index for the final December 2026 version.
+Start with the [main README](../README.md) for the short overview.
 
-| Chapter | Main topic |
-|---|---|
-| [01 Business case](01_business_case.md) | Business problem, stakeholders, objectives and value |
-| [02 Data sources](02_sources.md) | Job APIs, university course documents and ESCO |
-| [03 Architecture](03_architecture.md) | AWS services, data flow, data model and S3 structure |
-| [04 Implementation](04_implementation.md) | Project development, source code and execution steps |
-| [05 Data quality](05_quality.md) | Cleaning, duplicate removal, validation and privacy |
-| [06 KPIs and results](06_kpis_results.md) | KPI definitions, demand, skill combinations, cohorts and interpretation |
-| [07 Optimization](07_decision.md) | Workshop options, teaching-hour scenarios and recommendations |
-| [08 Operations](08_operations.md) | Scheduler, repeated executions, failure test and monitoring |
-| [09 Costs](09_costs.md) | Measured performance, estimated operating costs and scalability |
-| [10 Limitations](10_limitations_rubric.md) | Future development and project requirements |
-| [11 References](11_references.md) | Sources, pricing documentation and AI assistance |
-| [Dynamic curriculum extension](09_dynamic_curriculum.md) | December 29 live validation, onboarding and human approval |
-| [12 Athena validation](12_athena_validation.md) | Six executed queries, screenshots, result tables and interpretation |
+## Understand the project
 
-The full project overview is in the [main README](../README.md).
+- [Business problem and stakeholders](01_business_case.md)
+- [Data sources and collection](02_sources.md)
+- [AWS architecture and data flow](03_architecture.md)
+- [Python files](../src/README.md) and [how to run the project](04_implementation.md)
 
-[Power BI report](../powerbi/README.md) — interactive visual analysis of the December snapshot and instructions for manual refresh.
+## Understand the results
+
+- [Data quality](05_quality.md)
+- [KPIs and results](06_kpis_results.md)
+- [Workshop recommendations](07_decision.md)
+- [Athena SQL checks](12_athena_validation.md)
+- [Power BI](../powerbi/README.md)
+
+## Testing and future plans
+
+- [Automation and monitoring](08_operations.md)
+- [Adding new courses](09_dynamic_curriculum.md)
+- [Tests](../tests/README.md)
+- [Costs](09_costs.md)
+- [Limitations and future development](10_limitations_rubric.md)
+- [References and AI assistance](11_references.md)

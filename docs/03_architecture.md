@@ -24,7 +24,7 @@ flowchart LR
 
 I deployed the final workflow and Lambda function under the name `skillgraph-pilot-v4` in the us-east-1 region. The Standard Step Functions workflow contains one Task called `RunPilot`, with a 615-second timeout. The Lambda function has 1,024 MB of memory and a 600-second timeout. The stages in the diagram all run sequentially inside this function. EventBridge passes the scheduler name, scheduled timestamp and execution ID to the workflow.
 
-I chose a serverless architecture because the pipeline needs to run periodically, rather than require a server that stays active all day. Each AWS service has a specific role:
+I chose serverless services because the project runs periodically and does not need a server running all day. I am interested in extending SkillGraph to other majors. Today, Step Functions starts one Lambda task. Lambda could also run directly, but Step Functions gives me a way to track executions and later organise separate tasks for different programmes or data sources. Each AWS service has a specific role:
 
 | AWS service | Why I used it |
 |---|---|
@@ -87,13 +87,11 @@ skillgraph_pilot_v4/
   queries/                    Athena query outputs
 ```
 
-The optional TXT inbox and `review.json` were part of the December version and were retired on 1 January 2027. Historical S3 run objects are retained.
-
 The raw job descriptions, course files and text excerpts remain in private S3 storage. On GitHub I included the aggregate results, reference metadata, code, tests and the generated dashboard. I used JSON Lines (JSONL) for the final fact table because it is easy to write from Python and query with Athena. For a larger implementation I would consider Parquet and a retention policy to reduce storage and query costs.
 
 ## How the architecture could be extended
 
-The current Lambda processes all stages in sequence, which is sufficient for the tested sample. At a larger scale I would separate the API ingestion, syllabus extraction and analytical processing into individual tasks, configure retries and error handling per source, and add a dead-letter queue. I would also use date and batch partitions with Parquet, avoid duplicate deliveries through an idempotency key, store a pointer to the latest successful report and configure separate IAM roles, encryption and alert notifications. An institutional course catalogue would support future programmes. These are proposed improvements; they were not deployed in the final pilot. See [costs](09_costs.md) and [limitations](10_limitations_rubric.md).
+For now, one Lambda processes the data in order. If I add more programmes, I would separate collection, document processing and analysis into smaller Step Functions tasks. This would make it easier to retry a failed step without restarting everything. I would also store data in Parquet to reduce query costs, prevent duplicate runs, set storage limits and configure notifications and separate access permissions. These are future improvements, not features of the current pilot. See [costs](09_costs.md) and [limitations](10_limitations_rubric.md).
 
 ## Power BI reporting layer
 

@@ -14,7 +14,7 @@
 | ESCO | Map only unambiguous exact preferred-label URI; technology names may remain custom tags | Avoid invented ESCO mappings |
 | Course docs | Allowed institutional HTTPS host, selected link, PDF signature, course ID and readable text; private source registry hash/title/ID; limits on sizes and pages | Prevent unrelated/incorrect file use |
 | Approval gate | Current SHA-256, course code and canonical skill hit must match approved record | Prevent unreviewed materials changing curated coverage |
-| Integration | Match unique ad-skill links to DISTINCT course skills; reconcile SQL results with Python | Avoid multiplicative joins or silent SQL errors |
+| Integration | Match unique ad-skill links to DISTINCT course skills; reconcile SQL results with Python | Avoid counting the same link more than once or missing SQL errors |
 | Output | Unique request-ID S3 prefix and conditional new-object writes; success only after HTML generation | Preserve prior successes and separate partial failures |
 
 I defined several conditions that prevent the pipeline from producing a misleading result. The primary analysis fails if there are no valid advertisements, the rejection rate exceeds 5%, the reference datasets contain fewer than 71 course evidence rows or 13,939 ESCO concepts, no primary or course skill matches can be found, or Athena and Python return different unmatched pairs.
@@ -39,7 +39,7 @@ The course scan checked nine courses, processed eight readable private documents
 
 ## How I tested the pipeline
 
-- 15 offline unit tests passed in the assembled release: deduplication, false gain/overlap/budget constraints, course matching, failure isolation, inbox, URL selection, invalid PDF rejection, approval versioning, metrics, segment cues, dashboard, EuroJobs aliases and partial failure handling.
+- 15 offline unit tests passed for the 24 December release. The current repository has 22 tests covering cleaning, matching, workshop constraints, document registration, approvals, reporting and source failures.
 - Final two Athena SELECTs reconciled to Python on actual records, each scanning 240,150 bytes.
 - Five Step Functions executions: four successes and one injected failure. Three successful scheduled triggers, independently recorded in workflow and run manifests.
 - The controlled failure intentionally raised ValueError before ingestion. It shows an error manifest and earlier successful records preserved; it does not prove all downstream failure scenarios.

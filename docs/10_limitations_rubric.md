@@ -1,46 +1,42 @@
-# 10. Limitations, further development and project requirements
+# 10. Limitations and future development
 
-## Current limitations and how I would improve them
+I see SkillGraph as a pilot, not a finished university-wide system. The first step was to make the pipeline work for my own degree. I would like to improve it in three main areas.
 
-| Capability | Actual status | Remaining improvement |
+| Area | Current limitation | What I would do next |
 |---|---|---|
-| Automated live job acquisition | Two sources successfully retrieved and analyzed in scheduled run | Collect more pages within allowed rate limits and add more languages and graduate-focused sources |
-| Daily recurrence | Enabled at 09:00 Europe/Berlin; successful one-time triggers on 24 and 29 December | Verify recurring daily executions and longer daily record; learner lab availability limits persistence |
-| Public syllabus discovery | Automatic course page checks; 0 confirmed public syllabus PDFs | Observe valid publicly available document retrieval; maintain reliable programme catalogue |
-| Private course content | 9 authorised documents parsed automatically after dynamic S3 registration; no redeployment during onboarding | Institution-authorised Moodle API or controlled publication integration |
-| Multi-programme | Candidate code discovery trial on two official curricula; dynamic S3 registration tested for one programme | Programme-specific role dictionaries, versioned mappings and actual multi-programme KPI tests |
-| Course evidence review | Selected course evidence and hash-based approval checks; one new course-skill link integrated on 29 December | Broader coordinator validation and independent learning-outcome evaluation |
-| Labour-market completeness | Limited samples: 54 Arbeitnow and 300 EuroJobs relevant ads | Longer observation, geography/seniority strata, missing-tag review, better provider overlap detection |
-| Automated analytics | Python KPIs, SQL reconciliation, scenarios and per-run HTML | Independent annotation validation, adequate sample sizes, automated tests on real downstream error cases |
-| Failure handling | Per-run data isolation, injected failure, partial secondary status, alarms configured | Task retries, DLQ, delivery idempotency, alert delivery testing, latest-success pointer, least privilege |
-| Data storage and scaling | Single Lambda, JSONL batch partitions, Glue catalog and Athena | Multi-stage parallel architecture with bounded resource use, Parquet, lifecycle and query cost quotas |
+| Course information | The public checks did not return valid detailed syllabi. Some private documents are introductions or course requirements rather than complete syllabi. | Obtain authorised, up-to-date course syllabi and ask coordinators to confirm which skills are actually taught. |
+| Job-market information | The December sample has only 54 Arbeitnow and 300 EuroJobs relevant ads, including 26 explicit early-career EuroJobs ads. | Collect more ads over time, add graduate-focused sources, and check country, seniority and skill-tag quality. |
+| Other university programmes | The deployed analysis is for Data Science in Business only. | Add other programmes with their own course lists, job searches, skill rules and workshop options. |
 
-## How to interpret the results
+## Why I want to scale the project
 
-- The pipeline identifies relevant titles and skill mentions using a defined set of rules. A skill appearing in an advertisement does not necessarily mean it is a mandatory job requirement. I have not validated the rules against an independently labelled dataset.
-- The methods used by the two sources differ: Arbeitnow contains descriptions, whereas EuroJobs provides skill tags. The separately calculated results should not be combined into one market share.
-- Available course evidence is incomplete. A missing documented match identifies a topic for curriculum review, not proof that the topic is absent from university teaching.
-- Workshop reach shows how many advertisements mention at least one skill addressed by the proposed training. It does not show whether a student meets all the vacancy requirements or becomes more employable.
-- A keyword found in an automatically processed course document may come from a prerequisite or lecturer biography rather than a learning outcome. Course coordinators still need to review the context.
-- I used assumed durations and a two-workshop limit for the scenarios. Implementing the workshops would require checking available teaching staff, budgets, feedback and learning outcomes.
+I am interested in extending SkillGraph to other majors, such as International Business Economics. The same AWS infrastructure could run separate analyses for each programme. I would change the job searches, course registrations, relevant skills and workshop catalogue for each one.
+
+This is why I included Step Functions. Currently it starts one Lambda task. If the project grows, I could split the workflow into smaller tasks or process different programmes in parallel. I could also add retries and handle failures for individual tasks. These features are future developments, not part of the current deployment.
+
+## What the results do not tell us
+
+- A skill mention in a job advertisement may not be a mandatory requirement.
+- A skill mention in a syllabus may be a prerequisite or a reading reference. It does not always mean that it is taught.
+- Missing course evidence is a review signal, not proof that the university does not teach a topic.
+- Workshop reach measures ads with at least one addressed skill. It does not measure employment or student proficiency.
+- The two job sources are not directly equivalent, so I do not combine them into one market share.
+- I have not measured extraction precision and recall using an independently labelled dataset. The workshop durations are planning assumptions.
+
+## Other technical improvements
+
+I enabled a daily schedule and verified one-time scheduled executions, but not consecutive daily runs. I would test longer operation, add task-level retries and alert notifications, restrict permissions to what each service needs, and review data retention and storage formats if the data grows. My AWS Academy lab has limited availability.
 
 ## Project requirements and evidence
 
-| Assessment requirement | Evidence in this repository |
+| Requirement | Where I demonstrate it |
 |---|---|
-| Complexity (20): detailed business use case | Stakeholder decisions and value in [01](01_business_case.md) |
-| Complexity: ingestion and transformation | Two job APIs, course retrieval, ESCO, validation, duplicate removal and PDF/Word/Markdown processing in [02](02_sources.md) and [05](05_quality.md) |
-| Complexity: integration through SQL or Glue | Actual Glue catalog table and two Athena anti-joins reconciled to Python in [03](03_architecture.md), [SQL](../sql/README.md) |
-| Complexity: KPIs and implementation | Explicit denominators, formulas, references, comparisons, segmentation, co-occurrence and optimization in [06](06_kpis_results.md), [07](07_decision.md) |
-| Documentation (15) | Architecture/README, source-code map, execution procedure, results, costs, privacy, limitations, citations, exported dashboard |
-| Repeatability | Successful one-time scheduler tests on 24 and 29 December, controlled failed execution, daily schedule configured and enabled; [08](08_operations.md), [dynamic validation](09_dynamic_curriculum.md) |
-| Presentation and responses (15) | The architecture, evidence, methodology, costs and main findings provide the basis for the eight-minute presentation and discussion. |
-| Synthetic data disclosure | Actual analytical inputs are real; small fictional unit-test fixtures and hypothetical workshop inputs documented in [11](11_references.md). |
+| Business case and stakeholders | [Business case](01_business_case.md) |
+| API collection, cleaning and transformation | [Data sources](02_sources.md) and [quality](05_quality.md) |
+| SQL or Glue integration | [Architecture](03_architecture.md) and [Athena queries](12_athena_validation.md) |
+| KPIs and implementation | [KPI formulas](06_kpis_results.md) and [workshop optimization](07_decision.md) |
+| Repeatability and failures | [Execution evidence](08_operations.md) and [course registration](09_dynamic_curriculum.md) |
+| Costs and documentation | [Costs](09_costs.md), [code map](../src/README.md), [results](../results/README.md) |
+| AI and data disclosure | [References and AI assistance](11_references.md) |
 
-## Conclusion and future development
-
-Building this project helped me understand how a complete data pipeline connects technical processing with business analysis. The pipeline combines two live job sources, scheduled execution, automatic course-document checks, skill-group analysis and a workshop decision model.
-
-The main priorities for future work are obtaining authorised access to current course materials, validating the skill extraction with course coordinators and independently labelled examples, and collecting a longer history of daily job data. I would also add more early-career sources, improve the programme registry to support other degrees and separate the workflow into smaller tasks as the data volume grows.
-
-My goal is to make the analysis useful to programme directors and career services while being clear about what can and cannot be concluded from the available data.
+My goal is to support university decisions with evidence, not automatically decide what should be taught.

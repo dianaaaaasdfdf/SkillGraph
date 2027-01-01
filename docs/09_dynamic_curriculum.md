@@ -14,10 +14,10 @@ In the private project S3 bucket, under the existing root `skillgraph_pilot_v4/`
 ```
 
 3. Let the next scheduled workflow run (or execute `python src/pilot.py one-test` while the lab is available).
-4. Inspect the batch's `course_registry.json` and `sources.json` for validated identity, detected skills, evidence snippets and SHA-256. A course is not automatically approved.
+4. Inspect the batch's `course_registry.json` and `sources.json` for validated identity, detected skills, evidence snippets and SHA-256 (the fingerprint of the file). A course is not automatically approved.
 5. A reviewer approves only evidenced skills by storing `approved/<COURSE_CODE>.json` with the course code, current document SHA-256 and canonical skills. The next successful run includes the approved course-skill facts. Duplicate canonical course-skill pairs, including curated baseline pairs, are skipped.
 
-New registrations cannot replace packaged course codes and are private-document inputs, not new public scraping targets. Supported course codes are 2–40 uppercase ASCII letters/digits/underscores/hyphens, beginning with a letter/digit. The pilot allows up to 20 extra registrations per run and documents must be under the configured 8,000,000-byte limit (PDFs up to 100 pages). Changed document content invalidates its prior hash-bound approval; independent curated baseline evidence remains separate.
+New registrations cannot replace packaged course codes and are private-document inputs, not new public scraping targets. Supported course codes are 2–40 uppercase ASCII letters/digits/underscores/hyphens, beginning with a letter/digit. The pilot allows up to 20 extra registrations per run and documents must be under the configured 8,000,000-byte limit (PDFs up to 100 pages). Changed document content invalidates its prior document-specific approval; independent curated baseline evidence remains separate.
 
 ## Live validation
 
@@ -25,7 +25,7 @@ The following results are transcribed from the 29 December CloudShell run manife
 
 | UTC start | Purpose | Private documents | Approved additions | Outcome |
 |---|---|---:|---:|---|
-| 13:18:59 | Post-cleanup baseline | 8 | 0 | Succeeded |
+| 13:18:59 | Baseline check | 8 | 0 | Succeeded |
 | 13:41:29 | Upgrade regression test | 8 | 0 | Succeeded |
 | 13:51:06 | Onboard new course | 9 | 0 | Succeeded |
 | 13:57:58 | Integrate reviewed skill | 9 | 1 | Succeeded |
@@ -34,6 +34,6 @@ The new registered subject was Machine Learning in Practice I. The pipeline dete
 
 ## Reproducibility and boundaries
 
-The update affects `src/sources.py` and adds eight offline tests, for 23 tests in the December 29 version. The optional TXT inbox and its dedicated test were removed on 1 January 2027, leaving 22 current unit tests; dynamic registrations and approval handling are unchanged. The deployed update's local source SHA-256 is `7e726ac50dbebfa140e2fe150b7b8a387acb0b8ad4b9468b009ae2b73173290e`. Original December 24 checksums describe that earlier snapshot, not this new version. Run `PYTHONPATH=src python -m unittest discover -s tests -v` from the repository root.
+I updated `src/sources.py` and added eight tests for course registration and approvals. The current repository has 22 unit tests. The deployed update's local source SHA-256 is `7e726ac50dbebfa140e2fe150b7b8a387acb0b8ad4b9468b009ae2b73173290e`. Original December 24 checksums describe that earlier snapshot, not this new version. Run `PYTHONPATH=src python -m unittest discover -s tests -v` from the repository root.
 
 Do not upload actual private syllabuses, private run artifacts, approval metadata or credentials to public GitHub. Programme-specific role and skill configurations would still need adaptation for a different degree; multi-programme analytics is a proposed extension.

@@ -17,7 +17,7 @@
 
 I configured EventBridge to start the Step Functions workflow each day at 09:00 Europe/Berlin. The input includes the trigger name, scheduled timestamp and scheduler execution ID. In this way, the user does not need to start CloudShell, download vacancy data, run SQL or generate the dashboard manually.
 
-To test the automation within the learner lab session, I used three one-time schedules. All three succeeded. I enabled the daily recurrence as well, but I have not observed execution across multiple calendar days because of the lab's limited availability.
+To test the automation within the learner lab session, I used three one-time schedules. All three succeeded. I enabled the daily recurrence as well, but I have not observed execution across multiple calendar days and the learner lab has limited availability.
 
 ## Recorded executions
 
@@ -37,7 +37,7 @@ The last two scheduled tests also ran the dashboard and multi-source analysis su
 
 ### Later validation (29 December 2026)
 
-Additional successful one-time scheduler tests verified the post-cleanup pipeline, dynamic course registration and hash-bound human approval. See [the separate 29 December validation](09_dynamic_curriculum.md). These do not demonstrate consecutive daily runs.
+Additional successful one-time scheduler tests verified the updated pipeline, dynamic course registration and hash-bound human approval. See [the separate 29 December validation](09_dynamic_curriculum.md). These do not demonstrate consecutive daily runs.
 
 ### Failure handling
 
@@ -64,7 +64,7 @@ The scheduler depends on the learner lab remaining available and having enough b
 
 ## January 1, 2027 regression validation
 
-The optional TXT inbox screening module was removed and the existing Lambda function upgraded without recreating the workflow or deleting prior S3 results. A manual run began at 19:26:03 UTC on 1 January and produced a success manifest and HTML dashboard. The following values are transcribed from the CloudShell output supplied during validation, not from an independent AWS query.
+I upgraded the existing Lambda without recreating the workflow or losing earlier S3 results. A manual run began at 19:26:03 UTC on 1 January and produced a success manifest and HTML dashboard. The following values are transcribed from the CloudShell output supplied during validation, not from an independent AWS query.
 
 | Metric | January 1 run |
 |---|---:|
