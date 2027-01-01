@@ -1,10 +1,7 @@
-"""Private, self-contained, per-run dashboard."""
-
 from html import escape
 from datetime import datetime
 import json
-
-
+#html dashboard bc json format is confusing for stakeholders
 def dashboard(report):
     a = report["analytics"]
     m = report["segments"]
@@ -20,7 +17,7 @@ def dashboard(report):
         '<div class="header"><h1>SkillGraph</h1><p>Curriculum intelligence | Corvinus Data Science in Business | Observed market sample</p>',
         f'<p class="small">Run {esc(report["start"])} UTC · Trigger {esc(report["trigger"])} · Processing time {runtime:.1f} s</p></div>',
     ]
-
+    #headers,rows-->html table
     def table(headers, rows):
         return (
             "<table><thead><tr>"
@@ -32,7 +29,6 @@ def dashboard(report):
             )
             + "</tbody></table>"
         )
-
     cards = [
         ("Unique job ads", report["unique"]),
         ("Data role candidates", a["candidate_ads"]),
