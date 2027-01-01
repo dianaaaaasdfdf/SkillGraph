@@ -4,7 +4,6 @@ from urllib.request import Request, urlopen
 from collections import Counter
 import engine
 from decision import optimize
-
 BUCKET = "skillgraph-lsda-2026"
 DB = "skillgraph_db"
 ROOT = "skillgraph_pilot_v4/"
@@ -12,13 +11,9 @@ COURSE = (
     "clean/courses/skill_evidence/SkillGraph_course_skill_evidence_v2_verified.jsonl"
 )
 ESCO = "clean/esco/reference/SkillGraph_esco_reference.jsonl"
-
-
 def utc():
     return datetime.now(timezone.utc).isoformat()
-
-
-def clean(rows):
+def clean(rows): #cleans arbeitnow jobs ads
     jobs = {}
     rejected = duplicates = 0
     for r in rows:
@@ -32,7 +27,7 @@ def clean(rows):
         ):
             rejected += 1
             continue
-        key = "arbeitnow:" + r["slug"].strip()
+        key = "arbeitnow:" + r["slug"].strip() #source specific identifier
         if key in jobs:
             duplicates += 1
             continue
@@ -44,9 +39,7 @@ def clean(rows):
     return list(jobs.values()), dict(
         input_rows=len(rows), unique=len(jobs), rejected=rejected, duplicates=duplicates
     )
-
-
-def collect():
+def collect(): #arbeittnow api calls
     pages = []
     for p in range(1, 6):
         url = "https://www.arbeitnow.com/api/job-board-api?page=" + str(p)
@@ -63,9 +56,8 @@ def collect():
         if not data.get("links", {}).get("next") or p == 5:
             break
         time.sleep(1)
-    return pages
-
-
+    return  # results 1500-54-323
+#one item-skill relationship within one batch and record type is grain
 DDL = """CREATE EXTERNAL TABLE IF NOT EXISTS skillgraph_db.sg_pilot_v4
 (kind string, item_id string, skill string)
 PARTITIONED BY (batch string)
@@ -76,8 +68,6 @@ TBLPROPERTIES ('projection.enabled'='true','projection.batch.type'='injected',
 SQL = """WITH j AS (SELECT item_id,skill FROM sg_pilot_v4 WHERE batch='{batch}' AND kind='job'),
 c AS (SELECT DISTINCT skill FROM sg_pilot_v4 WHERE batch='{batch}' AND kind='course')
 SELECT j.item_id,j.skill FROM j LEFT JOIN c ON j.skill=c.skill WHERE c.skill IS NULL"""
-
-
 def query(ath, sql):
     q = ath.start_query_execution(
         QueryString=sql,
@@ -97,16 +87,13 @@ def query(ath, sql):
     ath.stop_query_execution(QueryExecutionId=q)
     raise TimeoutError(q)
 
-
 def handler(event, context):
     import boto3
-
     s3 = boto3.client("s3")
     ath = boto3.client("athena")
-    batch = context.aws_request_id
+    batch = context.aws_request_id #uses the unique Lambda request ID as my batch ID
     assert re.fullmatch("[a-z0-9-]+", batch)
-    path = ROOT + "runs/" + batch + "/"
-
+    path = ROOT + "runs/" + batch + "/" #separate storage prefix for each run
     def put(key, obj):
         body = (
             obj
@@ -128,7 +115,6 @@ def handler(event, context):
                 )
             ),
         )
-
     meta = dict(
         batch=batch,
         start=utc(),
@@ -146,7 +132,6 @@ def handler(event, context):
         meta.update(counts, pages=len(pages))
         if not jobs or counts["rejected"] / counts["input_rows"] > 0.05:
             raise ValueError("Quality threshold")
-
         def ref(key, name):
             body = s3.get_object(Bucket=BUCKET, Key=key)["Body"].read()
             meta[name + "_sha256"] = hashlib.sha256(body).hexdigest()
@@ -156,22 +141,20 @@ def handler(event, context):
                 for x in body.decode("utf-8-sig").splitlines()
                 if x.strip()
             ]
-
         evidence = ref(COURSE, "syllabus")
         esco = ref(ESCO, "esco")
         if len(evidence) < 71 or len(esco) < 13939:
             raise ValueError("Check reference shrinkage")
         from sources import enrich
-
         possible = enrich(s3, BUCKET, ROOT, put, path, evidence, meta)
-        j, c, quality = engine.extract(jobs, evidence, esco)
+        j, c, quality = engine.extract(jobs, evidence, esco #skill extraction and data integration
         if not j or not c:
             raise ValueError("No matches")
         put(path + "quality.json", quality)
         put(path + "job_matches.json", j)
         put(path + "course_matches.json", c)
         from eurojobs import fetch_pages, prepare, analyse
-
+        #reconcilation check again sql and python
         extra_pages, extra_errors = fetch_pages()
         put(path + "eurojobs_raw.json", extra_pages)
         extra_jobs, extra_links, extra_counts = prepare(extra_pages, esco)
