@@ -1,4 +1,4 @@
--- Actual DDL from the deployed Lambda. Run in skillgraph_db; adapt bucket/database in another account.
+-- Actual DDL from the deployed Lambda
 CREATE EXTERNAL TABLE IF NOT EXISTS skillgraph_db.sg_pilot_v4
 (kind string, item_id string, skill string)
 PARTITIONED BY (batch string)
