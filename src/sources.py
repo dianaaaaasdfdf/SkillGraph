@@ -256,7 +256,7 @@ def scan(save=None):
     for code in CODES:
         rows.append(discover(code, save))
         time.sleep(1)
-    return row
+    return rows
 #creates storage key such as : document-versions/ADIN018NABB/SHA256_HASH.pdf 
 def enrich(s3, bucket, root, put, path, evidence, meta):
     def save(row, body):
