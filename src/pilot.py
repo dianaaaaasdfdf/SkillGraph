@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from pipeline import BUCKET, COURSE, ESCO, DB, ROOT
 NAME = "skillgraph-pilot-v4"
-OLD = "skillgraph-daily-pipeline"
+DAILY = NAME + "-daily"
 #Python SDK for AWS-boto3->lets python perform aws operations programmaticaly
 def main(cmd):
     import boto3
@@ -21,21 +21,21 @@ def main(cmd):
                     .get("Code", type(e).__name__),
                 )
         def schedule():
-            x = sch.get_schedule(Name=OLD)
-            t = x["Target"]
+            x = sch.get_schedule(Name=DAILY)
             return [
                 x["State"],
                 x["ScheduleExpression"],
                 x.get("ScheduleExpressionTimezone"),
-                "workflow_target",
-                t["Arn"].endswith(":stateMachine:skillgraph-workflow"),
-                "live_input",
-                json.loads(t.get("Input") or "{}")
-                .get("ingestion_event", {})
-                .get("mode")
-                == "live",
+                x["Target"]["Arn"].endswith(":stateMachine:" + NAME)
             ]
-        check("Original schedule", schedule)
+
+        check("Daily schedule", schedule)
+        check(
+            "Lambda",
+            lambda: lam.get_function_configuration(
+                FunctionName=NAME
+            )["State"]
+        )
         for key in [COURSE, ESCO]:
             check(key, lambda: s3.head_object(Bucket=BUCKET, Key=key)["ContentLength"])
         check(
@@ -53,7 +53,7 @@ def main(cmd):
                 x["status"]
                 for p in sfn.get_paginator("list_state_machines").paginate()
                 for m in p["stateMachines"]
-                if m["name"] == "skillgraph-workflow"
+                if m["name"] == NAME
                 for x in sfn.list_executions(
                     stateMachineArn=m["stateMachineArn"], maxResults=5
                 )["executions"]
