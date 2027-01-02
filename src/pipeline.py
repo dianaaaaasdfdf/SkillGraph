@@ -56,7 +56,7 @@ def collect(): #arbeittnow api calls
         if not data.get("links", {}).get("next") or p == 5:
             break
         time.sleep(1)
-    return  # results 1500-54-323
+    return pages # results 1500-54-323
 #one item-skill relationship within one batch and record type is grain
 DDL = """CREATE EXTERNAL TABLE IF NOT EXISTS skillgraph_db.sg_pilot_v4
 (kind string, item_id string, skill string)
