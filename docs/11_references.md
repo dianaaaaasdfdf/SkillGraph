@@ -42,7 +42,13 @@ I used ChatGPT as an assistant throughout this project. I want to be transparent
 The examples above describe actual project troubleshooting and development; they are not claims that AI independently ran AWS or verified all source data.
 
 ### Data and AI-generated inputs
+I initially downloaded ESCO skills dataset named "skills_en.csv" and I needed JSONL format to make the analyzing process easier. Here is the prompt I used :
+Convert the uploaded ESCO skills_en.csv dataset into JSONL format using Python. Remove duplicate skill concepts based on concept Uri, preserve the original skill labels and identifiers, and report the number of records before and after deduplication. Save the output as SkillGraph_esco_reference.jsonl and provide a reusable Python conversion script.
 
-The live job data comes from the two APIs, and curriculum evidence comes from available university materials. Skill matching is rule-based, using regular expressions and canonical labels, and the analytics use Python and SQL. There is no generative AI call in the deployed processing pipeline.
+Also, in the very beginning I tried to use just syllabus files I have so i also uploaded them into ChatGPT and the prompt:
+Use the uploaded Corvinus course materials to create a structured curriculum skill evidence dataset.
+Extract documented skills and course topics. Include the course code, course name, skill phrase, original document filename, page number and evidence section. Check course membership against the Data Science in Business curriculum. Distinguish documented topics from skills that are not explicitly supported by the available material. Do not invent missing evidence.Save the dataset as SkillGraph_course_skill_evidence_v2_verified.jsonl.
+
+Skill matching is rule-based, using regular expressions and canonical labels, and the analytics use Python and SQL. There is no generative AI call in the deployed processing pipeline.
 
 Small fictional records are used only in software tests. The workshop options and hours are hypothetical planning inputs, not measured teaching outcomes. I did not use AI to generate the live job advertisements, course evidence or reported KPI values.
